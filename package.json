@@ -1,5 +1,5 @@
 {
-  "homepage": "https://horizon-ui.com/horizon-ui-chakra",
+  "homepage": ".",
   "name": "horizon-ui-chakra",
   "version": "1.0.1",
   "private": true,
@@ -53,6 +53,7 @@
       "react-app/jest"
     ]
   },
+  
   "browserslist": {
     "production": [
       ">0.2%",
