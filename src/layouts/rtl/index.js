@@ -154,10 +154,10 @@ export default function Dashboard(props) {
               pe='20px'
               minH='100vh'
               pt='50px'>
-              <Switch>
+              {/* <Switch>
                 {getRoutes(routes)}
                 <Redirect from='/' to='/rtl/rtl-default' />
-              </Switch>
+              </Switch> */}
             </Box>
           ) : null}
           <Box>

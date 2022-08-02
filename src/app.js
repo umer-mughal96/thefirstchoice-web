@@ -2,6 +2,7 @@ import React from 'react'
 import ReactDOM from "react-dom";
 import "assets/css/App.css";
 import { HashRouter, Route, Switch, Redirect } from "react-router-dom";
+import Landing from 'layouts/landing/index'
 import AuthLayout from "layouts/auth";
 import AdminLayout from "layouts/admin";
 import RTLLayout from "layouts/rtl";
@@ -11,16 +12,18 @@ import theme from "theme/theme";
 
 export const App = () => {
   return (
+    
 	<ChakraProvider theme={theme}>
       <HashRouter>
         <Switch>
+          <Route exact path={'/'} component={Landing}/>
           <Route path={`/auth`} component={AuthLayout} />
           <Route path={`/admin`} component={AdminLayout} />
           <Route path={`/rtl`} component={RTLLayout} />
           <Redirect from='/' to='/admin' />
         </Switch>
       </HashRouter>
-  </ChakraProvider>
+ </ChakraProvider>
   )
 }
 
