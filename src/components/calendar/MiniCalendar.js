@@ -10,7 +10,7 @@ import Card from "components/card/Card.js";
 
 export default function MiniCalendar(props) {
   const { selectRange, ...rest } = props;
-  const [value, onChange] = useState(new Date());
+  const [value, onChange] = useState('');
   return (
     <Card
       align='center'

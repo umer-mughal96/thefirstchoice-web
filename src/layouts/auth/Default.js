@@ -19,7 +19,7 @@ function AuthIllustration(props) {
           sm: "initial",
           md: "unset",
           lg: "100vh",
-          xl: "97vh",
+          xl: "162vh",
         }}
         w='100%'
         maxW={{ md: "66%", lg: "1313px" }}
@@ -71,7 +71,7 @@ function AuthIllustration(props) {
             position='absolute'
             borderBottomLeftRadius={{ lg: "120px", xl: "200px" }}></Flex>
         </Box>
-        <Footer />
+        {/* <Footer /> */}
       </Flex>
       <FixedPlugin />
     </Flex>

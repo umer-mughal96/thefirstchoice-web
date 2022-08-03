@@ -17,7 +17,7 @@ import Card from "components/card/Card.js";
 import React, { useState } from "react";
 import { IoHeart, IoHeartOutline } from "react-icons/io5";
 
-export default function NFT(props) {
+const NFT = (props) => {
   const { image, name, author, bidders, download, currentbid } = props;
   const [like, setLike] = useState(false);
   const textColor = useColorModeValue("navy.700", "white");
@@ -150,3 +150,5 @@ export default function NFT(props) {
     </Card>
   );
 }
+
+export default NFT

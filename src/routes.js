@@ -19,7 +19,8 @@ import RTL from "views/admin/rtl";
 // Auth Imports
 import SignInCentered from "views/auth/signIn";
 import SignUpCentered from "views/auth/signUp";
-
+import ForgetPassword from "views/auth/forgetPassword";
+import ChangePassword from "views/auth/changePasword";
 
 
 const routes = [
@@ -72,6 +73,20 @@ const routes = [
     path: "/sign-up",
     icon: <Icon as={MdLock} width='20px' height='20px' color='inherit' />,
     component: SignUpCentered,
+  },
+  {
+    name: "Recover Your Email",
+    layout: "/auth",
+    path: "/forgot-password",
+    icon: <Icon as={MdLock} width='20px' height='20px' color='inherit' />,
+    component: ForgetPassword,
+  },
+  {
+    name: "Change Password",
+    layout: "/auth",
+    path: "/change-password",
+    icon: <Icon as={MdLock} width='20px' height='20px' color='inherit' />,
+    component: ChangePassword,
   }
   ,
   {

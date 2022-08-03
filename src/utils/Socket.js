@@ -4,7 +4,7 @@ let skt;
 
 
 export const init = () => {
-    skt = io("http://localhost:8000")
+    skt = io("http://192.168.1.14:8000")
     return skt;
 }
 
