@@ -66,6 +66,11 @@ export default function Auth() {
                   to='/auth/sign-in/default
                   '
                 />
+                {getRoutes(routes)}
+                <Redirect
+                  from='/auth'
+                  to='/auth/sign-up'
+                />
               </Switch>
             </Box>
           ) : null}
