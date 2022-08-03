@@ -8,6 +8,11 @@ import HeroBg from '../../assets/img/landing/herobg.png'
 import ProfitBar from "./components/ProfitBar";
 import DefaultButton from "./components/DefaultButton";
 import AboutUs from '../about/index.js'
+import RoadMapBg from '../../assets/img/landing/roadmap-bg.gif'
+import MaturityAccount from "./components/MaturityAccount";
+import Roadmap from "./components/Roadmap";
+import HowToInvest from "./components/HowToInvest";
+
 
 const index = () => {
   return (
@@ -93,6 +98,11 @@ const index = () => {
         
         <ProfitBar/>
         <AboutUs/>
+        <Stack bgImage={RoadMapBg} height={'1000'} backgroundRepeat={'no-repeat'} backgroundSize={'cover'} marginTop={'0px !important'} width={'100%'}>
+          <MaturityAccount/>
+          <Roadmap/>
+      </Stack>
+      <HowToInvest/>
         
         </Stack>
   );

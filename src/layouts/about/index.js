@@ -4,6 +4,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import React from "react";
 import AboutBg from "../../assets/img/landing/about-bg.jpg";
 
+
 const index = () => {
   return (
     <Stack
@@ -205,6 +206,8 @@ const index = () => {
       <Stack direction={"row"} width={"42%"} height={"670px"}>
         <Image src={AboutBg} />
       </Stack>
+
+      
     </Stack>
   );
 };
