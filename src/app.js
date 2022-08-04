@@ -23,7 +23,6 @@ export const App = () => {
 		let skt = init();
 		skt.on("userConnected", (msg) => {
 			console.log("🚀 ~ file: app.js ~ line 17 ~ skt.on ~ msg", msg)
-
     }); 
   },[])
 
