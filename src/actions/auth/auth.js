@@ -3,6 +3,7 @@ import { registerUserService } from "services/auth/auth";
 import { loginUserService } from "services/auth/auth";
 import { recoveryUserService } from "services/auth/auth";
 import { updateUserService } from "services/auth/auth";
+import { getAllUserService } from "services/auth/auth";
 
 
 
@@ -31,7 +32,7 @@ export const loginUser = (data, history) => async (dispatch) => {
 		if(res.data.success == true){
 			console.log('first')
 			dispatch({type: constants.LOGIN_USER_SUCCESS, payload: res.data.loginUser})
-			history.push('/admin')
+			// history.push('/admin')
 		}
 	} catch (err) {
 		dispatch({type: constants.LOGIN_USER_FAILED, payload: err})
@@ -75,3 +76,16 @@ export const updatePassword = (data, history) => async (dispatch) => {
 	}
 };
 
+
+
+export const getAllUsers = () => async (dispatch) => {
+	try {
+		dispatch({type: constants.VERIFY_PASSWORD_REQUEST});
+		const res = await getAllUserService()
+        console.log("🚀 ~ file: auth.js ~ line 27 ~ recoveryUser ~ res", res.data)
+
+	} catch (err) {
+		dispatch({type: constants.VERIFY_PASSWORD_FAILED, payload: err})
+    console.log("🚀 ~ file: auth.js ~ line 10 ~ registerUser ~ err", err)
+	}
+};

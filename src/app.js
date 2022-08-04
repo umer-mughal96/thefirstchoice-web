@@ -12,9 +12,11 @@ import {init} from "utils/Socket";
 import store, {persistor} from "./store";
 import {Provider} from "react-redux";
 import {PersistGate} from "redux-persist/integration/react";
+import axios from 'axios'
 
 export const App = () => {
 
+	
 	const token = window.localStorage.getItem("token")
 	useEffect(()=>{
 		console.log("🚀 ~ file: app.js ~ line 19 ~ App ~ token", token)
