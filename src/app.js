@@ -17,15 +17,15 @@ import axios from 'axios'
 export const App = () => {
 
 	
-	const token = window.localStorage.getItem("token")
 	useEffect(()=>{
-		console.log("🚀 ~ file: app.js ~ line 19 ~ App ~ token", token)
+		axios.defaults.withCredentials = true;
+		axios.defaults.baseURL = process.env.REACT_APP_BASE_URL
 		let skt = init();
 		skt.on("userConnected", (msg) => {
 			console.log("🚀 ~ file: app.js ~ line 17 ~ skt.on ~ msg", msg)
 
     }); 
-  })
+  },[])
 
 	return (
 		<ChakraProvider theme={theme}>
