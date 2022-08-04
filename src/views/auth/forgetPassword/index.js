@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useRef } from "react";
 import { NavLink } from "react-router-dom";
 // Chakra imports
 import {
@@ -45,10 +45,13 @@ const ForgetPassword = () => {
   const [show, setShow] = React.useState(false);
   const handleClick = () => setShow(!show);
 
+  const inputRef = useRef()
+
+  console.log('4444444',inputRef)
+
+
   const recoveryHandler = () =>{
-    return(
-        <NavLink to='/auth/change-password'/>
-    )
+    console.log('555555', inputRef.current.username)
   }
   return (
     <DefaultAuth illustrationBackground={illustration} image={illustration}>
@@ -95,12 +98,13 @@ const ForgetPassword = () => {
               variant='auth'
               fontSize='sm'
               ms={{ base: "0px", md: "0px" }}
-              type='username'
-              name='username'
+              type='name'
+              id='username'
               placeholder='USERNAME'
               mb='24px'
               fontWeight='500'
               size='lg'
+              ref={inputRef}
             />
             
             
@@ -111,7 +115,7 @@ const ForgetPassword = () => {
               w='100%'
               h='50'
               mb='24px'
-              onClick={recoveryHandler }>
+              onClick={recoveryHandler}>
               Sign In
             </Button>
           </FormControl>

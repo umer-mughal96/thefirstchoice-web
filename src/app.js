@@ -14,22 +14,12 @@ import {Provider} from "react-redux";
 import {PersistGate} from "redux-persist/integration/react";
 
 export const App = () => {
-<<<<<<< HEAD
   useEffect(()=>{
     let skt = init();
     skt.on("userConnected", (msg) => {
       console.log("🚀 ~ file: app.js ~ line 17 ~ skt.on ~ msg", msg)
     }); 
   })
-=======
-	useEffect(() => {
-		let skt = init();
-		skt.on("userConnected", (msg) => {
-			console.log("🚀 ~ file: app.js ~ line 17 ~ skt.on ~ msg", msg)
-			// skt.emit("info", 'user')
-		});
-	})
->>>>>>> 7903710edc72e8fb7d6bd9be41d33c006955040e
 
 	return (
 		<ChakraProvider theme={theme}>

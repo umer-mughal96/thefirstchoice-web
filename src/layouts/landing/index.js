@@ -12,9 +12,11 @@ import RoadMapBg from '../../assets/img/landing/roadmap-bg.gif'
 import MaturityAccount from "./components/MaturityAccount";
 import Roadmap from "./components/Roadmap";
 import HowToInvest from "./components/HowToInvest";
+import { NavLink, Redirect, useHistory } from "react-router-dom";
 
 
-const index = () => {
+const Index = () => {
+  
   return (
     <Stack>
         
@@ -108,4 +110,4 @@ const index = () => {
   );
 };
 
-export default index;
+export default Index;
