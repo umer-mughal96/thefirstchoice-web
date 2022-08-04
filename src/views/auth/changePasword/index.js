@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useRef, useState } from "react";
 import { NavLink } from "react-router-dom";
 // Chakra imports
 import {
@@ -44,6 +44,23 @@ const ChangePassword = () => {
   );
   const [show, setShow] = React.useState(false);
   const handleClick = () => setShow(!show);
+
+    const [dataObj, setDataObj] = useState({
+        verificationcode: '',
+        password: '',
+        confirmpassword: ''
+    })
+
+    
+    const submitHandler = (e) =>{
+        setDataObj({...dataObj, [e.target.name] : e.target.value})
+    }
+    
+    const handler = () =>{
+        console.log('666666', dataObj)
+
+    }
+
   return (
     <DefaultAuth illustrationBackground={illustration} image={illustration}>
       <Flex
@@ -97,6 +114,7 @@ const ChangePassword = () => {
               mb="24px"
               fontWeight="500"
               size="lg"
+              onChange={submitHandler}
             />
 
             <FormLabel
@@ -118,6 +136,7 @@ const ChangePassword = () => {
                 size="lg"
                 type={show ? "text" : "password"}
                 variant="auth"
+                onChange={submitHandler}
               />
               <InputRightElement display="flex" alignItems="center" mt="4px">
                 <Icon
@@ -148,6 +167,7 @@ const ChangePassword = () => {
                 size="lg"
                 type={show ? "text" : "password"}
                 variant="auth"
+                onChange={submitHandler}
               />
               <InputRightElement display="flex" alignItems="center" mt="4px">
                 <Icon
@@ -166,6 +186,7 @@ const ChangePassword = () => {
               w="100%"
               h="50"
               mb="24px"
+              onClick={handler}
             >
               Submit
             </Button>

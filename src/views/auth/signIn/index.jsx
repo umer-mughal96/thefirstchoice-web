@@ -21,8 +21,8 @@
 
 */
 
-import React from "react";
-import { NavLink } from "react-router-dom";
+import React, { useState } from "react";
+import { NavLink, useHistory } from "react-router-dom";
 // Chakra imports
 import {
   Box,
@@ -47,6 +47,9 @@ import illustration from "assets/img/auth/auth.png";
 import { FcGoogle } from "react-icons/fc";
 import { MdOutlineRemoveRedEye } from "react-icons/md";
 import { RiEyeCloseLine } from "react-icons/ri";
+import { useDispatch } from "react-redux";
+import { loginUserService } from "services/auth/auth";
+
 
 function SignIn() {
   // Chakra color mode
@@ -67,6 +70,25 @@ function SignIn() {
   );
   const [show, setShow] = React.useState(false);
   const handleClick = () => setShow(!show);
+
+  const [dataObj, setDataObj] = useState({
+    username: null,
+    password: '',
+    email: null
+  })
+
+  
+  const changeHandler = (e) =>{
+    setDataObj({...dataObj, [e.target.name]: e.target.value})
+  }
+
+  const dispatch = useDispatch()
+  const history = useHistory()
+  const submitHandler = () =>{
+    dispatch(loginUserService(dataObj, history))
+    console.log("Second", dataObj)
+  }
+
   return (
     <DefaultAuth illustrationBackground={illustration} image={illustration}>
       <Flex
@@ -126,6 +148,7 @@ function SignIn() {
               mb='24px'
               fontWeight='500'
               size='lg'
+              onChange={changeHandler}
             />
             <FormLabel
               ms='4px'
@@ -145,6 +168,7 @@ function SignIn() {
                 size='lg'
                 type={show ? "text" : "password"}
                 variant='auth'
+                onChange={changeHandler}
               />
               <InputRightElement display='flex' alignItems='center' mt='4px'>
                 <Icon
@@ -187,7 +211,9 @@ function SignIn() {
               fontWeight='500'
               w='100%'
               h='50'
-              mb='24px'>
+              mb='24px'
+              onClick={submitHandler}
+              >
               Sign In
             </Button>
           </FormControl>

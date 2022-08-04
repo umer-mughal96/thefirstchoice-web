@@ -2,7 +2,7 @@ import * as authConstants from '../actions/auth/constants';
 
 
 const iniitialState = {
-	aLoading: false,
+	loading: false,
 	user: null,
 	error: null
 };
@@ -10,21 +10,22 @@ const iniitialState = {
 export const Auth = (state = iniitialState, action) => {
 	const {type, payload} = action;
 	switch (type) {
-		case authConstants.USER_AUTH_LOADING:
+		case authConstants.REGISTER_USER_REQUEST:
+			case authConstants.LOGIN_USER_REQUEST:
 			return {
 				...state,
-				aLoading: true
+				loading: true
 			}
 		case authConstants.REGISTER_USER_SUCCESS:
 			return {
 				...state,
 				user: payload,
-				aLoading: false
+				loading: false
 			}
 		case authConstants.REGISTER_USER_FAILED:
 			return {
 				...state,
-				aLoading: false,
+				loading: false,
 				error: payload
 			}
 		default:

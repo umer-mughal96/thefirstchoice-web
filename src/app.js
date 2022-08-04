@@ -14,10 +14,14 @@ import {Provider} from "react-redux";
 import {PersistGate} from "redux-persist/integration/react";
 
 export const App = () => {
-  useEffect(()=>{
-    let skt = init();
-    skt.on("userConnected", (msg) => {
-      console.log("🚀 ~ file: app.js ~ line 17 ~ skt.on ~ msg", msg)
+
+	const token = window.localStorage.getItem("token")
+	useEffect(()=>{
+		console.log("🚀 ~ file: app.js ~ line 19 ~ App ~ token", token)
+		let skt = init();
+		skt.on("userConnected", (msg) => {
+			console.log("🚀 ~ file: app.js ~ line 17 ~ skt.on ~ msg", msg)
+
     }); 
   })
 
