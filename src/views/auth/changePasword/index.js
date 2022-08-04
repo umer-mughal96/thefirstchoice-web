@@ -1,5 +1,5 @@
 import React, { useRef, useState } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useHistory } from "react-router-dom";
 // Chakra imports
 import {
   Box,
@@ -24,6 +24,8 @@ import illustration from "assets/img/auth/auth.png";
 import { FcGoogle } from "react-icons/fc";
 import { MdOutlineRemoveRedEye } from "react-icons/md";
 import { RiEyeCloseLine } from "react-icons/ri";
+import { useDispatch } from "react-redux";
+import { updatePassword } from "actions/auth/auth";
 
 const ChangePassword = () => {
   // Chakra color mode
@@ -45,19 +47,25 @@ const ChangePassword = () => {
   const [show, setShow] = React.useState(false);
   const handleClick = () => setShow(!show);
 
-    const [dataObj, setDataObj] = useState({
-        verificationcode: '',
+  const history = useHistory()
+  const dispatch = useDispatch()
+
+    const [verifyObj, setVerifyObj] = useState({
+        token: '',
         password: '',
         confirmpassword: ''
     })
 
     
     const submitHandler = (e) =>{
-        setDataObj({...dataObj, [e.target.name] : e.target.value})
+        setVerifyObj({...verifyObj, [e.target.name] : e.target.value})
     }
     
     const handler = () =>{
-        console.log('666666', dataObj)
+      if(verifyObj.password === verifyObj.confirmpassword){
+        dispatch(updatePassword(verifyObj, history))
+      }
+      
 
     }
 
@@ -109,7 +117,7 @@ const ChangePassword = () => {
               fontSize="sm"
               ms={{ base: "0px", md: "0px" }}
               type="verificationcode"
-              name="verificationcode"
+              name="token"
               placeholder="Verification Code"
               mb="24px"
               fontWeight="500"

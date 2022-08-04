@@ -12,6 +12,8 @@ export const Auth = (state = iniitialState, action) => {
 	switch (type) {
 		case authConstants.REGISTER_USER_REQUEST:
 			case authConstants.LOGIN_USER_REQUEST:
+				case authConstants.RECOVERY_USER_REQUEST:
+					case authConstants.VERIFY_PASSWORD_REQUEST:
 			return {
 				...state,
 				loading: true
@@ -23,6 +25,46 @@ export const Auth = (state = iniitialState, action) => {
 				loading: false
 			}
 		case authConstants.REGISTER_USER_FAILED:
+			return {
+				...state,
+				loading: false,
+				error: payload
+			}
+
+
+			case authConstants.LOGIN_USER_SUCCESS:
+				return {
+					...state,
+					user: payload,
+					loading: false
+				}
+				case authConstants.LOGIN_USER_FAILED:
+			return {
+				...state,
+				loading: false,
+				error: payload
+			}
+
+
+			case authConstants.RECOVERY_USER_SUCCESS:
+				return {
+					...state,
+					loading: false
+				}
+				case authConstants.RECOVERY_USER_FAILED:
+			return {
+				...state,
+				loading: false,
+				error: payload
+			}
+
+
+			case authConstants.VERIFY_PASSWORD_SUCCESS:
+				return {
+					...state,
+					loading: false
+				}
+				case authConstants.VERIFY_PASSWORD_FAILED:
 			return {
 				...state,
 				loading: false,

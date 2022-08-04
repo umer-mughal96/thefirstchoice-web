@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { NavLink, useHistory } from "react-router-dom";
 // Chakra imports
 import {
@@ -24,6 +24,8 @@ import illustration from "assets/img/auth/auth.png";
 import { FcGoogle } from "react-icons/fc";
 import { MdOutlineRemoveRedEye } from "react-icons/md";
 import { RiEyeCloseLine } from "react-icons/ri";
+import { useDispatch } from "react-redux";
+import { userRecovery } from "actions/auth/auth";
 
 const ForgetPassword = () => {
   // Chakra color mode
@@ -46,14 +48,27 @@ const ForgetPassword = () => {
   const handleClick = () => setShow(!show);
 
   const history = useHistory()
+  const dispatch = useDispatch()
 
-  const [userName, setUserName] = useState('')
+  const emailRegex =
+  /^(([^<>()[\]\.,;:\s@\"]+(\.[^<>()[\]\.,;:\s@\"]+)*)|(\".+\"))@(([^<>()[\]\.,;:\s@\"]+\.)+[^<>()[\]\.,;:\s@\"]{2,})$/i;
+
+  const [recovery, setRecovery] = useState({
+    username: '',
+    email: ''
+  })
   const changeHandler = (e) =>{
-    setUserName(e.target.value)
+    if(e.target.value.match(emailRegex)){
+      setRecovery({...recovery, email: e.target.value, username: false})
+    }else{
+      setRecovery({...recovery, email: false, username: e.target.value})
+    }
   }
 
+console.log('88888', recovery)
+
   const submitHandler = () =>{
-    console.log('third', userName)
+    dispatch(userRecovery(recovery, history))
     history.push('/auth/change-password')
   }
   return (

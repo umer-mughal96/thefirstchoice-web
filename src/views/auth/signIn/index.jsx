@@ -49,6 +49,7 @@ import { MdOutlineRemoveRedEye } from "react-icons/md";
 import { RiEyeCloseLine } from "react-icons/ri";
 import { useDispatch } from "react-redux";
 import { loginUserService } from "services/auth/auth";
+import { loginUser } from "actions/auth/auth";
 
 
 function SignIn() {
@@ -72,9 +73,9 @@ function SignIn() {
   const handleClick = () => setShow(!show);
 
   const [dataObj, setDataObj] = useState({
-    username: null,
+    username: '',
     password: '',
-    email: null
+    email: false
   })
 
   
@@ -85,7 +86,7 @@ function SignIn() {
   const dispatch = useDispatch()
   const history = useHistory()
   const submitHandler = () =>{
-    dispatch(loginUserService(dataObj, history))
+    dispatch(loginUser(dataObj, history))
     console.log("Second", dataObj)
   }
 
