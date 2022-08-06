@@ -7,6 +7,7 @@ import {
   StatNumber,
   useColorModeValue,
   Text,
+  VStack,
 } from "@chakra-ui/react";
 // Custom components
 import Card from "components/card/Card.js";
@@ -25,57 +26,67 @@ const Default = (props) => {
         h='100%'
         align={{ base: "center", xl: "start" }}
         justify={{ base: "center", xl: "center" }}
-        gap={rank && '10px'}>
+        >
         {startContent}
 
-        <Stat my='auto' ms={startContent ? "18px" : "0px"}>
+
+        <Stat my={rank || referalLink ? '0' : 'auto'} ms={startContent ? "8px" : "0px"} pl={4} >
           <StatLabel
             lineHeight='100%'
             color={rank || referalLink ? textColor : textColorSecondary}
             fontSize={{
               base: rank || referalLink ? "2xl" : "sm",
-            }}>
+            }}
+            fontWeight={'500'}>
             {name}
           </StatLabel>
 
 
-          {rank &&   
+            {rank && 
+
+          <VStack alignItems={'flex-start'} py={2}>
           <StatNumber
             color={textColorSecondary}
             fontSize={{
               base: rank || referalLink ? "sm" : "2xl",
-            }}>
+            }}
+            fontWeight={'500'}>
             Member Since : {memberSince}
           </StatNumber>
-          }
           
-          {rank &&
+
           <StatNumber
             color={rank || referalLink ? textColorSecondary : textColor}
             fontSize={{
               base: rank || referalLink ? "sm" : "2xl",
-            }}>
+            }}
+            fontWeight={'500'}>
             Membership : Default (Expires {memberExpire} ) 
           </StatNumber>
-}
-          {rank &&
+
+      
           <StatNumber
             color={rank || referalLink ? textColorSecondary : textColor}
             fontSize={{
               base: rank || referalLink ? "sm" : "2xl",
-            }}>
+            }}
+            fontWeight={'500'}>
             Rank : {rank}
-          </StatNumber>
+          </StatNumber> 
+          </VStack>
 }
 
-          {referalLink && 
+          {referalLink &&
+          <VStack alignItems={'flex-start'} py={2}> 
           <StatNumber
-            color={rank || referalLink ? textColorSecondary : textColor}
+            color={referalLink ? textColorSecondary : textColor}
             fontSize={{
-              base: rank || referalLink ? "sm" : "2xl",
-            }}>
+              base: referalLink ? "sm" : "2xl",
+            }}
+              fontWeight={'500'}>
             {referalLink} 
           </StatNumber>
+          </VStack>
           }
 
           <StatNumber
