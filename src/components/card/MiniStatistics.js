@@ -14,7 +14,7 @@ import Card from "components/card/Card.js";
 import React from "react";
 
 const Default = (props) => {
-  const { startContent, endContent, name, growth, value } = props;
+  const { startContent, endContent, name, growth, value, rank, memberSince, memberExpire, referalLink } = props;
   const textColor = useColorModeValue("secondaryGray.900", "white");
   const textColorSecondary = "secondaryGray.600";
 
@@ -24,18 +24,60 @@ const Default = (props) => {
         my='auto'
         h='100%'
         align={{ base: "center", xl: "start" }}
-        justify={{ base: "center", xl: "center" }}>
+        justify={{ base: "center", xl: "center" }}
+        gap={rank && '10px'}>
         {startContent}
 
         <Stat my='auto' ms={startContent ? "18px" : "0px"}>
           <StatLabel
             lineHeight='100%'
-            color={textColorSecondary}
+            color={rank || referalLink ? textColor : textColorSecondary}
             fontSize={{
-              base: "sm",
+              base: rank || referalLink ? "2xl" : "sm",
             }}>
             {name}
           </StatLabel>
+
+
+          {rank &&   
+          <StatNumber
+            color={textColorSecondary}
+            fontSize={{
+              base: rank || referalLink ? "sm" : "2xl",
+            }}>
+            Member Since : {memberSince}
+          </StatNumber>
+          }
+          
+          {rank &&
+          <StatNumber
+            color={rank || referalLink ? textColorSecondary : textColor}
+            fontSize={{
+              base: rank || referalLink ? "sm" : "2xl",
+            }}>
+            Membership : Default (Expires {memberExpire} ) 
+          </StatNumber>
+}
+          {rank &&
+          <StatNumber
+            color={rank || referalLink ? textColorSecondary : textColor}
+            fontSize={{
+              base: rank || referalLink ? "sm" : "2xl",
+            }}>
+            Rank : {rank}
+          </StatNumber>
+}
+
+          {referalLink && 
+          <StatNumber
+            color={rank || referalLink ? textColorSecondary : textColor}
+            fontSize={{
+              base: rank || referalLink ? "sm" : "2xl",
+            }}>
+            {referalLink} 
+          </StatNumber>
+          }
+
           <StatNumber
             color={textColor}
             fontSize={{

@@ -29,6 +29,7 @@ import {
   Icon,
   Select,
   SimpleGrid,
+  Stack,
   useColorModeValue,
 } from "@chakra-ui/react";
 import { getAllUsers } from "actions/auth/auth";
@@ -65,113 +66,148 @@ export default function UserReports() {
   const brandColor = useColorModeValue("brand.500", "white");
   const boxBg = useColorModeValue("secondaryGray.300", "whiteAlpha.100");
 
-  const dispatch = useDispatch()
-  useEffect(()=>{
-    dispatch(getAllUsers())
-  },[])
+  const dispatch = useDispatch();
+  useEffect(() => {
+    dispatch(getAllUsers());
+  }, []);
   return (
     <Box pt={{ base: "130px", md: "80px", xl: "80px" }}>
+      <Stack direction={"row"} spacing="20px" mb="20px">
+        <MiniStatistics
+          startContent={
+            <IconBox
+              w="56px"
+              h="56px"
+              bg={boxBg}
+              icon={
+                <Icon w="32px" h="32px" as={MdBarChart} color={brandColor} />
+              }
+            />
+          }
+          name="Umer1234"
+          memberSince="2022-07-29"
+          memberExpire="0000-00-00"
+          rank="Level 1"
+        />
+
+        <MiniStatistics
+          startContent={
+            <IconBox
+              w="56px"
+              h="56px"
+              bg={boxBg}
+              icon={
+                <Icon w="32px" h="32px" as={MdBarChart} color={brandColor} />
+              }
+            />
+          }
+          name="Referal Link"
+          referalLink="http://workxon.com/?ref=Ali12345"
+        />
+      </Stack>
       <SimpleGrid
         columns={{ base: 1, md: 2, lg: 3, "2xl": 6 }}
-        gap='20px'
-        mb='20px'>
+        gap="20px"
+        mb="20px"
+      >
         <MiniStatistics
           startContent={
             <IconBox
-              w='56px'
-              h='56px'
+              w="56px"
+              h="56px"
               bg={boxBg}
               icon={
-                <Icon w='32px' h='32px' as={MdBarChart} color={brandColor} />
+                <Icon w="32px" h="32px" as={MdBarChart} color={brandColor} />
               }
             />
           }
-          name='Earnings'
-          value='$350.4'
+          name="Earnings"
+          value="$350.4"
         />
         <MiniStatistics
           startContent={
             <IconBox
-              w='56px'
-              h='56px'
+              w="56px"
+              h="56px"
               bg={boxBg}
               icon={
-                <Icon w='32px' h='32px' as={MdAttachMoney} color={brandColor} />
+                <Icon w="32px" h="32px" as={MdAttachMoney} color={brandColor} />
               }
             />
           }
-          name='Spend this month'
-          value='$642.39'
+          name="Spend this month"
+          value="$642.39"
         />
-        <MiniStatistics growth='+23%' name='Sales' value='$574.34' />
+        <MiniStatistics growth="+23%" name="Sales" value="$574.34" />
         <MiniStatistics
           endContent={
-            <Flex me='-16px' mt='10px'>
-              <FormLabel htmlFor='balance'>
+            <Flex me="-16px" mt="10px">
+              <FormLabel htmlFor="balance">
                 <Avatar src={Usa} />
               </FormLabel>
               <Select
-                id='balance'
-                variant='mini'
-                mt='5px'
-                me='0px'
-                defaultValue='usd'>
-                <option value='usd'>USD</option>
-                <option value='eur'>EUR</option>
-                <option value='gba'>GBA</option>
+                id="balance"
+                variant="mini"
+                mt="5px"
+                me="0px"
+                defaultValue="usd"
+              >
+                <option value="usd">USD</option>
+                <option value="eur">EUR</option>
+                <option value="gba">GBA</option>
               </Select>
             </Flex>
           }
-          name='Your balance'
-          value='$1,000'
+          name="Your balance"
+          value="$1,000"
         />
         <MiniStatistics
           startContent={
             <IconBox
-              w='56px'
-              h='56px'
-              bg='linear-gradient(90deg, #4481EB 0%, #04BEFE 100%)'
-              icon={<Icon w='28px' h='28px' as={MdAddTask} color='white' />}
+              w="56px"
+              h="56px"
+              bg="linear-gradient(90deg, #4481EB 0%, #04BEFE 100%)"
+              icon={<Icon w="28px" h="28px" as={MdAddTask} color="white" />}
             />
           }
-          name='New Tasks'
-          value='154'
+          name="New Tasks"
+          value="154"
         />
         <MiniStatistics
           startContent={
             <IconBox
-              w='56px'
-              h='56px'
+              w="56px"
+              h="56px"
               bg={boxBg}
               icon={
-                <Icon w='32px' h='32px' as={MdFileCopy} color={brandColor} />
+                <Icon w="32px" h="32px" as={MdFileCopy} color={brandColor} />
               }
             />
           }
-          name='Total Projects'
-          value='2935'
+          name="Total Projects"
+          value="2935"
         />
       </SimpleGrid>
 
-      <SimpleGrid columns={{ base: 1, md: 2, xl: 2 }} gap='20px' mb='20px'>
+      <SimpleGrid columns={{ base: 1, md: 2, xl: 2 }} gap="20px" mb="20px">
         <TotalSpent />
         <WeeklyRevenue />
       </SimpleGrid>
-      <SimpleGrid columns={{ base: 1, md: 1, xl: 2 }} gap='20px' mb='20px'>
+      <SimpleGrid columns={{ base: 1, md: 1, xl: 2 }} gap="20px" mb="20px">
         <CheckTable columnsData={columnsDataCheck} tableData={tableDataCheck} />
-        <SimpleGrid columns={{ base: 1, md: 2, xl: 2 }} gap='20px'>
+        <SimpleGrid columns={{ base: 1, md: 2, xl: 2 }} gap="20px">
           <DailyTraffic />
           <PieCard />
         </SimpleGrid>
       </SimpleGrid>
-      <SimpleGrid columns={{ base: 1, md: 1, xl: 2 }} gap='20px' mb='20px'>
+      <SimpleGrid columns={{ base: 1, md: 1, xl: 2 }} gap="20px" mb="20px">
         <ComplexTable
           columnsData={columnsDataComplex}
           tableData={tableDataComplex}
         />
-        <SimpleGrid columns={{ base: 1, md: 2, xl: 2 }} gap='20px'>
+        <SimpleGrid columns={{ base: 1, md: 2, xl: 2 }} gap="20px">
           <Tasks />
-          <MiniCalendar h='100%' minW='100%' selectRange={false} />
+          <MiniCalendar h="100%" minW="100%" selectRange={false} />
         </SimpleGrid>
       </SimpleGrid>
     </Box>
