@@ -95,7 +95,7 @@ export default function Marketplace() {
         <Stack
           direction="column"
           w={{ base: "50%" }}
-          background="white"
+          background={brandStars}
           borderRadius="20px"
           mx={{ base: "auto", lg: "unset" }}
           p={"20px"}
