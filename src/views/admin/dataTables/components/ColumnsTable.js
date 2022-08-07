@@ -1,5 +1,11 @@
 import {
   Flex,
+  FormControl,
+  FormLabel,
+  HStack,
+  Input,
+  Select,
+  Stack,
   Table,
   Tbody,
   Td,
@@ -9,7 +15,7 @@ import {
   Tr,
   useColorModeValue,
 } from "@chakra-ui/react";
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   useGlobalFilter,
   usePagination,
@@ -20,8 +26,10 @@ import {
 // Custom components
 import Card from "components/card/Card";
 import Menu from "components/menu/MainMenu";
+import ChakraPagination from "views/admin/pagination";
 export default function ColumnsTable(props) {
-  const { columnsData, tableData } = props;
+  const { columnsData, tableData, earningHistory } = props;
+  const brandStars = useColorModeValue("brand.500", "brand.400");
 
   const columns = useMemo(() => columnsData, [columnsData]);
   const data = useMemo(() => tableData, [tableData]);
@@ -51,6 +59,18 @@ export default function ColumnsTable(props) {
 
   const textColor = useColorModeValue("secondaryGray.900", "white");
   const borderColor = useColorModeValue("gray.200", "whiteAlpha.100");
+  
+  const [show, setShow] = useState(false)
+  
+  useEffect(()=>{
+
+    setShow(earningHistory)
+  },[])
+  
+  
+  
+  
+  
   return (
     <Card
       direction='column'
@@ -63,10 +83,46 @@ export default function ColumnsTable(props) {
           fontSize='22px'
           fontWeight='700'
           lineHeight='100%'>
-          My Previous Deposits
+          {earningHistory ? 'My Earning History' : 'My Previous Deposits' }
         </Text>
         <Menu />
       </Flex>
+
+{show ?
+      <Stack direction={'row'} justifyContent={'space-between'} pb={'0'} pt={'0'} px={'22px'} py={'10px'} borderTop={'1px solid #EBE9F1'} borderBottom={'1px solid #EBE9F1'}>
+            <HStack>
+              <Text>Show</Text>
+              <Select placeHolder={'10'} width={'80px'}>
+                <option value='1'>1</option>
+              </Select>
+              <Text>entries</Text>
+            </HStack>
+            <HStack>
+              <FormControl display={'flex'} flexDirection={'row'} alignItems={'center'} justifyContent={'center'}>
+              <FormLabel
+              display='flex'
+              mt={'8px'}
+              fontSize='sm'
+              fontWeight='500'
+              color={textColor}>
+              Search:
+            </FormLabel>
+            <Input
+              isRequired={true}
+              variant='auth'
+              fontSize='sm'
+              ms={{ base: "0px", md: "0px" }}
+              type='username'
+              name='username'
+              fontWeight='500'
+              size='md'
+              // onChange={changeHandler}
+            />
+              </FormControl>
+            </HStack>
+        </Stack> : ''
+
+}
       <Table {...getTableProps()} variant='simple' color='gray.500' mb='24px'>
         <Thead>
           {headerGroups.map((headerGroup, index) => (
@@ -89,6 +145,10 @@ export default function ColumnsTable(props) {
             </Tr>
           ))}
         </Thead>
+
+        
+
+      
         <Tbody {...getTableBodyProps()}>
           {page.map((row, index) => {
             prepareRow(row);
@@ -170,6 +230,11 @@ export default function ColumnsTable(props) {
           })}
         </Tbody>
       </Table>
+
+      <HStack width={'100%'}>
+          <ChakraPagination/>
+      </HStack>
+
     </Card>
   );
 }
