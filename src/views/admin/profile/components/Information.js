@@ -26,7 +26,7 @@ export default function Information(props) {
 
         </HStack>
         <Stack width={'100%'}>
-        <UnorderedList widt={'100%'} spacing={2}>
+        <UnorderedList width={'100%'} spacing={2}>
           <ListItem color={textColorPrimary} fontWeight='500' fontSize='md' ml='0px'>
           Daily Income : $0.30
           </ListItem>
