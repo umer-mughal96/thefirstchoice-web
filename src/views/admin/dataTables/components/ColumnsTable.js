@@ -25,6 +25,7 @@ export default function ColumnsTable(props) {
 
   const columns = useMemo(() => columnsData, [columnsData]);
   const data = useMemo(() => tableData, [tableData]);
+  console.log("🚀 ~ file: ColumnsTable.js ~ line 28 ~ ColumnsTable ~ data", columns)
 
   const tableInstance = useTable(
     {
@@ -35,6 +36,7 @@ export default function ColumnsTable(props) {
     useSortBy,
     usePagination
   );
+  console.log("🚀 ~ file: ColumnsTable.js ~ line 39 ~ ColumnsTable ~ tableInstance", tableInstance)
 
   const {
     getTableProps,
@@ -44,6 +46,7 @@ export default function ColumnsTable(props) {
     prepareRow,
     initialState,
   } = tableInstance;
+    console.log("🚀 ~ file: ColumnsTable.js ~ line 47 ~ ColumnsTable ~ page", page)
   initialState.pageSize = 5;
 
   const textColor = useColorModeValue("secondaryGray.900", "white");
@@ -60,7 +63,7 @@ export default function ColumnsTable(props) {
           fontSize='22px'
           fontWeight='700'
           lineHeight='100%'>
-          4-Column Table
+          My Previous Deposits
         </Text>
         <Menu />
       </Flex>
@@ -93,7 +96,7 @@ export default function ColumnsTable(props) {
               <Tr {...row.getRowProps()} key={index}>
                 {row.cells.map((cell, index) => {
                   let data = "";
-                  if (cell.column.Header === "NAME") {
+                  if (cell.column.Header === "SN") {
                     data = (
                       <Flex align='center'>
                         <Text color={textColor} fontSize='sm' fontWeight='700'>
@@ -101,7 +104,7 @@ export default function ColumnsTable(props) {
                         </Text>
                       </Flex>
                     );
-                  } else if (cell.column.Header === "PROGRESS") {
+                  } else if (cell.column.Header === "USERNAME") {
                     data = (
                       <Flex align='center'>
                         <Text
@@ -109,23 +112,48 @@ export default function ColumnsTable(props) {
                           color={textColor}
                           fontSize='sm'
                           fontWeight='700'>
-                          {cell.value}%
+                          {cell.value}
                         </Text>
                       </Flex>
                     );
-                  } else if (cell.column.Header === "QUANTITY") {
+                  } else if (cell.column.Header === "DATE TIME") {
                     data = (
                       <Text color={textColor} fontSize='sm' fontWeight='700'>
                         {cell.value}
                       </Text>
                     );
-                  } else if (cell.column.Header === "DATE") {
+                  } else if (cell.column.Header === "AMOUNT") {
                     data = (
                       <Text color={textColor} fontSize='sm' fontWeight='700'>
                         {cell.value}
                       </Text>
                     );
                   }
+
+
+                  else if (cell.column.Header === "TRANSAXTION ID") {
+                    data = (
+                      <Text color={textColor} fontSize='sm' fontWeight='700'>
+                        {cell.value}
+                      </Text>
+                    );
+                  } else if (cell.column.Header === "GATEWAY") {
+                    data = (
+                      <Text color={textColor} fontSize='sm' fontWeight='700'>
+                        {cell.value}
+                      </Text>
+                    );
+                  }
+
+                  else if (cell.column.Header === "STATUS") {
+                    data = (
+                      <Text color={textColor} fontSize='sm' fontWeight='700'>
+                        {cell.value}
+                      </Text>
+                    )
+                  }
+                  
+
                   return (
                     <Td
                       {...cell.getCellProps()}

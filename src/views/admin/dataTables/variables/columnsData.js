@@ -38,21 +38,33 @@ export const columnsDataCheck = [
 
 export const columnsDataColumns = [
   {
-    Header: "NAME",
-    accessor: "name",
+    Header: "SN",
+    accessor: "sn",
   },
   {
-    Header: "PROGRESS",
-    accessor: "progress",
+    Header: "USERNAME",
+    accessor: "username",
   },
   {
-    Header: "QUANTITY",
-    accessor: "quantity",
+    Header: "DATE TIME",
+    accessor: "datetime",
   },
   {
-    Header: "DATE",
-    accessor: "date",
+    Header: "AMOUNT",
+    accessor: "amount",
   },
+  {
+    Header: "TRASACTION ID",
+    accessor: "transactioId",
+  },
+  {
+    Header: "GATEWAY",
+    accessor: "gateway",
+  },
+  {
+    Header: "STATUS",
+    accessor: "status",
+  }
 ];
 
 export const columnsDataComplex = [

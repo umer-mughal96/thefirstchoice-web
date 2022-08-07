@@ -1,3 +1,4 @@
+import { Input, Stack } from '@chakra-ui/react'
 import React, { useState, useMemo } from 'react'
 import Select from 'react-select'
 import countryList from 'react-select-country-list'
@@ -14,8 +15,11 @@ const CountryList = ({handler}) => {
 
   
     return (
-        
-     <Select options={options} value={value} onChange={changeHandler} />
+      
+     
+     <Select options={options} value={value} onChange={changeHandler} borderRadius='16px' bg='red' />
+     
+    
      )
 }
 

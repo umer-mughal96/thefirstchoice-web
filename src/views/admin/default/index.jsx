@@ -70,7 +70,6 @@ export default function UserReports() {
   const brandColor = useColorModeValue("brand.500", "white");
   const boxBg = useColorModeValue("secondaryGray.300", "whiteAlpha.100");
 
-  const [show, setShow] = useState(false)
   const dispatch = useDispatch();
   useEffect(() => {
     dispatch(getAllUsers());

@@ -1,26 +1,4 @@
-/*!
-  _   _  ___  ____  ___ ________  _   _   _   _ ___   
- | | | |/ _ \|  _ \|_ _|__  / _ \| \ | | | | | |_ _| 
- | |_| | | | | |_) || |  / / | | |  \| | | | | || | 
- |  _  | |_| |  _ < | | / /| |_| | |\  | | |_| || |
- |_| |_|\___/|_| \_\___/____\___/|_| \_|  \___/|___|
-                                                                                                                                                                                                                                                                                                                                       
-=========================================================
-* Horizon UI - v1.1.0
-=========================================================
-
-* Product Page: https://www.horizon-ui.com/
-* Copyright 2022 Horizon UI (https://www.horizon-ui.com/)
-
-* Designed and Coded by Simmmple
-
-=========================================================
-
-* The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-
-*/
-
-import React from "react";
+import React, { useState } from "react";
 
 // Chakra imports
 import {
@@ -32,6 +10,17 @@ import {
   Text,
   useColorModeValue,
   SimpleGrid,
+  Stack,
+  VStack,
+  FormControl,
+  FormLabel,
+  Input,
+  InputRightElement,
+  Icon,
+  InputGroup,
+  Checkbox,
+  Select,
+  InputLeftElement,
 } from "@chakra-ui/react";
 
 // Custom components
@@ -54,20 +43,156 @@ import Avatar3 from "assets/img/avatars/avatar3.png";
 import Avatar4 from "assets/img/avatars/avatar4.png";
 import tableDataTopCreators from "views/admin/marketplace/variables/tableDataTopCreators.json";
 import { tableColumnsTopCreators } from "views/admin/marketplace/variables/tableColumnsTopCreators";
+import ColumnsTable from "../dataTables/components/ColumnsTable";
+import {
+  columnsDataDevelopment,
+  columnsDataCheck,
+  columnsDataColumns,
+  columnsDataComplex,
+} from "../dataTables/variables/columnsData";
+import tableDataColumns from "../dataTables/variables/tableDataColumns.json";
+import { NavLink, useHistory } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { faDollarSign } from "@fortawesome/free-solid-svg-icons";
 
 export default function Marketplace() {
-  // Chakra Color Mode
-  const textColor = useColorModeValue("secondaryGray.900", "white");
+  // // Chakra Color Mode
+  // const textColor = useColorModeValue("secondaryGray.900", "white");
+  // const textColorBrand = useColorModeValue("brand.500", "white");
+
+  const textColor = useColorModeValue("navy.700", "white");
+  const textColorSecondary = "gray.400";
+  // const textColorDetails = useColorModeValue("navy.700", "secondaryGray.600");
   const textColorBrand = useColorModeValue("brand.500", "white");
+  const brandStars = useColorModeValue("brand.500", "brand.400");
+
+
+  const [tokenMethod, setTokenMethod] = useState({
+    token: "",
+    amount: ''
+  });
+
+  console.log("🚀 ~ file: index.jsx ~ line 61 ~ handler ~ obj", tokenMethod.token);
+  const tokenHandler = (e) => {
+    setTokenMethod({ ...tokenMethod, token: e.target.value });
+  };
+
+  const changeHandler = (e) => {
+    setTokenMethod({ ...tokenMethod, amount: e.target.value });
+  };
+
+  const dispatch = useDispatch();
+  const history = useHistory();
+
+  const submitHandler = () => {
+    console.log("first", tokenMethod.amount);
+    // dispatch(registerUser(dataObj, history))
+  };
+
   return (
     <Box pt={{ base: "180px", md: "80px", xl: "80px" }}>
+      <VStack width={"100%"} alignItems={"flex-start"} spacing={10}>
+        <Stack
+          direction="column"
+          w={{ base: "50%" }}
+          background="white"
+          borderRadius="20px"
+          mx={{ base: "auto", lg: "unset" }}
+          p={"20px"}
+          alignItems={"flex-start"}
+        >
+          <FormControl flexDirection={"column"}>
+            <FormLabel
+              display="flex"
+              ms="4px"
+              fontSize="sm"
+              fontWeight="500"
+              color={textColor}
+              mb="8px"
+            >
+              Method<Text color={brandStars}>*</Text>
+            </FormLabel>
+
+            <Select
+              borderRadius="16px"
+              placeholder="Select Method"
+              variant="outline"
+              size="lg"
+              fontSize='0.875rem'
+              fontWeight={'500'}
+              color='#1b254b'
+              _placeholder={{color: 'red !important'}}
+              onChange={tokenHandler}
+              value={tokenMethod.token}
+            >
+              <option value="Option 1">USDT (TRC20)</option>
+              <option value="Option 2">Option 2</option>
+              <option value="Option 3">Option 3</option>
+            </Select>
+
+            <FormLabel
+              display="flex"
+              ms="4px"
+              fontSize="sm"
+              fontWeight="500"
+              color={textColor}
+              mt="16px"
+              name='amount'
+            >
+              Amount<Text color={brandStars}>*</Text>
+            </FormLabel>
+            <InputGroup display={'flex'} flexDirection={'row'} alignItems={'center'}>
+              <InputLeftElement
+                pointerEvents="none"
+                color="gray.300"
+                fontSize="1.2em"
+                children="$"
+                height='70%'
+              />
+              <Input
+                isRequired={true}
+                variant="auth"
+                fontSize="sm"
+                ms={{ base: "0px", md: "0px" }}
+                type="number"
+                name="amount"
+                placeholder="Enter amount"
+                mb="24px"
+                fontWeight="500"
+                size="lg"
+                onChange={changeHandler}
+              />
+            </InputGroup>
+
+            <Button
+              fontSize="sm"
+              variant="brand"
+              fontWeight="500"
+              w="100%"
+              h="50"
+              mb="24px"
+              onClick={submitHandler}
+            >
+              Submit
+            </Button>
+          </FormControl>
+        </Stack>
+
+        <Stack width={"100%"}>
+          <ColumnsTable
+            columnsData={columnsDataColumns}
+            tableData={tableDataColumns}
+          />
+        </Stack>
+      </VStack>
+
       {/* Main Fields */}
-      <Grid
+      {/* <Grid
         mb='20px'
         gridTemplateColumns={{ xl: "repeat(3, 1fr)", "2xl": "1fr 0.46fr" }}
         gap={{ base: "20px", xl: "20px" }}
-        display={{ base: "block", xl: "grid" }}>
-        <Flex
+        display={{ base: "block", xl: "grid" }}> */}
+      {/* <Flex
           flexDirection='column'
           gridArea={{ xl: "1 / 1 / 2 / 3", "2xl": "1 / 1 / 2 / 2" }}>
           <Banner />
@@ -297,8 +422,8 @@ export default function Marketplace() {
               price='0.91 ETH'
             />
           </Card>
-        </Flex>
-      </Grid>
+        </Flex> */}
+      {/* </Grid> */}
       {/* Delete Product */}
     </Box>
   );
