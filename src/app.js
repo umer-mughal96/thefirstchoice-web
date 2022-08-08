@@ -13,6 +13,8 @@ import store, {persistor} from "./store";
 import {Provider} from "react-redux";
 import {PersistGate} from "redux-persist/integration/react";
 import axios from 'axios'
+import VerifyAccount from "views/auth/verifyAccount";
+
 
 export const App = () => {
 
@@ -36,6 +38,7 @@ export const App = () => {
 							<Route path={`/auth`} component={AuthLayout} />
 							<Route path={`/admin`} component={AdminLayout} />
 							<Route path={`/rtl`} component={RTLLayout} />
+							<Route path={`/activate`} component={VerifyAccount} />
 							<Redirect from="/" to="/admin" />
 						</Switch>
 					</HashRouter>

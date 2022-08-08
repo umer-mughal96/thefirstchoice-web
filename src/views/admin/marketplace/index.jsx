@@ -61,6 +61,7 @@ export default function Marketplace() {
   // const textColorBrand = useColorModeValue("brand.500", "white");
 
   const textColor = useColorModeValue("navy.700", "white");
+  const bgColor = useColorModeValue("white","navy.700");
   const textColorSecondary = "gray.400";
   // const textColorDetails = useColorModeValue("navy.700", "secondaryGray.600");
   const textColorBrand = useColorModeValue("brand.500", "white");
@@ -95,7 +96,7 @@ export default function Marketplace() {
         <Stack
           direction="column"
           w={{ base: "50%" }}
-          background={brandStars}
+          background={bgColor}
           borderRadius="20px"
           mx={{ base: "auto", lg: "unset" }}
           p={"20px"}
@@ -120,7 +121,7 @@ export default function Marketplace() {
               size="lg"
               fontSize='0.875rem'
               fontWeight={'500'}
-              color='#1b254b'
+              color={textColor}
               _placeholder={{color: 'red !important'}}
               onChange={tokenHandler}
               value={tokenMethod.token}

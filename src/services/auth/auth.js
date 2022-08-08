@@ -15,4 +15,7 @@ export const getAllUserService = async () => {
     
     await axios.get(`/api/v1/user/account`)
     
-} 
+}
+
+export const activateAccountService = async (token) => await axios.post(`/api/v1/auth/verify-acc?token=${token}`)
+

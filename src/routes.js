@@ -184,6 +184,13 @@ const routes = [
     path: "/change-password",
     icon: <Icon as={MdLock} width='20px' height='20px' color='inherit' />,
     component: ChangePassword,
+  },
+  {
+    name: "Verify Account",
+    layout: "/auth",
+    path: "/activate",
+    icon: <Icon as={MdLock} width='20px' height='20px' color='inherit' />,
+    component: ChangePassword,
   }
   ,
   {

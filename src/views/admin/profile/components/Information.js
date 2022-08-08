@@ -13,7 +13,7 @@ export default function Information(props) {
   return (
     <Card bg={bg} {...rest}>
       <Stack display={'flex'} flexDirection={'column'} alignItems={'center'} spacing={4}>
-      <Heading color={'#1B254B'} fontWeight={'500'} fontSize={'1.5rem'}>BASIC NEW</Heading>
+      <Heading color={textColorPrimary} fontWeight={'500'} fontSize={'1.5rem'}>BASIC NEW</Heading>
         
         <HStack height={'30px'} alignItems={'flex-end'} spacing={1}>
         

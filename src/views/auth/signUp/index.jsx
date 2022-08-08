@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { NavLink, useHistory } from "react-router-dom";
 // Chakra imports
 import {
@@ -15,7 +15,7 @@ import {
   InputRightElement,
   Text,
   useColorModeValue,
-  Stack
+  Stack,
 } from "@chakra-ui/react";
 // Custom components
 import { HSeparator } from "components/separator/Separator";
@@ -26,10 +26,10 @@ import { FcGoogle } from "react-icons/fc";
 import { MdOutlineRemoveRedEye } from "react-icons/md";
 import { RiEyeCloseLine } from "react-icons/ri";
 import CountryList from "./component/CountryList";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { registerUser } from "actions/auth/auth";
 
-const SignUp = () => {
+const SignUp = (props) => {
   // Chakra color mode
   const textColor = useColorModeValue("navy.700", "white");
   const textColorSecondary = "gray.400";
@@ -49,36 +49,52 @@ const SignUp = () => {
   const [show, setShow] = React.useState(false);
   const handleClick = () => setShow(!show);
 
-  const [countryName, setCountryName] = useState('')
+  const query = new URLSearchParams(props.location.search);
+  console.log(
+    "🚀 ~ file: index.jsx ~ line 54 ~ SignUp ~ query",
+    query.get("ref")
+  );
+  const refUserName = query.get("ref");
 
-    const [dataObj, setDataObj] = useState({
-      fullName: '',
-      username: '',
-      email: '',
-      phoneNumber: '',
-      password: '',
-      confirmpassword: '',
-      country: countryName,
-      referralUsername: '',
-    })
+  const [countryName, setCountryName] = useState("");
 
-    const handler = (obj) =>{
-      setDataObj({...dataObj, country: obj.label})
-    console.log("🚀 ~ file: index.jsx ~ line 61 ~ handler ~ obj", obj)
+  const [dataObj, setDataObj] = useState({
+    fullName: "",
+    username: "",
+    email: "",
+    phoneNumber: "",
+    password: "",
+    confirmpassword: "",
+    country: countryName,
+    // referralUsername: refUserName,
+  });
+
+  const [referralUsername, setReferralUsername] = useState(refUserName);
+
+  const handler = (obj) => {
+    setDataObj({ ...dataObj, country: obj.label });
+    console.log("🚀 ~ file: index.jsx ~ line 61 ~ handler ~ obj", obj);
+  };
+
+  const changeHandler = (e) => {
+    setDataObj({ ...dataObj, [e.target.name]: e.target.value });
+  };
+
+  const auth = useSelector((state) => state.Auth);
+  console.log("asd", auth);
+
+  const dispatch = useDispatch();
+  const history = useHistory();
+
+  useEffect(() => {
+    if (refUserName) dataObj.referralUsername = referralUsername;
+  }, [refUserName]);
+  const submitHandler = () => {
+    if (referralUsername && dataObj.password === dataObj.confirmpassword) {
+      console.log("first", dataObj);
+      dispatch(registerUser(dataObj, history));
     }
-
-    const changeHandler = (e) =>{
-      setDataObj({...dataObj, [e.target.name]: e.target.value})
-    }
-
-    const dispatch = useDispatch()
-    const history = useHistory()
-
-    const submitHandler = () =>{
-      console.log("first", dataObj)
-      dispatch(registerUser(dataObj, history))
-      
-    }
+  };
 
   return (
     <DefaultAuth illustrationBackground={illustration} image={illustration}>
@@ -95,7 +111,7 @@ const SignUp = () => {
         mt={{ base: "40px", md: "8vh" }}
         flexDirection="column"
       >
-        <Box me="auto">
+        <Box me="auto" mb={6}>
           <Heading color={textColor} fontSize="36px" mb="10px">
             Sign Up
           </Heading>
@@ -110,9 +126,9 @@ const SignUp = () => {
           mx={{ base: "auto", lg: "unset" }}
           me="auto"
           mb={{ base: "20px", md: "auto" }}
-          h={'800px'}
+          h={"800px"}
         >
-          <FormControl flexDirection={'column'}>
+          <FormControl flexDirection={"column"}>
             <FormLabel
               display="flex"
               ms="4px"
@@ -129,7 +145,7 @@ const SignUp = () => {
               fontSize="sm"
               ms={{ base: "0px", md: "0px" }}
               type="fullName"
-              name='fullName'
+              name="fullName"
               placeholder="Full Name"
               mb="24px"
               fontWeight="500"
@@ -153,7 +169,7 @@ const SignUp = () => {
               fontSize="sm"
               ms={{ base: "0px", md: "0px" }}
               type="username"
-              name='username'
+              name="username"
               placeholder="Username"
               mb="24px"
               fontWeight="500"
@@ -193,7 +209,7 @@ const SignUp = () => {
               color={textColor}
               mb="8px"
             >
-            Phone Number<Text color={brandStars}>*</Text>
+              Phone Number<Text color={brandStars}>*</Text>
             </FormLabel>
             <Input
               isRequired={true}
@@ -209,8 +225,6 @@ const SignUp = () => {
               onChange={changeHandler}
             />
 
-            
-
             <FormLabel
               ms="4px"
               fontSize="sm"
@@ -225,7 +239,7 @@ const SignUp = () => {
                 isRequired={true}
                 fontSize="sm"
                 placeholder="Password"
-                name='password'
+                name="password"
                 mb="24px"
                 size="lg"
                 type={show ? "text" : "password"}
@@ -241,7 +255,6 @@ const SignUp = () => {
                 />
               </InputRightElement>
             </InputGroup>
-
 
             <FormLabel
               ms="4px"
@@ -273,7 +286,7 @@ const SignUp = () => {
                 />
               </InputRightElement>
             </InputGroup>
-            
+
             <FormLabel
               display="flex"
               ms="4px"
@@ -284,9 +297,8 @@ const SignUp = () => {
             >
               Select Country<Text color={brandStars}>*</Text>
             </FormLabel>
-            
-            <CountryList handler={handler}/>
-            
+
+            <CountryList handler={handler} />
 
             <FormLabel
               display="flex"
@@ -300,16 +312,15 @@ const SignUp = () => {
             </FormLabel>
             <Input
               isRequired={true}
+              isDisabled
               variant="auth"
               fontSize="sm"
               ms={{ base: "0px", md: "0px" }}
-              type="name"
               placeholder="Referal Username"
-              name="referralUsername"
               mb="24px"
               fontWeight="500"
               size="lg"
-              onChange={changeHandler}
+              value={refUserName}
             />
             <Flex justifyContent="space-between" align="center" mb="24px">
               <FormControl display="flex" alignItems="center">
@@ -340,6 +351,8 @@ const SignUp = () => {
               </NavLink>
             </Flex>
             <Button
+              isLoading={auth.loading}
+              loadingText="Sign Up"
               fontSize="sm"
               variant="brand"
               fontWeight="500"
@@ -351,9 +364,7 @@ const SignUp = () => {
               Sign Up
             </Button>
           </FormControl>
-          
         </Stack>
-        
       </Flex>
     </DefaultAuth>
   );
