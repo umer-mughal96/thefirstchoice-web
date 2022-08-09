@@ -11,7 +11,7 @@ import {
 
 // Admin Imports
 import MainDashboard from "views/admin/default";
-import AddFunds from "views/admin/marketplace";
+import AddFunds from "views/admin/addFund";
 import Profile from "views/admin/profile";
 import DataTables from "views/admin/dataTables";
 import RTL from "views/admin/rtl";

@@ -24,9 +24,9 @@ import {
 } from "@chakra-ui/react";
 
 // Custom components
-import Banner from "views/admin/marketplace/components/Banner";
-import TableTopCreators from "views/admin/marketplace/components/TableTopCreators";
-import HistoryItem from "views/admin/marketplace/components/HistoryItem";
+import Banner from "views/admin/addFund/components/Banner";
+import TableTopCreators from "views/admin/addFund/components/TableTopCreators";
+import HistoryItem from "views/admin/addFund/components/HistoryItem";
 import NFT from "components/card/NFT";
 import Card from "components/card/Card.js";
 
@@ -41,8 +41,8 @@ import Avatar1 from "assets/img/avatars/avatar1.png";
 import Avatar2 from "assets/img/avatars/avatar2.png";
 import Avatar3 from "assets/img/avatars/avatar3.png";
 import Avatar4 from "assets/img/avatars/avatar4.png";
-import tableDataTopCreators from "views/admin/marketplace/variables/tableDataTopCreators.json";
-import { tableColumnsTopCreators } from "views/admin/marketplace/variables/tableColumnsTopCreators";
+import tableDataTopCreators from "views/admin/addFund/variables/tableDataTopCreators.json";
+import { tableColumnsTopCreators } from "views/admin/addFund/variables/tableColumnsTopCreators";
 import ColumnsTable from "../dataTables/components/ColumnsTable";
 import {
   columnsDataDevelopment,
@@ -55,7 +55,7 @@ import { NavLink, useHistory } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { faDollarSign } from "@fortawesome/free-solid-svg-icons";
 
-export default function Marketplace() {
+export default function AddFund() {
   // // Chakra Color Mode
   // const textColor = useColorModeValue("secondaryGray.900", "white");
   // const textColorBrand = useColorModeValue("brand.500", "white");

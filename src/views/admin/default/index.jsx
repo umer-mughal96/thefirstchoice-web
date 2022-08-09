@@ -33,6 +33,8 @@ import {
   Stack,
   useColorModeValue,
 } from "@chakra-ui/react";
+import { getUserAccount } from "actions/admin/admin";
+import { getUser } from "actions/admin/admin";
 import { getAllUsers } from "actions/auth/auth";
 // Assets
 import Usa from "assets/img/dashboards/usa.png";
@@ -65,14 +67,16 @@ import tableDataComplex from "views/admin/default/variables/tableDataComplex.jso
 
 
 
-export default function UserReports() {
+export default function UserReports(props) {
   // Chakra Color Mode
   const brandColor = useColorModeValue("brand.500", "white");
   const boxBg = useColorModeValue("secondaryGray.300", "whiteAlpha.100");
 
+  
+
   const dispatch = useDispatch();
   useEffect(() => {
-    dispatch(getAllUsers());
+    dispatch(getUserAccount());
   }, []);
   return (
     <Box pt={{ base: "130px", md: "80px", xl: "80px" }}>

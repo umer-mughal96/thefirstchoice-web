@@ -7,7 +7,7 @@ console.log("🚀 ~ file: notifications.js ~ line 5 ~ SuccessNoty ~ msg", msg)
         Swal.fire({  
             icon: 'success',
             title: msg.loginUser ? `Hello${" "}${msg?.loginUser?.username}`: msg.msg,  
-            text: msg.loginUser ? "Your are Successfully LoggedIn" : 'Your are Successfully Registered',
+            text: msg ? msg : msg.loginUser ? "Your are Successfully LoggedIn" : 'Your are Successfully Registered',
           })
     )
 }
