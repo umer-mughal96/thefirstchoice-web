@@ -21,6 +21,11 @@ import {
   Checkbox,
   Select,
   InputLeftElement,
+  HStack,
+  OrderedList,
+  ListItem,
+  UnorderedList,
+  Heading,
 } from "@chakra-ui/react";
 
 // Custom components
@@ -61,19 +66,21 @@ export default function AddFund() {
   // const textColorBrand = useColorModeValue("brand.500", "white");
 
   const textColor = useColorModeValue("navy.700", "white");
-  const bgColor = useColorModeValue("white","navy.700");
+  const bgColor = useColorModeValue("white", "navy.700");
   const textColorSecondary = "gray.400";
   // const textColorDetails = useColorModeValue("navy.700", "secondaryGray.600");
   const textColorBrand = useColorModeValue("brand.500", "white");
   const brandStars = useColorModeValue("brand.500", "brand.400");
 
-
   const [tokenMethod, setTokenMethod] = useState({
     token: "",
-    amount: ''
+    amount: "",
   });
 
-  console.log("🚀 ~ file: index.jsx ~ line 61 ~ handler ~ obj", tokenMethod.token);
+  console.log(
+    "🚀 ~ file: index.jsx ~ line 61 ~ handler ~ obj",
+    tokenMethod.token
+  );
   const tokenHandler = (e) => {
     setTokenMethod({ ...tokenMethod, token: e.target.value });
   };
@@ -85,7 +92,12 @@ export default function AddFund() {
   const dispatch = useDispatch();
   const history = useHistory();
 
+  const [firstVariation, setFirstVariation] = useState(true)
+  const [variationShow, setVariationShow] = useState(false)
+
   const submitHandler = () => {
+    setVariationShow(true)
+    setFirstVariation(false)
     console.log("first", tokenMethod.amount);
     // dispatch(registerUser(dataObj, history))
   };
@@ -93,6 +105,8 @@ export default function AddFund() {
   return (
     <Box pt={{ base: "180px", md: "80px", xl: "80px" }}>
       <VStack width={"100%"} alignItems={"flex-start"} spacing={10}>
+        {firstVariation &&
+
         <Stack
           direction="column"
           w={{ base: "50%" }}
@@ -102,6 +116,16 @@ export default function AddFund() {
           p={"20px"}
           alignItems={"flex-start"}
         >
+          <Stack >
+            <Text
+              color={textColor}
+              fontSize="22px"
+              fontWeight="700"
+              lineHeight="100%"
+            >
+              Add Funds
+            </Text>
+          </Stack>
           <FormControl flexDirection={"column"}>
             <FormLabel
               display="flex"
@@ -178,6 +202,197 @@ export default function AddFund() {
             </Button>
           </FormControl>
         </Stack>
+
+}
+
+
+        {variationShow && 
+        <HStack width={'100%'} spacing={6} alignItems={'flex-start'}>
+        <Stack
+          direction="column"
+          w={{ base: "50%" }}
+          background={bgColor}
+          borderRadius="20px"
+          mx={{ base: "auto", lg: "unset" }}
+          p={"20px"}
+          alignItems={"flex-start"}
+        >
+          <Stack>
+            <Text
+              color={textColor}
+              fontSize="22px"
+              fontWeight="700"
+              lineHeight="100%"
+            >
+              Add Funds
+            </Text>
+          </Stack>
+          <FormControl flexDirection={"column"} pt={4}>
+            <HStack width={'100%'}>
+              
+
+              <VStack width={'75%'} alignItems={'flex-start'}>
+                <FormLabel
+                  display="flex"
+                  ms="4px"
+                  fontSize="sm"
+                  fontWeight="500"
+                  color={textColor}
+                  mt="16px"
+                  name="amount"
+                >
+                  USDT (TRC 20) WALLET ADDRESS<Text color={brandStars}>*</Text>
+                </FormLabel>
+                <InputGroup
+                  display={"flex"}
+                  flexDirection={"row"}
+                  alignItems={"center"}
+                >
+                  <Input
+                    isRequired={true}
+                    isDisabled
+                    variant="auth"
+                    fontSize="sm"
+                    ms={{ base: "0px", md: "0px" }}
+                    type="number"
+                    name="amount"
+                    placeholder="Wallett Address"
+                    mb="24px"
+                    fontWeight="500"
+                    size="lg"
+                    onChange={changeHandler}
+                  />
+                </InputGroup>
+
+                </VStack>
+
+                <VStack width={'25%'} alignItems={'flex-start'}>
+                <FormLabel
+                  display="flex"
+                  ms="4px"
+                  fontSize="sm"
+                  fontWeight="500"
+                  color={textColor}
+                  mt="16px"
+                  name="amount"
+                >
+                  NETWORK<Text color={brandStars}>*</Text>
+                </FormLabel>
+                <InputGroup
+                  display={"flex"}
+                  flexDirection={"row"}
+                  alignItems={"center"}
+                >
+                  <Input
+                    isRequired={true}
+                    variant="auth"
+                    fontSize="sm"
+                    ms={{ base: "0px", md: "0px" }}
+                    type="number"
+                    name="amount"
+                    placeholder="TRC 20"
+                    mb="24px"
+                    fontWeight="500"
+                    size="lg"
+                    onChange={changeHandler}
+                  />
+                </InputGroup>
+              </VStack>
+            </HStack>
+
+            <FormLabel
+              display="flex"
+              ms="4px"
+              fontSize="sm"
+              fontWeight="500"
+              color={textColor}
+              mt="16px"
+              name="amount"
+            >
+              Transaction ID<Text color={brandStars}>*</Text>
+            </FormLabel>
+            <InputGroup
+              display={"flex"}
+              flexDirection={"row"}
+              alignItems={"center"}
+            >
+              <Input
+                isRequired={true}
+                variant="auth"
+                fontSize="sm"
+                ms={{ base: "0px", md: "0px" }}
+                type="number"
+                name="amount"
+                placeholder="eg:67503401416"
+                mb="24px"
+                fontWeight="500"
+                size="lg"
+                onChange={changeHandler}
+              />
+            </InputGroup>
+
+            <Button
+              fontSize="sm"
+              variant="brand"
+              fontWeight="500"
+              w="100%"
+              h="50"
+              mb="24px"
+              onClick={submitHandler}
+            >
+              Deposit
+            </Button>
+          </FormControl>
+        </Stack>
+
+        <Stack
+          direction="column"
+          w={{ base: "50%" }}
+          background={bgColor}
+          borderRadius="20px"
+          mx={{ base: "auto", lg: "unset" }}
+          p={"20px"}
+          alignItems={"flex-start"}
+          pb={4}
+        >
+          <Stack>
+            <Text
+              color={textColor}
+              fontSize="22px"
+              fontWeight="700"
+              lineHeight="100%"
+            >
+              How to add Funds?
+            </Text>
+          </Stack>
+
+          <Stack>
+            <OrderedList color={'#A0AEC0'}>
+              <ListItem>Login to your binance account</ListItem>
+              <ListItem>After login click withdraw, set coin, add atleast one address that is given below, in Recipient's Coin Address
+                <UnorderedList py={4} pl={4}>
+                  <ListItem>
+                    <VStack alignItems={'flex-start'} >
+                      <Heading color={'white'} fontSize={'20px'}>USDT WALLET ADDRESS:</Heading>
+                      <Text >TEtzirXFHgSPmgjWBupMi5wbaETexsHkFR</Text>
+                    </VStack>
+                  </ListItem>
+                </UnorderedList>
+              </ListItem>
+              <ListItem>Please ensure that the deposit and withdrawal are on the same network, otherwise the withdrawal will fail.</ListItem>
+              <ListItem>Add amount</ListItem>
+              <ListItem>And then submit after submit you shall get an transaction id put that id in below then click deposit</ListItem>
+
+            </OrderedList>
+
+            <Heading bgColor={'navy.800'} p={2} width={'max-content'} fontSize={'1.5rem'} color={'white'}>Valid Formats of Transaction Ids</Heading>
+            <OrderedList pl={4} color={'#A0AEC0'}>
+              <ListItem>67503401416</ListItem>
+            </OrderedList>
+          </Stack>
+        </Stack>
+        </HStack>
+        }
 
         <Stack width={"100%"}>
           <ColumnsTable
