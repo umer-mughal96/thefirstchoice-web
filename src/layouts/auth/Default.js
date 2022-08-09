@@ -1,5 +1,5 @@
 // Chakra imports
-import { Box, Flex, Icon, Text } from "@chakra-ui/react";
+import { Box, Flex, Icon, Stack, Text } from "@chakra-ui/react";
 import PropTypes from "prop-types";
 import React from "react";
 import Footer from "components/footer/FooterAuth";
@@ -71,7 +71,9 @@ function AuthIllustration(props) {
             position='absolute'
             borderBottomLeftRadius={{ lg: "120px", xl: "200px" }}></Flex>
         </Box>
-        {/* <Footer /> */}
+        <Stack width={'100%'} py={4} pt={32}>
+        <Footer />
+        </Stack>
       </Flex>
       <FixedPlugin />
     </Flex>
