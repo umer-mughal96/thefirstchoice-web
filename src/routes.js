@@ -25,7 +25,6 @@ import ForgetPassword from "views/auth/forgetPassword";
 import ChangePassword from "views/auth/changePasword";
 import Referals from "views/admin/referals";
 import Withdraw from "views/admin/withdraw";
-import Timeline from "views/admin/timeline";
 import UserSupport from "views/admin/userSupport";
 
 
@@ -126,21 +125,6 @@ const routes = [
     ),
     component: UserSupport,
     secondary: true,
-  },
-  {
-    name: "Timeline",
-    layout: "/admin",
-    path: "/timeline",
-    icon: (
-      <Icon
-        as={MdOutlineShoppingCart}
-        width='20px'
-        height='20px'
-        color='inherit'
-      />
-    ),
-    component: Timeline,
-    secondary: true,
   }
   ,
   {
@@ -151,9 +135,9 @@ const routes = [
     component: DataTables,
   },
   {
-    name: "Profile",
+    name: "Personal Details",
     layout: "/admin",
-    path: "/profile",
+    path: "/personal-details",
     icon: <Icon as={MdPerson} width='20px' height='20px' color='inherit' />,
     component: Profile,
   },

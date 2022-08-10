@@ -256,7 +256,7 @@ export default function AddFund() {
                     ms={{ base: "0px", md: "0px" }}
                     type="number"
                     name="amount"
-                    placeholder="Wallett Address"
+                    placeholder="Wallett Address by Admin"
                     mb="24px"
                     fontWeight="500"
                     size="lg"
@@ -276,7 +276,7 @@ export default function AddFund() {
                   mt="16px"
                   name="amount"
                 >
-                  NETWORK<Text color={brandStars}>*</Text>
+                  Copy Address<Text color={brandStars}>*</Text>
                 </FormLabel>
                 <InputGroup
                   display={"flex"}
@@ -290,7 +290,7 @@ export default function AddFund() {
                     ms={{ base: "0px", md: "0px" }}
                     type="number"
                     name="amount"
-                    placeholder="TRC 20"
+                    placeholder="Copy"
                     mb="24px"
                     fontWeight="500"
                     size="lg"

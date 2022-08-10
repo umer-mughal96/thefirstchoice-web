@@ -32,7 +32,7 @@ export default function Information(props) {
           Daily Income : ${packages.dailyIncome}
           </ListItem>
           <ListItem color={textColorPrimary} fontWeight='500' fontSize='md' ml='0px'>
-          Validity : 205 Days
+          Validity : 365 Days
           </ListItem>
           <ListItem color={textColorPrimary} fontWeight='500' fontSize='md' ml='0px'>
           Unlock Level : Level {packages.unlockLevels}
