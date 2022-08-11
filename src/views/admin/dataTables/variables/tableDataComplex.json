@@ -1,26 +1,26 @@
 [
   {
-    "name":"Marketplace",
+    "ticket no":"Marketplace",
     "status": "Approved",
     "date": "24.Jan.2021",
-    "progress": 75.5  
+    "action": 75.5  
   },
   {
-    "name":"Marketplace",
+    "ticket no":"Marketplace",
     "status": "Disable",
     "date": "30.Dec.2021",
-    "progress": 25.5  
+    "action": 25.5  
   },
   {
-    "name":"Marketplace",
+    "ticket no":"Marketplace",
     "status": "Error",
     "date": "20.May.2021",
-    "progress": 90  
+    "action": 90  
   },
   {
-    "name":"Marketplace",
+    "ticket no":"Marketplace",
     "status": "Approved",
     "date": "12.Jul.2021",
-    "progress": 50.5  
+    "action": 50.5  
   }
 ]

@@ -69,8 +69,8 @@ export const columnsDataColumns = [
 
 export const columnsDataComplex = [
   {
-    Header: "NAME",
-    accessor: "name",
+    Header: "TICKET NO",
+    accessor: "ticket no",
   },
   {
     Header: "STATUS",
@@ -81,7 +81,7 @@ export const columnsDataComplex = [
     accessor: "date",
   },
   {
-    Header: "PROGRESS",
-    accessor: "progress",
+    Header: "ACTION",
+    accessor: "action",
   },
 ];

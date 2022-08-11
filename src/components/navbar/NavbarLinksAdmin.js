@@ -26,6 +26,9 @@ import { MdNotificationsNone, MdInfoOutline } from "react-icons/md";
 import { IoMdMoon, IoMdSunny } from "react-icons/io";
 import { FaEthereum } from "react-icons/fa";
 import routes from "routes.js";
+import { useDispatch } from "react-redux";
+import { logoutUser } from "actions/auth/auth";
+import { useHistory } from "react-router-dom";
 export default function HeaderLinks(props) {
   const { secondary } = props;
   const { colorMode, toggleColorMode } = useColorMode();
@@ -43,6 +46,23 @@ export default function HeaderLinks(props) {
     "14px 17px 40px 4px rgba(112, 144, 176, 0.06)"
   );
   const borderButton = useColorModeValue("secondaryGray.500", "whiteAlpha.200");
+
+  console.log('getToken', props)
+  const query = new URLSearchParams(props.location?.search);
+  console.log(
+    "🚀 ~ file: index.jsx ~ line 54 ~ SignUp ~ query",
+    query.get("token")
+  );
+  const token = query.get("token");
+
+
+  const dispatch = useDispatch()
+  const history = useHistory()
+  const logoutHandler = () =>{
+    dispatch(logoutUser(token ,history))
+  }
+
+
   return (
     <Flex
       w={{ sm: "100%", md: "auto" }}
@@ -275,7 +295,8 @@ export default function HeaderLinks(props) {
               _focus={{ bg: "none" }}
               color='red.400'
               borderRadius='8px'
-              px='14px'>
+              px='14px'
+              onClick={logoutHandler}>
               <Text fontSize='sm'>Log out</Text>
             </MenuItem>
           </Flex>

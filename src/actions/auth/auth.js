@@ -6,6 +6,7 @@ import { updateUserService } from "services/auth/auth";
 import { getAllUserService } from "services/auth/auth";
 import { SuccessNoty, ErrorNoty } from "utils/notifications";
 import { activateAccountService } from "services/auth/auth";
+import { logoutUserServive } from "services/auth/auth";
 
 
 
@@ -39,11 +40,31 @@ export const loginUser = (data, history) => async (dispatch) => {
 			SuccessNoty(res.data)
 			console.log('first')
 			dispatch({type: constants.LOGIN_USER_SUCCESS, payload: res.data.loginUser})
-			// history.push('/admin')
+			history.push('/admin')
 		}
 	} catch (err) {
 		ErrorNoty(err.message)
 		dispatch({type: constants.LOGIN_USER_FAILED, payload: err})
+    console.log("🚀 ~ file: auth.js ~ line 10 ~ registerUser ~ err", err)
+	}
+};
+
+
+export const logoutUser = (token ,history) => async (dispatch) => {
+	try {
+		dispatch({type: constants.USER_LOGOUT_REQUEST});
+		const res = await logoutUserServive(token)
+        console.log("🚀 ~ file: auth.js ~ line 27 ~ logoutUser ~ res", res)
+
+		if(res.data.success == true){
+			SuccessNoty(res.data)
+			console.log('first')
+			dispatch({type: constants.USER_LOGOUT_SUCCESS, payload: res.data})
+			history.push('/auth')
+		}
+	} catch (err) {
+		ErrorNoty(err.message)
+		dispatch({type: constants.USER_LOGOUT_FAILED, payload: err})
     console.log("🚀 ~ file: auth.js ~ line 10 ~ registerUser ~ err", err)
 	}
 };

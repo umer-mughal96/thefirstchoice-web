@@ -45,6 +45,18 @@ export const Auth = (state = iniitialState, action) => {
 				error: payload
 			}
 
+			case authConstants.USER_LOGOUT_SUCCESS:
+				return {
+					...state,
+					loading: false
+				}
+				case authConstants.USER_LOGOUT_FAILED:
+			return {
+				...state,
+				loading: false,
+				error: payload
+			}
+
 
 			case authConstants.RECOVERY_USER_SUCCESS:
 				return {

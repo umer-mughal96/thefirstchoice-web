@@ -1,6 +1,5 @@
 import { Button, Heading, Image, Stack,Text } from "@chakra-ui/react";
 import React from "react";
-import Logo from '../../assets/img/landing/logo.png'
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faFileInvoiceDollar } from "@fortawesome/free-solid-svg-icons";
 import VerticalDivider from "./components/VerticalDivider";
@@ -12,6 +11,7 @@ import RoadMapBg from '../../assets/img/landing/roadmap-bg.gif'
 import MaturityAccount from "./components/MaturityAccount";
 import Roadmap from "./components/Roadmap";
 import HowToInvest from "./components/HowToInvest";
+import Logo from '../../assets/img/landing/logo.png'
 import { NavLink, Redirect, useHistory } from "react-router-dom";
 import ParticlesDefault from "./components/Particles";
 
@@ -21,10 +21,6 @@ const Index = () => {
   return (
     <Stack>
         
-        {/* <Stack>
-
-            <ParticlesDefault/>
-        </Stack> */}
         <Stack width={'100%'} bgImage={HeroBg} backgroundRepeat={'no-repeat'} backgroundSize={'cover'} px={40} >
             <Stack textAlign={'center'} py={'10px'}>
               <Heading fontSize={'1.5rem'} fontWeight={'bold'} color={'#1B254B'}>FirstChoice - Growth that give you the Confidence</Heading>
@@ -32,9 +28,9 @@ const Index = () => {
             </Stack>
 
             <Stack width={'100%'} marginTop={'0px !important'} minHeight={"800px"} bgImage={HeroBg} backgroundRepeat={'no-repeat'} backgroundSize={'cover'} px={40} >
-            <Stack direction={'row'} width={'100%'} justifyContent={'space-between'}>
+            <Stack direction={'row'} width={'100%'} minH={'150px'} alignItems='center' justifyContent={'space-between'}>
                 <Stack height={'70px'} justifyContent={'center'}>
-                  <Heading fontSize={'1.8rem'} fontWeight={'bold'} color={'#1B254B'}>The FirstChoice</Heading>
+                  <Image src={Logo} width={'11rem'} height={'11rem'}/>
                 </Stack>
                 <Stack direction={'row'} spacing={10} alignItems={'center'}>
                     <Heading fontSize={'1rem'} fontWeight={'600'} color={'#1B254B'}>Home</Heading>

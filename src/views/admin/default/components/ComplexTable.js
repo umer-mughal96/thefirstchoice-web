@@ -97,8 +97,9 @@ export default function ColumnsTable(props) {
             return (
               <Tr {...row.getRowProps()} key={index}>
                 {row.cells.map((cell, index) => {
+                  console.log('cell value',cell.column.Header)
                   let data = "";
-                  if (cell.column.Header === "NAME") {
+                  if (cell.column.Header === "TICKET NO") {
                     data = (
                       <Text color={textColor} fontSize='sm' fontWeight='700'>
                         {cell.value}
@@ -141,7 +142,7 @@ export default function ColumnsTable(props) {
                         {cell.value}
                       </Text>
                     );
-                  } else if (cell.column.Header === "PROGRESS") {
+                  } else if (cell.column.Header === "ACTION") {
                     data = (
                       <Flex align='center'>
                         <Progress
