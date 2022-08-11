@@ -1,26 +1,29 @@
 [
   {
-    "ticket no":"Marketplace",
-    "status": "Approved",
-    "date": "24.Jan.2021",
-    "action": 75.5  
+    "ticket":"1",
+    "activated": "Approved",
+    "createdAt": "24.Jan.2021",
+    "action": 3 
   },
   {
-    "ticket no":"Marketplace",
-    "status": "Disable",
-    "date": "30.Dec.2021",
-    "action": 25.5  
+    "ticket":"2",
+    "activated": "Approved",
+    "createdAt": "24.Jan.2021",
+    "action": 2
   },
   {
-    "ticket no":"Marketplace",
-    "status": "Error",
-    "date": "20.May.2021",
-    "action": 90  
+    "ticket":"3",
+    "activated": "Approved",
+    "createdAt": "24.Jan.2021",
+    "action": 1  
   },
   {
-    "ticket no":"Marketplace",
-    "status": "Approved",
-    "date": "12.Jul.2021",
-    "action": 50.5  
+    "ticket":"4",
+    "activated": "Approved",
+    "createdAt": "24.Jan.2021",
+    "action": 0  
   }
+  
+
+  
 ]

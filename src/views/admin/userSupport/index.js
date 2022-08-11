@@ -3,7 +3,7 @@ import React from 'react'
 import SupportBox from './components/SupportBox'
 import ComplexTable from '../dataTables/components/ComplexTable'
 import { columnsDataComplex } from '../dataTables/variables/columnsData'
-import tableDataComplex from "../dataTables/variables/tableDataComplex.json";
+import tableDataComplex from '../dataTables/variables/tableDataComplex.json'
 
 const UserSupport = () => {
   return (
