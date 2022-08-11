@@ -124,7 +124,7 @@ function SignIn() {
               ms={{ base: "0px", md: "0px" }}
               type='username'
               name='username'
-              placeholder='USERNAME'
+              placeholder='Username'
               mb='24px'
               fontWeight='500'
               size='lg'
@@ -142,7 +142,7 @@ function SignIn() {
               <Input
                 isRequired={true}
                 fontSize='sm'
-                placeholder='PASSWORD'
+                placeholder='Password'
                 name='password'
                 mb='24px'
                 size='lg'

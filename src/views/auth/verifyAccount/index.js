@@ -3,7 +3,7 @@ import { activateAccount } from "actions/auth/auth";
 import FixedPlugin from "components/fixedPlugin/FixedPlugin";
 import Footer from "components/footer/FooterAuth";
 import { SidebarContext } from "contexts/SidebarContext";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { FaChevronLeft } from "react-icons/fa";
 import { useDispatch } from "react-redux";
 import { NavLink, useHistory } from "react-router-dom";
@@ -22,10 +22,14 @@ const VerifyAccount = (props) => {
     query.get("token")
   );
   const token = query.get("token");
-  const submitHandler = () => {
+
+  useEffect(()=>{
     if(token != '')
     dispatch(activateAccount(token, history));
-  };
+  
+  },[])
+  
+    
 
 
   const [toggleSidebar, setToggleSidebar] = useState(false);

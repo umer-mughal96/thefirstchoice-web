@@ -28,8 +28,8 @@ const Index = () => {
 
             <Stack width={'100%'} marginTop={'0px !important'} minHeight={"800px"} bgImage={HeroBg} backgroundRepeat={'no-repeat'} backgroundSize={'cover'} px={40} >
             <Stack direction={'row'} width={'100%'} justifyContent={'space-between'}>
-                <Stack height={'70px'} width={'192px'}>
-                  <Image src={Logo} alt='image'/>
+                <Stack height={'70px'} justifyContent={'center'}>
+                  <Heading fontSize={'1.8rem'} fontWeight={'bold'} color={'#1B254B'}>The FirstChoice</Heading>
                 </Stack>
                 <Stack direction={'row'} spacing={10} alignItems={'center'}>
                     <Heading fontSize={'1rem'} fontWeight={'600'} color={'#1B254B'}>Home</Heading>

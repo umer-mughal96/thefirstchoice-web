@@ -90,6 +90,7 @@ const SignUp = (props) => {
     if (refUserName) dataObj.referralUsername = referralUsername;
   }, [refUserName]);
   const submitHandler = () => {
+    console.log('first', dataObj)
     if (referralUsername && dataObj.password === dataObj.confirmpassword) {
       console.log("first", dataObj);
       dispatch(registerUser(dataObj, history));

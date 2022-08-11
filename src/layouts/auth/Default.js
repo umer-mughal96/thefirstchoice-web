@@ -8,6 +8,7 @@ import FixedPlugin from "components/fixedPlugin/FixedPlugin";
 import { NavLink } from "react-router-dom";
 // Assets
 import { FaChevronLeft } from "react-icons/fa";
+// import illustrationBackground from '../../assets/img/landing/bannerbg.PNG'
 
 function AuthIllustration(props) {
   const { children, illustrationBackground } = props;
@@ -18,8 +19,8 @@ function AuthIllustration(props) {
         h={{
           sm: "initial",
           md: "unset",
-          lg: "100vh",
-          xl: "162vh",
+          lg: "100%",
+          // xl: "162vh",
         }}
         w='100%'
         maxW={{ md: "66%", lg: "1313px" }}

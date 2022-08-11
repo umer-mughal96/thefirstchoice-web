@@ -5,6 +5,7 @@ import routes from "routes.js";
 // Chakra imports
 import { Box, useColorModeValue } from "@chakra-ui/react";
 
+ 
 // Layout components
 import { SidebarContext } from "contexts/SidebarContext";
 
@@ -47,7 +48,7 @@ export default function Auth() {
           setToggleSidebar,
         }}>
         <Box
-          bg={authBg}
+          // bg={authBg}
           float='right'
           minHeight='100vh'
           height='100%'

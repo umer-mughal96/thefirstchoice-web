@@ -1,8 +1,11 @@
-import { Button, Stack } from '@chakra-ui/react'
+import { Button, Stack, useColorModeValue } from '@chakra-ui/react'
 import React from 'react'
 import { useHistory } from 'react-router-dom'
 
 const DefaultButton = (props) => {
+
+  const textColor = useColorModeValue("navy.700", "white");
+  const bgColor = useColorModeValue("white", "navy.700");
 
   const history = useHistory()
   const ClickHandler = () =>{

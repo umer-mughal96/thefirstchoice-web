@@ -6,9 +6,16 @@ import AuthLayout from "layouts/auth";
 import AdminLayout from "layouts/admin";
 import RTLLayout from "layouts/rtl";
 import { ChakraProvider } from "@chakra-ui/react";
+import {Provider} from "react-redux";
+import store, {persistor} from "./store";
+import {PersistGate} from "redux-persist/integration/react";
 import App from "./app.js";
 
 ReactDOM.render(
-  <App/>,
+  <Provider store={store}>
+    <PersistGate persistor={persistor}>
+      <App />
+    </PersistGate>
+  </Provider>,
   document.getElementById("root")
 );
