@@ -8,7 +8,7 @@ import FixedPlugin from "components/fixedPlugin/FixedPlugin";
 import { NavLink } from "react-router-dom";
 // Assets
 import { FaChevronLeft } from "react-icons/fa";
-// import illustrationBackground from '../../assets/img/landing/bannerbg.PNG'
+import AuthBg from '../../assets/img/landing/authBg.jpg'
 
 function AuthIllustration(props) {
   const { children, illustrationBackground } = props;
@@ -62,7 +62,7 @@ function AuthIllustration(props) {
           position='absolute'
           right='0px'>
           <Flex
-            bg={`url(${illustrationBackground})`}
+            bg={`url(${AuthBg})`}
             justify='center'
             align='end'
             w='100%'
