@@ -14,10 +14,8 @@ import MainDashboard from "views/admin/default";
 import AddFunds from "views/admin/addFund";
 import Profile from "views/admin/profile";
 import DataTables from "views/admin/dataTables";
-import RTL from "views/admin/rtl";
 import Membership from "views/admin/membership";
 import EarningHistory from "views/admin/earninghHistory";
-import Logout from 'views/admin/logout'
 
 // Auth Imports
 import SignInCentered from "views/auth/signIn";
@@ -177,14 +175,6 @@ const routes = [
     icon: <Icon as={MdLock} width='20px' height='20px' color='inherit' />,
     component: ChangePassword,
   }
-  ,
-  {
-    name: "Logout",
-    layout: "/admin",
-    path: "/logout",
-    icon: <Icon as={MdHome} width='20px' height='20px' color='inherit' />,
-    component: Logout,
-  },
 ];
 
 export default routes;

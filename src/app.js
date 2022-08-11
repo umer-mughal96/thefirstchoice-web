@@ -30,13 +30,11 @@ export const App = () => {
         <Switch>
           <Route exact path={"/"} component={Landing} />
           <Route path={`/auth`} component={AuthLayout} />
-          {auth.user?._id ? (
+          {auth.user?._id && (
             <Route path={`/admin`} component={AdminLayout} />
-          ) : (
-            <Redirect from="/admin" to="/" />
           )}
-          <Route path={`/rtl`} component={RTLLayout} />
           <Route path={`/activate`} component={VerifyAccount} />
+            <Redirect from="/admin" to="/auth" />
         </Switch>
       </HashRouter>
     </ChakraProvider>

@@ -13,6 +13,7 @@ import MaturityAccount from "./components/MaturityAccount";
 import Roadmap from "./components/Roadmap";
 import HowToInvest from "./components/HowToInvest";
 import { NavLink, Redirect, useHistory } from "react-router-dom";
+import ParticlesDefault from "./components/Particles";
 
 
 const Index = () => {
@@ -20,6 +21,10 @@ const Index = () => {
   return (
     <Stack>
         
+        {/* <Stack>
+
+            <ParticlesDefault/>
+        </Stack> */}
         <Stack width={'100%'} bgImage={HeroBg} backgroundRepeat={'no-repeat'} backgroundSize={'cover'} px={40} >
             <Stack textAlign={'center'} py={'10px'}>
               <Heading fontSize={'1.5rem'} fontWeight={'bold'} color={'#1B254B'}>FirstChoice - Growth that give you the Confidence</Heading>
