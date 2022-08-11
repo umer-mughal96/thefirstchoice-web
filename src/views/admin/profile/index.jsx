@@ -37,8 +37,14 @@ import PaymentAccounts from "./components/PaymentAccounts";
 
 export default function Overview() {
   const textColorPrimary = useColorModeValue("secondaryGray.900", "white");
+  const [openedTabName, setOpenedTabName]= useState('General')
+  console.log("🚀 ~ file: index.jsx ~ line 41 ~ Overview ~ openedTabName", openedTabName)
 
   const [general, setGeneral] = useState(false)
+
+  const getTabName = (val) =>{
+	setOpenedTabName(val);
+  }
   
   return (
     <Box pt={{ base: "130px", md: "80px", xl: "80px" }}>
@@ -56,6 +62,7 @@ export default function Overview() {
               _active={{ color: "#121212", backgroundColor: "#CBD6DC" }}
               _hover={{ color: "#121212", backgroundColor: "#CBD6DC" }}
               cursor={"pointer"}
+			  onClick={() =>getTabName('General')}
               // onClick={setGeneral(!general)}
             >
               <FontAwesomeIcon size="lg" icon={faUserAlt} />
@@ -70,6 +77,7 @@ export default function Overview() {
               py={3}
               display={"flex"}
               flexDirection={"row"}
+			  onClick={() =>getTabName('Change Password')}
               color={textColorPrimary}
               _active={{ color: "#121212", backgroundColor: "#CBD6DC" }}
               _hover={{ color: "#121212", backgroundColor: "#CBD6DC" }}
@@ -90,6 +98,7 @@ export default function Overview() {
               _active={{ color: "#121212", backgroundColor: "#CBD6DC" }}
               _hover={{ color: "#121212", backgroundColor: "#CBD6DC" }}
               cursor={"pointer"}
+			  onClick={() =>getTabName('Payment Accounts')}
             >
               <FontAwesomeIcon size="lg" icon={faCircleDollarToSlot} />
 
@@ -103,9 +112,10 @@ export default function Overview() {
           gridArea={{ base: "2 / 1 / 3 / 2", lg: "1 / 2 / 2 / 3" }}
           pe="20px"
         >
-          <EditProfile/>
-          {/* <ChangePassword/> */}
-          {/* <PaymentAccounts/> */}
+			{openedTabName == 'General' ?  <EditProfile/> : openedTabName == 'Change Password' ?   <ChangePassword/> :    <PaymentAccounts/> }
+        
+        
+      
         </Card>
       </HStack>
 
