@@ -15,9 +15,9 @@ import VerifyAccount from "views/auth/verifyAccount";
 
 export const App = () => {
   const auth = useSelector((state) => state.Auth);
+  axios.defaults.withCredentials = true;
+  axios.defaults.baseURL = process.env.REACT_APP_BASE_URL;
   useEffect(() => {
-    axios.defaults.withCredentials = true;
-    axios.defaults.baseURL = process.env.REACT_APP_BASE_URL;
     let skt = init();
     skt.on("userConnected", (msg) => {
       console.log("🚀 ~ file: app.js ~ line 17 ~ skt.on ~ msg", msg);
