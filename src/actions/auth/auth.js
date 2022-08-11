@@ -39,7 +39,7 @@ export const loginUser = (data, history) => async (dispatch) => {
 			SuccessNoty(res.data)
 			console.log('first')
 			dispatch({type: constants.LOGIN_USER_SUCCESS, payload: res.data.loginUser})
-			history.push('/admin')
+			// history.push('/admin')
 		}
 	} catch (err) {
 		ErrorNoty(err.message)
@@ -47,6 +47,9 @@ export const loginUser = (data, history) => async (dispatch) => {
     console.log("🚀 ~ file: auth.js ~ line 10 ~ registerUser ~ err", err)
 	}
 };
+
+
+
 
 
 export const userRecovery = (data, history) => async (dispatch) => {
