@@ -50,18 +50,19 @@ export const loginUser = (data, history) => async (dispatch) => {
 };
 
 
-export const logoutUser = (token ,history) => async (dispatch) => {
+export const logoutUser = (history) => async (dispatch) => {
 	try {
 		dispatch({type: constants.USER_LOGOUT_REQUEST});
-		const res = await logoutUserServive(token)
+		const res = await logoutUserServive();
         console.log("🚀 ~ file: auth.js ~ line 27 ~ logoutUser ~ res", res)
 
-		if(res.data.success == true){
-			SuccessNoty(res.data)
-			console.log('first')
-			dispatch({type: constants.USER_LOGOUT_SUCCESS, payload: res.data})
-			history.push('/auth')
+		if(res?.data?.success == true){
+			SuccessNoty("Logout SuccessFully")
+			setTimeout(()=>{
+				dispatch({type: constants.USER_LOGOUT_SUCCESS})
+			},[3000])
 		}
+
 	} catch (err) {
 		ErrorNoty(err.message)
 		dispatch({type: constants.USER_LOGOUT_FAILED, payload: err})

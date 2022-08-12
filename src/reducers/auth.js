@@ -48,6 +48,7 @@ export const Auth = (state = iniitialState, action) => {
 			case authConstants.USER_LOGOUT_SUCCESS:
 				return {
 					...state,
+					user: null,
 					loading: false
 				}
 				case authConstants.USER_LOGOUT_FAILED:

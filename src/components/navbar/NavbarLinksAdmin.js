@@ -47,19 +47,11 @@ export default function HeaderLinks(props) {
   );
   const borderButton = useColorModeValue("secondaryGray.500", "whiteAlpha.200");
 
-  console.log('getToken', props)
-  const query = new URLSearchParams(props.location?.search);
-  console.log(
-    "🚀 ~ file: index.jsx ~ line 54 ~ SignUp ~ query",
-    query.get("token")
-  );
-  const token = query.get("token");
-
 
   const dispatch = useDispatch()
   const history = useHistory()
   const logoutHandler = () =>{
-    dispatch(logoutUser(token ,history))
+    dispatch(logoutUser(history))
   }
 
 

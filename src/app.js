@@ -12,6 +12,7 @@ import { init } from "utils/Socket";
 import { useSelector } from "react-redux";
 import axios from "axios";
 import VerifyAccount from "views/auth/verifyAccount";
+import PrivateRoute from "routes/private";
 
 export const App = () => {
   const auth = useSelector((state) => state.Auth);
@@ -30,11 +31,10 @@ export const App = () => {
         <Switch>
           <Route exact path={"/"} component={Landing} />
           <Route path={`/auth`} component={AuthLayout} />
-          {auth.user?._id && (
-            <Route path={`/admin`} component={AdminLayout} />
-          )}
+          <PrivateRoute>
+            <AdminLayout/>
+          </PrivateRoute>
           <Route path={`/activate`} component={VerifyAccount} />
-            <Redirect from="/admin" to="/auth" />
         </Switch>
       </HashRouter>
     </ChakraProvider>

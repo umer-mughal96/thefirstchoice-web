@@ -16,8 +16,8 @@ export const getAllUserService = async () => {
   await axios.get(`/api/v1/user/account`);
 };
 
-export const logoutUserServive = async (token) => {
-  await axios.get(`/api/v1/auth/logout?token=${token}`);
+export const logoutUserServive = () => {
+  return ( axios.get(`/api/v1/auth/logout`));
 };
 
 export const activateAccountService = async (token) =>
