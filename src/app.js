@@ -1,7 +1,13 @@
 import React, { useEffect } from "react";
 import ReactDOM from "react-dom";
 import "assets/css/App.css";
-import { HashRouter, Route, Switch, Redirect } from "react-router-dom";
+import {
+  BrowserRouter as Router,
+  Route,
+  Switch,
+  Redirect,
+  BrowserRouter,
+} from "react-router-dom";
 import Landing from "layouts/landing/index";
 import AuthLayout from "layouts/auth";
 import AdminLayout from "layouts/admin";
@@ -27,16 +33,19 @@ export const App = () => {
 
   return (
     <ChakraProvider theme={theme}>
-      <HashRouter>
+      <BrowserRouter>
         <Switch>
           <Route exact path={"/"} component={Landing} />
           <Route path={`/auth`} component={AuthLayout} />
-          <PrivateRoute>
-            <AdminLayout/>
-          </PrivateRoute>
+          
+              <PrivateRoute path={'/admin'}>
+                <AdminLayout />
+              </PrivateRoute>
+
+          
           <Route path={`/activate`} component={VerifyAccount} />
         </Switch>
-      </HashRouter>
+      </BrowserRouter>
     </ChakraProvider>
   );
 };

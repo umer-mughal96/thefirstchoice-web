@@ -1,19 +1,35 @@
 import { Stack } from '@chakra-ui/react'
 import React from 'react'
 import { useSelector } from 'react-redux'
-import { Redirect } from 'react-router-dom'
+import { Redirect, Route } from 'react-router-dom'
 
-const PrivateRoute = ({children}) => {
+const PrivateRoute = ({children, ...rest}) => {
     const { user } = useSelector(state => state.Auth)
   return (
-    user?.role == 'user' ?( 
-    <Stack>
-    {children}
-    </Stack>
-    )
+
+    <Route {...rest}
+    render={({ location }) => {
+      return user?.role == 'user' ? (
+        children
+      ) : (
+        <Redirect
+          to={{
+            pathname: "/auth",
+            state: { from: location },
+          }}/>
+          );
+      }}
+      />
+
+    // user?.role == 'user' ?( 
+    // <Stack>
+    // {children}
+    // </Stack>
+    // )
     
-     : (<Redirect from='/admin' to={'/auth'}/>
-     ))
+    //  : (<Redirect from='/admin' to={'/auth'}/>
+    //  )
+     )
 }
 
 export default PrivateRoute

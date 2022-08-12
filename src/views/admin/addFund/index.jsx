@@ -59,6 +59,9 @@ import tableDataColumns from "../dataTables/variables/tableDataColumns.json";
 import { NavLink, useHistory } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { faDollarSign } from "@fortawesome/free-solid-svg-icons";
+import { addUserFund } from "actions/admin/admin";
+import { useEffect } from "react";
+import { getAllUserFunds } from "actions/admin/admin";
 
 export default function AddFund() {
   // // Chakra Color Mode
@@ -72,21 +75,14 @@ export default function AddFund() {
   const textColorBrand = useColorModeValue("brand.500", "white");
   const brandStars = useColorModeValue("brand.500", "brand.400");
 
-  const [tokenMethod, setTokenMethod] = useState({
-    token: "",
+  const [addFundObj, setAddFundObj] = useState({
+    transactionId: "",
     amount: "",
   });
-
-  console.log(
-    "🚀 ~ file: index.jsx ~ line 61 ~ handler ~ obj",
-    tokenMethod.token
-  );
-  const tokenHandler = (e) => {
-    setTokenMethod({ ...tokenMethod, token: e.target.value });
-  };
+  console.log('add fund', addFundObj)
 
   const changeHandler = (e) => {
-    setTokenMethod({ ...tokenMethod, amount: e.target.value });
+    setAddFundObj({ ...addFundObj, [e.target.name]: e.target.value });
   };
 
   const dispatch = useDispatch();
@@ -98,10 +94,17 @@ export default function AddFund() {
   const submitHandler = () => {
     setVariationShow(true)
     setFirstVariation(false)
-    console.log("first", tokenMethod.amount);
     // dispatch(registerUser(dataObj, history))
   };
 
+  const depositHandler = () =>{
+    dispatch(addUserFund(addFundObj))
+  }
+
+
+  useEffect(()=>{
+    dispatch(getAllUserFunds())
+  },[])
   return (
     <Box pt={{ base: "180px", md: "80px", xl: "80px" }}>
       <VStack width={"100%"} alignItems={"flex-start"} spacing={10}>
@@ -126,7 +129,7 @@ export default function AddFund() {
               Add Funds
             </Text>
           </Stack>
-          <FormControl flexDirection={"column"}>
+          <FormControl flexDirection={"column"} pt={4}>
             <FormLabel
               display="flex"
               ms="4px"
@@ -138,22 +141,17 @@ export default function AddFund() {
               Method<Text color={brandStars}>*</Text>
             </FormLabel>
 
-            <Select
-              borderRadius="16px"
-              placeholder="Select Method"
-              variant="outline"
-              size="lg"
-              fontSize='0.875rem'
-              fontWeight={'500'}
-              color={textColor}
-              _placeholder={{color: 'red !important'}}
-              onChange={tokenHandler}
-              value={tokenMethod.token}
-            >
-              <option value="Option 1">USDT (TRC20)</option>
-              <option value="Option 2">Option 2</option>
-              <option value="Option 3">Option 3</option>
-            </Select>
+            <Input
+                isDisabled
+                variant="auth"
+                fontSize="sm"
+                ms={{ base: "0px", md: "0px" }}
+                type="number"
+                name="amount"
+                placeholder="USDT (TRC20)"
+                fontWeight="500"
+                size="lg"
+              />
 
             <FormLabel
               display="flex"
@@ -255,12 +253,11 @@ export default function AddFund() {
                     fontSize="sm"
                     ms={{ base: "0px", md: "0px" }}
                     type="number"
-                    name="amount"
+                    name="walletaddress"
                     placeholder="Wallett Address by Admin"
                     mb="24px"
                     fontWeight="500"
                     size="lg"
-                    onChange={changeHandler}
                   />
                 </InputGroup>
 
@@ -289,12 +286,11 @@ export default function AddFund() {
                     fontSize="sm"
                     ms={{ base: "0px", md: "0px" }}
                     type="number"
-                    name="amount"
+                    name="copy"
                     placeholder="Copy"
                     mb="24px"
                     fontWeight="500"
                     size="lg"
-                    onChange={changeHandler}
                   />
                 </InputGroup>
               </VStack>
@@ -322,7 +318,7 @@ export default function AddFund() {
                 fontSize="sm"
                 ms={{ base: "0px", md: "0px" }}
                 type="number"
-                name="amount"
+                name="transactionId"
                 placeholder="eg:67503401416"
                 mb="24px"
                 fontWeight="500"
@@ -338,7 +334,7 @@ export default function AddFund() {
               w="100%"
               h="50"
               mb="24px"
-              onClick={submitHandler}
+              onClick={depositHandler}
             >
               Deposit
             </Button>

@@ -3,9 +3,6 @@ import React from "react";
 // Chakra imports
 import { Flex, Heading, HStack, Image, useColorModeValue } from "@chakra-ui/react";
 
-// Custom components
-import { HorizonLogo } from "components/icons/Icons";
-import { HSeparator } from "components/separator/Separator";
 
 import Logo from '../../../assets/img/landing/logo.png'
 

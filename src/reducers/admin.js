@@ -8,15 +8,17 @@ const iniitialState = {
 };
 
 
-export const Auth = (state = iniitialState, action) => {
+export const Admin = (state = iniitialState, action) => {
 	const {type, payload} = action;
 	switch (type) {
 		case adminConstants.GET_USER_REQUEST:
+			case adminConstants.ADD_USER_FUND_REQUEST:
+			case adminConstants.GET_ALL_USER_FUND_REQUEST:
 			return {
 				...state,
 				loading: true
 			}
-		case adminConstants.GET_USER_REQUEST:
+		case adminConstants.GET_USER_SUCCESS:
 			return {
 				...state,
 				userAccount: payload,
@@ -28,6 +30,30 @@ export const Auth = (state = iniitialState, action) => {
 				loading: false,
 				error: payload
 			}
+
+			case adminConstants.ADD_USER_FUND_SUCCESS:
+				return {
+					...state,
+					loading: false
+				}
+			case adminConstants.ADD_USER_FUND_FAILED:
+				return {
+					...state,
+					loading: false,
+					error: payload
+				}
+
+			case adminConstants.GET_ALL_USER_FUND_SUCCESS:
+				return {
+					...state,
+					loading: false
+				}
+			case adminConstants.GET_ALL_USER_FUND_FAILED:
+				return {
+					...state,
+					loading: false,
+					error: payload
+				}
 
 		default:
 			return state;

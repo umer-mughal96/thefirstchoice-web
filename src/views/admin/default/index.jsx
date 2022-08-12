@@ -29,7 +29,7 @@ import {
   MdBarChart,
   MdFileCopy,
 } from "react-icons/md";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 
 
 
@@ -38,6 +38,9 @@ export default function UserReports(props) {
   // Chakra Color Mode
   const brandColor = useColorModeValue("brand.500", "white");
   const boxBg = useColorModeValue("secondaryGray.300", "whiteAlpha.100");
+
+  const {loading, user} = useSelector(state => state.Auth)
+  const { userAccount } = useSelector(state => state.Admin)
 
   
 
@@ -59,8 +62,8 @@ export default function UserReports(props) {
               }
             />
           }
-          name="Umer1234"
-          memberSince="2022-07-29"
+          name={user?.fullName}
+          memberSince={user?.createdAt}
           memberExpire="0000-00-00"
           rank="Level 1"
         />
@@ -78,7 +81,7 @@ export default function UserReports(props) {
             />
           }
           name="Referal Link"
-          referalLink="http://workxon.com/?ref=Ali12345"
+          referalLink={`http://thefirstchoice.org/?ref=${user?.username}`}
         />
       </Stack>
       <SimpleGrid
@@ -98,7 +101,7 @@ export default function UserReports(props) {
             />
           }
           name="TOTAL BALANCE"
-          value="$350.4"
+          value={userAccount?.account?.totalBalance}
         />
         <MiniStatistics
           startContent={
@@ -112,9 +115,8 @@ export default function UserReports(props) {
             />
           }
           name="MY EARNING"
-          value="$642.39"
+          value={userAccount?.account?.myEarning}
         />
-        {/* <MiniStatistics growth="+23%" name="Sales" value="$574.34" /> */}
         <MiniStatistics
           startContent={
             <IconBox
@@ -127,7 +129,7 @@ export default function UserReports(props) {
             />
           }
           name="REFERAL EARNING"
-          value="$642.39"
+          value={userAccount?.account?.referralEarning}
         />
         
         <MiniStatistics
@@ -142,7 +144,7 @@ export default function UserReports(props) {
             />
           }
           name="AVAILABLE DEPOSITS"
-          value="2935"
+          value={userAccount?.account?.availableDeposit}
         />
 
 <MiniStatistics
@@ -157,7 +159,7 @@ export default function UserReports(props) {
             />
           }
           name="TOTAL WITHDRAW"
-          value="2935"
+          value={userAccount?.account?.totalWithdraw}
         />
 
 <MiniStatistics
@@ -172,7 +174,7 @@ export default function UserReports(props) {
             />
           }
           name="PENDING WITHDRAW"
-          value="2935"
+          value={userAccount?.account?.pendingWithdraw}
         />
 
 <MiniStatistics
@@ -187,7 +189,7 @@ export default function UserReports(props) {
             />
           }
           name="DIRECT REFERAL"
-          value="2"
+          value={userAccount?.account?.directReferral}
         />
 
 <MiniStatistics

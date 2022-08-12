@@ -12,6 +12,7 @@ import {
 import PropTypes from "prop-types";
 import React, { useState, useEffect } from "react";
 import AdminNavbarLinks from "components/navbar/NavbarLinksAdmin";
+import routes from "routes.js";
 
 export default function AdminNavbar(props) {
   const [scrolled, setScrolled] = useState(false);
@@ -25,6 +26,7 @@ export default function AdminNavbar(props) {
   });
 
   const { secondary, message, brandText } = props;
+  console.log("🚀 ~ file: NavbarAdmin.js ~ line 28 ~ AdminNavbar ~ brandText", brandText)
 
   // Here are all the props that may change depending on navbar's type or state.(secondary, variant, scrolled)
   let mainText = useColorModeValue("navy.700", "white");
@@ -48,6 +50,8 @@ export default function AdminNavbar(props) {
       setScrolled(false);
     }
   };
+
+  
 
   return (
     <Box
