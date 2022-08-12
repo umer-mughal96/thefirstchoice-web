@@ -8,11 +8,15 @@ import {
   useColorModeValue,
   Text,
   VStack,
+  Button,
+  HStack,
 } from "@chakra-ui/react";
+import { faCheck, faCopy } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 // Custom components
 import Card from "components/card/Card.js";
 // Custom icons
-import React from "react";
+import React, { useState } from "react";
 
 const Default = (props) => {
   const {
@@ -28,6 +32,11 @@ const Default = (props) => {
   } = props;
   const textColor = useColorModeValue("secondaryGray.900", "white");
   const textColorSecondary = "secondaryGray.600";
+
+  const [copyIcon, setCopyIcon] = useState(faCopy)
+  const newValue = 2;
+
+  console.log('card vsalue', value)
 
   return (
     <Card py="15px">
@@ -90,7 +99,8 @@ const Default = (props) => {
           )}
 
           {referalLink && (
-            <VStack alignItems={"flex-start"} py={2}>
+            
+            <HStack alignItems={"flex-start"} justifyContent={'space-between'} py={2} pr={10}>
               <StatNumber
                 color={referalLink ? textColorSecondary : textColor}
                 fontSize={{
@@ -100,10 +110,12 @@ const Default = (props) => {
               >
                 {referalLink}
               </StatNumber>
-            </VStack>
+              <FontAwesomeIcon size="lg" color={copyIcon == faCheck ? 'green' : "#A6B1D2"} onClick={()=> {{navigator.clipboard.writeText(referalLink)}; {setCopyIcon(faCheck)}}} icon={copyIcon}/>
+            </HStack>
+            
           )}
 
-          {value != null?
+          {value >= 0?
           <StatNumber
             color={textColor}
             fontSize={{

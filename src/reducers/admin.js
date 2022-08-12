@@ -14,6 +14,8 @@ export const Admin = (state = iniitialState, action) => {
 		case adminConstants.GET_USER_REQUEST:
 			case adminConstants.ADD_USER_FUND_REQUEST:
 			case adminConstants.GET_ALL_USER_FUND_REQUEST:
+				case adminConstants.BUY_MEMBERSHIP_REQUEST:
+					case adminConstants.GET_ALL_MEMBERSHIPS_REQUEST:
 			return {
 				...state,
 				loading: true
@@ -55,6 +57,31 @@ export const Admin = (state = iniitialState, action) => {
 					error: payload
 				}
 
+
+				case adminConstants.BUY_MEMBERSHIP_SUCCESS:
+				return {
+					...state,
+					loading: false
+				}
+			case adminConstants.BUY_MEMBERSHIP_FAILED:
+				return {
+					...state,
+					loading: false,
+					error: payload
+				}
+
+
+				case adminConstants.GET_ALL_MEMBERSHIPS_SUCCESS:
+				return {
+					...state,
+					loading: false
+				}
+			case adminConstants.GET_ALL_MEMBERSHIPS_FAILED:
+				return {
+					...state,
+					loading: false,
+					error: payload
+				}
 		default:
 			return state;
 	}

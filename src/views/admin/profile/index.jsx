@@ -37,15 +37,17 @@ import PaymentAccounts from "./components/PaymentAccounts";
 
 export default function Overview() {
   const textColorPrimary = useColorModeValue("secondaryGray.900", "white");
-  const [openedTabName, setOpenedTabName]= useState('General')
-  console.log("🚀 ~ file: index.jsx ~ line 41 ~ Overview ~ openedTabName", openedTabName)
+  const [openedTabName, setOpenedTabName] = useState("General");
+  console.log(
+    "🚀 ~ file: index.jsx ~ line 41 ~ Overview ~ openedTabName",
+    openedTabName
+  );
 
-  const [general, setGeneral] = useState(false)
 
-  const getTabName = (val) =>{
-	setOpenedTabName(val);
-  }
-  
+  const getTabName = (val) => {
+    setOpenedTabName(val);
+  };
+
   return (
     <Box pt={{ base: "130px", md: "80px", xl: "80px" }}>
       {/* Main Fields */}
@@ -53,17 +55,18 @@ export default function Overview() {
         <VStack width={"25%"}>
           <UnorderedList width={"100%"} direction={"column"} pr={4}>
             <ListItem
+            borderRadius={'16px'}
+
               listStyleType={"none"}
               px={5}
               py={3}
               display={"flex"}
               flexDirection={"row"}
               color={textColorPrimary}
-              _active={{ color: "#121212", backgroundColor: "#CBD6DC" }}
-              _hover={{ color: "#121212", backgroundColor: "#CBD6DC" }}
+              _active={{ color: "#121212", backgroundColor: "#7551ff" }}
+              _hover={{ color: "#121212", backgroundColor: "#7551ff" }}
               cursor={"pointer"}
-			  onClick={() =>getTabName('General')}
-              // onClick={setGeneral(!general)}
+              onClick={() => getTabName("General")}
             >
               <FontAwesomeIcon size="lg" icon={faUserAlt} />
               <Text fontWeight={"600"} pl={4}>
@@ -72,37 +75,46 @@ export default function Overview() {
             </ListItem>
 
             <ListItem
+            borderRadius={'16px'}
+
               listStyleType={"none"}
               px={5}
               py={3}
               display={"flex"}
               flexDirection={"row"}
-			  onClick={() =>getTabName('Change Password')}
+              onClick={() => getTabName("Change Password")}
               color={textColorPrimary}
-              _active={{ color: "#121212", backgroundColor: "#CBD6DC" }}
-              _hover={{ color: "#121212", backgroundColor: "#CBD6DC" }}
+              _active={{ color: "#121212", backgroundColor: "#7551ff" }}
+              _hover={{ color: "#121212", backgroundColor: "#7551ff" }}
               cursor={"pointer"}
+
             >
               <FontAwesomeIcon size="lg" icon={faLock} />
 
-              <Text fontWeight={"600"} pl={4}>Change Password</Text>
+              <Text fontWeight={"600"} pl={4}>
+                Change Password
+              </Text>
             </ListItem>
 
             <ListItem
+            borderRadius={'16px'}
+
               listStyleType={"none"}
               px={5}
               py={3}
               display={"flex"}
               flexDirection={"row"}
               color={textColorPrimary}
-              _active={{ color: "#121212", backgroundColor: "#CBD6DC" }}
-              _hover={{ color: "#121212", backgroundColor: "#CBD6DC" }}
+              _active={{ color: "#121212", backgroundColor: "#7551ff" }}
+              _hover={{ color: "#121212", backgroundColor: "#7551ff" }}
               cursor={"pointer"}
-			  onClick={() =>getTabName('Payment Accounts')}
+              onClick={() => getTabName("Payment Accounts")}
             >
               <FontAwesomeIcon size="lg" icon={faCircleDollarToSlot} />
 
-              <Text fontWeight={"600"} pl={4}>Payment Accounts</Text>
+              <Text fontWeight={"600"} pl={4}>
+                Payment Accounts
+              </Text>
             </ListItem>
           </UnorderedList>
         </VStack>
@@ -112,13 +124,15 @@ export default function Overview() {
           gridArea={{ base: "2 / 1 / 3 / 2", lg: "1 / 2 / 2 / 3" }}
           pe="20px"
         >
-			{openedTabName == 'General' ?  <EditProfile/> : openedTabName == 'Change Password' ?   <ChangePassword/> :    <PaymentAccounts/> }
-        
-        
-      
+          {openedTabName == "General" ? (
+            <EditProfile />
+          ) : openedTabName == "Change Password" ? (
+            <ChangePassword />
+          ) : (
+            <PaymentAccounts />
+          )}
         </Card>
       </HStack>
-
     </Box>
   );
 }

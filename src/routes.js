@@ -7,6 +7,11 @@ import {
   MdHome,
   MdLock,
   MdOutlineShoppingCart,
+  BiSupport,
+  MdSupportAgent,
+  MdOutlineHeadset,
+  MdOutlineHeadsetMic,
+  MdCardMembership
 } from "react-icons/md";
 
 // Admin Imports
@@ -25,6 +30,10 @@ import ChangePassword from "views/auth/changePasword";
 import Referals from "views/admin/referals";
 import Withdraw from "views/admin/withdraw";
 import UserSupport from "views/admin/userSupport";
+import { FaDollyFlatbed } from "react-icons/fa";
+import { RiDashboardLine, RiNodeTree, RiRefund2Fill } from "react-icons/ri";
+import { AiOutlineHistory } from "react-icons/ai";
+import { GoDashboard } from "react-icons/go";
 
 
 const routes = [
@@ -32,7 +41,7 @@ const routes = [
     name: "Main Dashboard",
     layout: "/admin",
     path: "/default",
-    icon: <Icon as={MdHome} width='20px' height='20px' color='inherit' />,
+    icon: <Icon as={RiDashboardLine} width='20px' height='20px' color='inherit' />,
     component: MainDashboard,
   },
   {
@@ -41,7 +50,7 @@ const routes = [
     path: "/add-funds",
     icon: (
       <Icon
-        as={MdOutlineShoppingCart}
+        as={RiRefund2Fill}
         width='20px'
         height='20px'
         color='inherit'
@@ -56,7 +65,7 @@ const routes = [
     path: "/membership",
     icon: (
       <Icon
-        as={MdOutlineShoppingCart}
+        as={MdCardMembership}
         width='20px'
         height='20px'
         color='inherit'
@@ -71,7 +80,7 @@ const routes = [
     path: "/eaning-history",
     icon: (
       <Icon
-        as={MdOutlineShoppingCart}
+        as={AiOutlineHistory}
         width='20px'
         height='20px'
         color='inherit'
@@ -86,7 +95,7 @@ const routes = [
     path: "/referals",
     icon: (
       <Icon
-        as={MdOutlineShoppingCart}
+        as={RiNodeTree}
         width='20px'
         height='20px'
         color='inherit'
@@ -101,7 +110,7 @@ const routes = [
     path: "/withdraw",
     icon: (
       <Icon
-        as={MdOutlineShoppingCart}
+        as={FaDollyFlatbed}
         width='20px'
         height='20px'
         color='inherit'
@@ -116,7 +125,7 @@ const routes = [
     path: "/uaer-support",
     icon: (
       <Icon
-        as={MdOutlineShoppingCart}
+        as={MdOutlineHeadsetMic}
         width='20px'
         height='20px'
         color='inherit'
@@ -126,13 +135,13 @@ const routes = [
     secondary: true,
   }
   ,
-  {
-    name: "Data Tables",
-    layout: "/admin",
-    icon: <Icon as={MdBarChart} width='20px' height='20px' color='inherit' />,
-    path: "/data-tables",
-    component: DataTables,
-  },
+  // {
+  //   name: "Data Tables",
+  //   layout: "/admin",
+  //   icon: <Icon as={MdBarChart} width='20px' height='20px' color='inherit' />,
+  //   path: "/data-tables",
+  //   component: DataTables,
+  // },
   {
     name: "Personal Details",
     layout: "/admin",

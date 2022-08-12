@@ -1,8 +1,10 @@
 // Chakra imports
 import { Box, Button, Heading, HStack, ListItem, Stack, Text, UnorderedList, useColorModeValue } from "@chakra-ui/react";
+import { buyUserMembership } from "actions/admin/admin";
 // Custom components
 import Card from "components/card/Card.js";
 import React from "react";
+import { useDispatch } from "react-redux";
 
 export default function Information(props) {
   const { packages,title, value, ...rest } = props;
@@ -11,6 +13,18 @@ export default function Information(props) {
   const textColorPrimary = useColorModeValue("secondaryGray.900", "white");
   const textColorSecondary = "gray.400";
   const bg = useColorModeValue("white", "navy.700");
+
+
+  const dispatch = useDispatch()
+  const packageHandler = (obj) =>{
+    const buyPackage = {
+      membershipId: obj.membershipId,
+      packageAmount: obj.packageAmount,
+      unlockLevels: obj.unlockLevels
+    }
+
+    dispatch(buyUserMembership(buyPackage))
+  }
   return (
     <Card bg={bg} {...rest}>
       <Stack display={'flex'} flexDirection={'column'} alignItems={'center'} spacing={4}>
@@ -48,7 +62,7 @@ export default function Information(props) {
               fontWeight="500"
               w="100%"
               h="50"
-              
+              onClick={() =>packageHandler(packages)}
             >
               Upgrade
             </Button>

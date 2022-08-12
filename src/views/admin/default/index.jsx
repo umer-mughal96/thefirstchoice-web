@@ -23,12 +23,21 @@ import MiniCalendar from "components/calendar/MiniCalendar";
 import MiniStatistics from "components/card/MiniStatistics";
 import IconBox from "components/icons/IconBox";
 import React, { useEffect, useState } from "react";
+import { AiOutlineDollarCircle, AiOutlineNodeExpand } from "react-icons/ai";
+import { FaUserInjured, FaUsers, FaUsersSlash } from "react-icons/fa";
 import {
   MdAddTask,
   MdAttachMoney,
   MdBarChart,
   MdFileCopy,
+  MdOutlinePending,
+  MdOutlinePerson,
+  MdOutlinePersonalInjury,
+  MdOutlineSupervisedUserCircle,
+  MdPendingActions,
+  MdPerson,
 } from "react-icons/md";
+import { RiLuggageDepositLine, RiNodeTree } from "react-icons/ri";
 import { useDispatch, useSelector } from "react-redux";
 
 
@@ -54,11 +63,11 @@ export default function UserReports(props) {
         <MiniStatistics
           startContent={
             <IconBox
-              w="56px"
-              h="56px"
+              w="60px"
+              h="60px"
               bg={boxBg}
               icon={
-                <Icon w="50px" h="50px" as={MdBarChart} color={brandColor} />
+                <Icon w="48px" h="48px" as={MdPerson} color={brandColor} />
               }
             />
           }
@@ -72,11 +81,11 @@ export default function UserReports(props) {
         <MiniStatistics
           startContent={
             <IconBox
-              w="56px"
-              h="56px"
+              w="60px"
+              h="60px"
               bg={boxBg}
               icon={
-                <Icon w="50px" h="50px" as={MdBarChart} color={brandColor} />
+                <Icon w="48px" h="48px" as={AiOutlineNodeExpand} color={brandColor} />
               }
             />
           }
@@ -92,11 +101,11 @@ export default function UserReports(props) {
         <MiniStatistics
           startContent={
             <IconBox
-              w="56px"
-              h="56px"
+              w="60px"
+              h="60px"
               bg={boxBg}
               icon={
-                <Icon w="50px" h="50px" as={MdBarChart} color={brandColor} />
+                <Icon w="48px" h="48px" as={MdBarChart} color={brandColor} />
               }
             />
           }
@@ -106,11 +115,11 @@ export default function UserReports(props) {
         <MiniStatistics
           startContent={
             <IconBox
-              w="56px"
-              h="56px"
+              w="60px"
+              h="60px"
               bg={boxBg}
               icon={
-                <Icon w="50px" h="50px" as={MdAttachMoney} color={brandColor} />
+                <Icon w="48px" h="48px" as={AiOutlineDollarCircle} color={brandColor} />
               }
             />
           }
@@ -120,11 +129,11 @@ export default function UserReports(props) {
         <MiniStatistics
           startContent={
             <IconBox
-              w="56px"
-              h="56px"
+              w="60px"
+              h="60px"
               bg={boxBg}
               icon={
-                <Icon w="50px" h="50px" as={MdAttachMoney} color={brandColor} />
+                <Icon w="48px" h="48px" as={MdOutlineSupervisedUserCircle} color={brandColor} />
               }
             />
           }
@@ -135,11 +144,11 @@ export default function UserReports(props) {
         <MiniStatistics
           startContent={
             <IconBox
-              w="56px"
-              h="56px"
+              w="60px"
+              h="60px"
               bg={boxBg}
               icon={
-                <Icon w="50px" h="50px" as={MdAttachMoney} color={brandColor} />
+                <Icon w="48px" h="48px" as={RiLuggageDepositLine} color={brandColor} />
               }
             />
           }
@@ -150,11 +159,11 @@ export default function UserReports(props) {
 <MiniStatistics
           startContent={
             <IconBox
-              w="56px"
-              h="56px"
+              w="60px"
+              h="60px"
               bg={boxBg}
               icon={
-                <Icon w="50px" h="50px" as={MdAttachMoney} color={brandColor} />
+                <Icon w="48px" h="48px" as={MdAddTask} color={brandColor} />
               }
             />
           }
@@ -165,11 +174,11 @@ export default function UserReports(props) {
 <MiniStatistics
           startContent={
             <IconBox
-              w="56px"
-              h="56px"
+              w="60px"
+              h="60px"
               bg={boxBg}
               icon={
-                <Icon w="50px" h="50px" as={MdAttachMoney} color={brandColor} />
+                <Icon w="48px" h="48px" as={MdPendingActions} color={brandColor} />
               }
             />
           }
@@ -180,11 +189,11 @@ export default function UserReports(props) {
 <MiniStatistics
           startContent={
             <IconBox
-              w="56px"
-              h="56px"
+              w="60px"
+              h="60px"
               bg={boxBg}
               icon={
-                <Icon w="50px" h="50px" as={MdAddTask} color={brandColor} />
+                <Icon w="48px" h="48px" as={FaUsers} color={brandColor} />
               }
             />
           }
@@ -195,31 +204,31 @@ export default function UserReports(props) {
 <MiniStatistics
           startContent={
             <IconBox
-              w="56px"
-              h="56px"
+              w="60px"
+              h="60px"
               bg={boxBg}
               icon={
-                <Icon w="50px" h="50px" as={MdAddTask} color={brandColor} />
+                <Icon w="48px" h="48px" as={FaUsersSlash} color={brandColor} />
               }
             />
           }
           name="INDIRECT REFERAL"
-          value="3"
+          value={2}
         />
 
 <MiniStatistics
           startContent={
             <IconBox
-              w="56px"
-              h="56px"
+              w="60px"
+              h="60px"
               bg={boxBg}
               icon={
-                <Icon w="50px" h="50px" as={MdAddTask} color={brandColor} />
+                <Icon w="48px" h="48px" as={MdAddTask} color={brandColor} />
               }
             />
           }
           name="REMAINING EARNING"
-          value="$1000"
+          value={100}
         />
       </SimpleGrid>
 

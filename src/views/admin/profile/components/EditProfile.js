@@ -13,11 +13,14 @@ import {
   WrapItem,
 } from "@chakra-ui/react";
 import React from "react";
+import { useSelector } from "react-redux";
 
 const EditProfile = () => {
   const textColor = useColorModeValue("navy.700", "white");
   const bgColor = useColorModeValue("white", "navy.800");
   const bgField = useColorModeValue("#F4F7FE", "navy.700");
+
+  const {loading, user} = useSelector(state => state.Auth)
   return (
     <HStack width={"100%"} spacing={6} alignItems={"flex-start"}>
       <Stack
@@ -82,12 +85,11 @@ const EditProfile = () => {
                   ms={{ base: "0px", md: "0px" }}
                   type="number"
                   name="amount"
-                  placeholder="Wallett Address by Admin"
+                  placeholder={user?.username}
                   mb="24px"
                   fontWeight="500"
                   size="lg"
                   bg={bgField}
-                  // onChange={changeHandler}
                 />
               </InputGroup>
             </VStack>
@@ -116,12 +118,11 @@ const EditProfile = () => {
                   ms={{ base: "0px", md: "0px" }}
                   type="number"
                   name="amount"
-                  placeholder="Copy"
+                  placeholder={user?.email}
                   mb="24px"
                   fontWeight="500"
                   size="lg"
                   bg={bgField}
-                  // onChange={changeHandler}
                 />
               </InputGroup>
             </VStack>
@@ -147,13 +148,12 @@ const EditProfile = () => {
               >
                 <Input
                   isRequired={true}
-                  isDisabled
                   variant="auth"
                   fontSize="sm"
                   ms={{ base: "0px", md: "0px" }}
-                  type="number"
+                  type="text"
                   name="amount"
-                  placeholder="Wallett Address by Admin"
+                  placeholder={user?.fullName}
                   mb="24px"
                   fontWeight="500"
                   size="lg"
@@ -185,8 +185,8 @@ const EditProfile = () => {
                   fontSize="sm"
                   ms={{ base: "0px", md: "0px" }}
                   type="number"
-                  name="amount"
-                  placeholder="Copy"
+                  name="phoneNumber"
+                  placeholder={user?.phoneNumber}
                   mb="24px"
                   fontWeight="500"
                   size="lg"
