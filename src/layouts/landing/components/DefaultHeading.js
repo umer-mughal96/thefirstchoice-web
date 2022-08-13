@@ -6,7 +6,7 @@ const DefaultHeading = ({headingName, headingColor, headingFont}) => {
     <Heading
     fontSize={headingFont ? headingFont : '59px'}
     fontWeight={'medium'}
-    color={headingColor}
+    color={headingColor ? headingColor : '#F4F7FE'}
     >
         {headingName}
     </Heading>

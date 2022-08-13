@@ -11,7 +11,6 @@ import {
 import Landing from "layouts/landing/index";
 import AuthLayout from "layouts/auth";
 import AdminLayout from "layouts/admin";
-import RTLLayout from "layouts/rtl";
 import { ChakraProvider } from "@chakra-ui/react";
 import theme from "theme/theme";
 import { init } from "utils/Socket";

@@ -145,7 +145,7 @@ const routes = [
   {
     name: "Personal Details",
     layout: "/admin",
-    path: "/personal-details",
+    path: "/profile",
     icon: <Icon as={MdPerson} width='20px' height='20px' color='inherit' />,
     component: Profile,
   },

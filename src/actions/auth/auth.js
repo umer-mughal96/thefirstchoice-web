@@ -36,11 +36,9 @@ export const loginUser = (data, history) => async (dispatch) => {
 		const res = await loginUserService(data)
         console.log("🚀 ~ file: auth.js ~ line 27 ~ loginUser ~ res", res.data)
 
-		if(res.data.success == true){
-			SuccessNoty(res.data)
-			console.log('first')
-			dispatch({type: constants.LOGIN_USER_SUCCESS, payload: res.data.loginUser})
-			history.push('/admin')
+		if (res.data.success == true && res.data.activated && !res.data.blocked ) {
+			dispatch({type: constants.LOGIN_USER_SUCCESS})
+			history.push('/admin/default')
 		}
 	} catch (err) {
 		ErrorNoty(err.message)

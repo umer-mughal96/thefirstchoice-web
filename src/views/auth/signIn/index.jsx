@@ -1,5 +1,3 @@
-
-
 import React, { useState } from "react";
 import { NavLink, useHistory } from "react-router-dom";
 // Chakra imports
@@ -26,10 +24,9 @@ import illustration from "assets/img/auth/auth.png";
 import { FcGoogle } from "react-icons/fc";
 import { MdOutlineRemoveRedEye } from "react-icons/md";
 import { RiEyeCloseLine } from "react-icons/ri";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { loginUserService } from "services/auth/auth";
 import { loginUser } from "actions/auth/auth";
-
 
 function SignIn() {
   // Chakra color mode
@@ -52,105 +49,126 @@ function SignIn() {
   const handleClick = () => setShow(!show);
 
   const [dataObj, setDataObj] = useState({
-    username: '',
-    password: '',
-    email: false
-  })
+    username: "",
+    password: "",
+    email: false,
+  });
 
-  
-  const changeHandler = (e) =>{
-    setDataObj({...dataObj, [e.target.name]: e.target.value})
-  }
+  const regex =
+    /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+  const changeHandler = (e) => {
+    setDataObj({ ...dataObj, [e.target.name]: e.target.value });
+  };
 
-  const dispatch = useDispatch()
-  const history = useHistory()
-  const submitHandler = () =>{
-    dispatch(loginUser(dataObj, history))
-    console.log("Second", dataObj)
-  }
+  const {loading} = useSelector(state => state.Auth)
+
+  const dispatch = useDispatch();
+  const history = useHistory();
+  const submitHandler = () => {
+    let signInObject;
+    if (regex.test(dataObj.username)) {
+      signInObject = {
+        password: dataObj.password,
+        email: dataObj.username,
+        username: false,
+      };
+    }
+    if (!regex.test(dataObj.username)) {
+      signInObject = {
+        password: dataObj.password,
+        email: false,
+        username: dataObj.username,
+      };
+    }
+    dispatch(loginUser(signInObject, history));
+  };
 
   return (
     <DefaultAuth illustrationBackground={illustration} image={illustration}>
       <Flex
         maxW={{ base: "100%", md: "max-content" }}
-        w='100%'
+        w="100%"
         mx={{ base: "auto", lg: "0px" }}
-        me='auto'
-        h='100%'
-        alignItems='start'
-        justifyContent='center'
+        me="auto"
+        h="100%"
+        alignItems="start"
+        justifyContent="center"
         mb={{ base: "30px", md: "60px" }}
         px={{ base: "25px", md: "0px" }}
         mt={{ base: "40px", md: "8vh" }}
-        flexDirection='column'>
-        <Box me='auto' mb={6}>
-          <Heading color={textColor} fontSize='36px' mb='10px'>
+        flexDirection="column"
+      >
+        <Box me="auto" mb={6}>
+          <Heading color={textColor} fontSize="36px" mb="10px">
             Sign In
           </Heading>
           <Text
-            mb='36px'
-            ms='4px'
+            mb="36px"
+            ms="4px"
             color={textColorSecondary}
-            fontWeight='400'
-            fontSize='md'>
+            fontWeight="400"
+            fontSize="md"
+          >
             Enter your username and password to sign in!
           </Text>
         </Box>
         <Flex
-          zIndex='2'
-          direction='column'
+          zIndex="2"
+          direction="column"
           w={{ base: "100%", md: "420px" }}
-          maxW='100%'
-          background='transparent'
-          borderRadius='15px'
+          maxW="100%"
+          background="transparent"
+          borderRadius="15px"
           mx={{ base: "auto", lg: "unset" }}
-          me='auto'
-          mb={{ base: "20px", md: "auto" }}>
-          
+          me="auto"
+          mb={{ base: "20px", md: "auto" }}
+        >
           <FormControl>
             <FormLabel
-              display='flex'
-              ms='4px'
-              fontSize='sm'
-              fontWeight='500'
+              display="flex"
+              ms="4px"
+              fontSize="sm"
+              fontWeight="500"
               color={textColor}
-              mb='8px'>
+              mb="8px"
+            >
               Username<Text color={brandStars}>*</Text>
             </FormLabel>
             <Input
               isRequired={true}
-              variant='auth'
-              fontSize='sm'
+              variant="auth"
+              fontSize="sm"
               ms={{ base: "0px", md: "0px" }}
-              type='username'
-              name='username'
-              placeholder='Username'
-              mb='24px'
-              fontWeight='500'
-              size='lg'
+              type="username"
+              name="username"
+              placeholder="Username"
+              mb="24px"
+              fontWeight="500"
+              size="lg"
               onChange={changeHandler}
             />
             <FormLabel
-              ms='4px'
-              fontSize='sm'
-              fontWeight='500'
+              ms="4px"
+              fontSize="sm"
+              fontWeight="500"
               color={textColor}
-              display='flex'>
+              display="flex"
+            >
               Password<Text color={brandStars}>*</Text>
             </FormLabel>
-            <InputGroup size='md'>
+            <InputGroup size="md">
               <Input
                 isRequired={true}
-                fontSize='sm'
-                placeholder='Password'
-                name='password'
-                mb='24px'
-                size='lg'
+                fontSize="sm"
+                placeholder="Password"
+                name="password"
+                mb="24px"
+                size="lg"
                 type={show ? "text" : "password"}
-                variant='auth'
+                variant="auth"
                 onChange={changeHandler}
               />
-              <InputRightElement display='flex' alignItems='center' mt='4px'>
+              <InputRightElement display="flex" alignItems="center" mt="4px">
                 <Icon
                   color={textColorSecondary}
                   _hover={{ cursor: "pointer" }}
@@ -159,58 +177,65 @@ function SignIn() {
                 />
               </InputRightElement>
             </InputGroup>
-            <Flex justifyContent='space-between' align='center' mb='24px'>
-              <FormControl display='flex' alignItems='center'>
+            <Flex justifyContent="space-between" align="center" mb="24px">
+              <FormControl display="flex" alignItems="center">
                 <Checkbox
-                  id='remember-login'
-                  colorScheme='brandScheme'
-                  me='10px'
+                  id="remember-login"
+                  colorScheme="brandScheme"
+                  me="10px"
                 />
                 <FormLabel
-                  htmlFor='remember-login'
-                  mb='0'
-                  fontWeight='normal'
+                  htmlFor="remember-login"
+                  mb="0"
+                  fontWeight="normal"
                   color={textColor}
-                  fontSize='sm'>
+                  fontSize="sm"
+                >
                   Keep me logged in
                 </FormLabel>
               </FormControl>
-              <NavLink to='/auth/forgot-password'>
+              <NavLink to="/auth/forgot-password">
                 <Text
                   color={textColorBrand}
-                  fontSize='sm'
-                  w='124px'
-                  fontWeight='500'>
+                  fontSize="sm"
+                  w="124px"
+                  fontWeight="500"
+                >
                   Forgot password?
                 </Text>
               </NavLink>
             </Flex>
             <Button
-              fontSize='sm'
-              variant='brand'
-              fontWeight='500'
-              w='100%'
-              h='50'
-              mb='24px'
+              fontSize="sm"
+              variant="brand"
+              fontWeight="500"
+              w="100%"
+              h="50"
+              mb="24px"
               onClick={submitHandler}
-              >
+              isLoading={loading}
+              loadingText="Logging In ..."
+              colorScheme="teal"
+            >
               Sign In
             </Button>
           </FormControl>
           <Flex
-            flexDirection='column'
-            justifyContent='center'
-            alignItems='start'
-            maxW='100%'
-            mt='0px'>
-            <Text color={textColorDetails} fontWeight='400' fontSize='14px'>
+            flexDirection="column"
+            justifyContent="center"
+            alignItems="start"
+            maxW="100%"
+            mt="0px"
+          >
+            <Text color={textColorDetails} fontWeight="400" fontSize="14px">
               Not registered yet?
-              <NavLink to='/auth/sign-up'>
+              <NavLink to="/auth/sign-up">
                 <Text
                   color={textColorBrand}
-                  as='span'
-                  ms='5px'
-                  fontWeight='500'>
+                  as="span"
+                  ms="5px"
+                  fontWeight="500"
+                >
                   Create an Account
                 </Text>
               </NavLink>

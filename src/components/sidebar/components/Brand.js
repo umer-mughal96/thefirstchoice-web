@@ -13,8 +13,8 @@ export function SidebarBrand() {
 
   return (
     <Flex justifyContent={'center'} alignItems={'center'} direction='column'>
-      <HStack width={'100%'} justifyContent={'center'} alignItems={'center'} bg={'#111C44'} borderBottomLeftRadius={'50%'} borderBottomRightRadius={'50%'}>
-      <Image src={Logo} width={'190px'} height={'170px'}/>
+      <HStack width={'100%'} height={'170px'} justifyContent={'center'} alignItems={'center'} bg={'#111C44'} boxShadow={'8px 8px 15px #00000029;'} borderBottomLeftRadius={'50%'} borderBottomRightRadius={'50%'}>
+      <Image src={Logo}/>
       </HStack>
     </Flex>
   );

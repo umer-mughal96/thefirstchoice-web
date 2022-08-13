@@ -6,9 +6,20 @@ import Navbar from "components/navbar/NavbarAdmin.js";
 import Sidebar from "components/sidebar/Sidebar.js";
 import { SidebarContext } from "contexts/SidebarContext";
 import React, { useState } from "react";
-import { Redirect, Route, Switch } from "react-router-dom";
+import { Redirect, Route, Switch, useLocation } from "react-router-dom";
 import routes from "routes.js";
 import PrivateRoute from "routes/private";
+import MainDashboard from "views/admin/default";
+import AddFunds from "views/admin/addFund";
+import Profile from "views/admin/profile";
+import Membership from "views/admin/membership";
+import EarningHistory from "views/admin/earninghHistory";
+
+// Auth Imports
+import Referals from "views/admin/referals";
+import Withdraw from "views/admin/withdraw";
+import UserSupport from "views/admin/userSupport";
+
 
 // Custom Chakra theme
 export default function Dashboard(props) {
@@ -16,6 +27,7 @@ export default function Dashboard(props) {
   // states and functions
   const [fixed] = useState(false);
   const [toggleSidebar, setToggleSidebar] = useState(false);
+  const location = useLocation()
   // functions for changing the states from components
   const getRoute = () => {
     return window.location.pathname !== "/admin/full-screen-maps";
@@ -42,6 +54,12 @@ export default function Dashboard(props) {
         }
       }
     }
+    if(location.pathname.includes('user/')){
+			return 'User Details'
+		}
+		if(location.pathname.includes('fund/')){
+			return 'Fund Details'
+		}
     return activeRoute;
   };
   const getActiveNavbar = (routes) => {
@@ -148,19 +166,29 @@ export default function Dashboard(props) {
             </Box>
           </Portal>
 
-          {getRoute() ? (
             <Box
               mx='auto'
               p={{ base: "20px", md: "30px" }}
               pe='20px'
               minH='100vh'
               pt='50px'>
-              <Switch>
-                {getRoutes(routes)}
-                <Redirect from='/' to='/admin/default' />
-              </Switch>
+              <Route
+							path="/admin"
+							render={({match: {url}}) => (
+								<>
+									<Route path={`${url}/default`} component={MainDashboard} exact />
+									<Route path={`${url}/profile`} component={Profile} />
+									<Route path={`${url}/membership`} component={Membership} />
+									<Route path={`${url}/eaning-history`} component={EarningHistory} />
+									<Route path={`${url}/referals`} component={Referals} />
+									<Route path={`${url}/withdraw`} component={Withdraw} />
+                  <Route path={`${url}/user-support`} component={UserSupport} />
+                  <Route path={`${url}/add-funds`} component={AddFunds} />
+                  
+								</>
+							)}
+						/>
             </Box>
-          ) : null}
           <Box>
             <Footer />
           </Box>

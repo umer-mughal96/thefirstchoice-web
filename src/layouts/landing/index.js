@@ -1,5 +1,6 @@
 import { Button, Heading, Image, Stack,Text, VStack } from "@chakra-ui/react";
 import React from "react";
+import AboutUs from "./components/AboutUs";
 import Features from "./components/Features";
 import Header from "./components/Header";
 import HeroSection from "./components/HeroSection";
@@ -16,6 +17,8 @@ const Index = () => {
       <HeroSection/>
 
       <Features/>
+
+      <AboutUs/>
       </VStack>
     </Stack>
   );
