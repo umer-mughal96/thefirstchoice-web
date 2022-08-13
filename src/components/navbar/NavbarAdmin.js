@@ -13,6 +13,7 @@ import PropTypes from "prop-types";
 import React, { useState, useEffect } from "react";
 import AdminNavbarLinks from "components/navbar/NavbarLinksAdmin";
 import routes from "routes.js";
+import { useHistory } from "react-router-dom";
 
 export default function AdminNavbar(props) {
   const [scrolled, setScrolled] = useState(false);
@@ -51,6 +52,18 @@ export default function AdminNavbar(props) {
     }
   };
 
+  console.log('get all routes', routes, brandText)
+
+  const history = useHistory()
+  console.log("🚀 ~ file: NavbarAdmin.js ~ line 58 ~ AdminNavbar ~ history", history)
+
+
+
+
+
+  const [pageName, setPageName] = useState()
+
+  
   
 
   return (

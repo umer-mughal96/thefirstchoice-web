@@ -22,6 +22,7 @@ export default function Dashboard(props) {
   };
   const getActiveRoute = (routes) => {
     let activeRoute = "Default Brand Text";
+    console.log("🚀 ~ file: index.js ~ line 25 ~ getActiveRoute ~ activeRoute", activeRoute)
     for (let i = 0; i < routes.length; i++) {
       if (routes[i].collapse) {
         let collapseActiveRoute = getActiveRoute(routes[i].items);
@@ -93,7 +94,7 @@ export default function Dashboard(props) {
     return routes.map((prop, key) => {
       if (prop.layout === "/admin") {
         return (
-          <PrivateRoute
+          <Route
             path={prop.layout + prop.path}
             component={prop.component}
             key={key}
@@ -137,7 +138,7 @@ export default function Dashboard(props) {
             <Box>
               <Navbar
                 onOpen={onOpen}
-                logoText={"Horizon UI Dashboard PRO"}
+                logoText={"The First Choice"}
                 brandText={getActiveRoute(routes)}
                 secondary={getActiveNavbar(routes)}
                 message={getActiveNavbarText(routes)}

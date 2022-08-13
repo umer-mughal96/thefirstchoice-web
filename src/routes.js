@@ -122,7 +122,7 @@ const routes = [
   {
     name: "User Support",
     layout: "/admin",
-    path: "/uaer-support",
+    path: "/user-support",
     icon: (
       <Icon
         as={MdOutlineHeadsetMic}

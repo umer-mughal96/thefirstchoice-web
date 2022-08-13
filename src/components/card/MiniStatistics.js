@@ -10,6 +10,7 @@ import {
   VStack,
   Button,
   HStack,
+  Stack,
 } from "@chakra-ui/react";
 import { faCheck, faCopy } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -32,6 +33,7 @@ const Default = (props) => {
   } = props;
   const textColor = useColorModeValue("secondaryGray.900", "white");
   const textColorSecondary = "secondaryGray.600";
+  const boxBg = useColorModeValue("secondaryGray.300", "whiteAlpha.100");
 
   const [copyIcon, setCopyIcon] = useState(faCopy)
   const newValue = 2;
@@ -110,7 +112,9 @@ const Default = (props) => {
               >
                 {referalLink}
               </StatNumber>
+              <Stack width={'max-content'} p={2} borderRadius={'50%'} bg={boxBg}>
               <FontAwesomeIcon size="lg" color={copyIcon == faCheck ? 'green' : "#A6B1D2"} onClick={()=> {{navigator.clipboard.writeText(referalLink)}; {setCopyIcon(faCheck)}}} icon={copyIcon}/>
+              </Stack>
             </HStack>
             
           )}

@@ -85,7 +85,7 @@ export default function UserReports(props) {
               h="60px"
               bg={boxBg}
               icon={
-                <Icon w="48px" h="48px" as={AiOutlineNodeExpand} color={brandColor} />
+                <Icon w="48px" h="48px" pr={1} as={AiOutlineNodeExpand} color={brandColor} />
               }
             />
           }
@@ -148,7 +148,7 @@ export default function UserReports(props) {
               h="60px"
               bg={boxBg}
               icon={
-                <Icon w="48px" h="48px" as={RiLuggageDepositLine} color={brandColor} />
+                <Icon w="42px" h="432px" as={RiLuggageDepositLine} color={brandColor} />
               }
             />
           }
@@ -193,7 +193,7 @@ export default function UserReports(props) {
               h="60px"
               bg={boxBg}
               icon={
-                <Icon w="48px" h="48px" as={FaUsers} color={brandColor} />
+                <Icon w="46px" h="46px" as={FaUsers} color={brandColor} />
               }
             />
           }
@@ -208,7 +208,7 @@ export default function UserReports(props) {
               h="60px"
               bg={boxBg}
               icon={
-                <Icon w="48px" h="48px" as={FaUsersSlash} color={brandColor} />
+                <Icon w="43px" h="43px" as={FaUsersSlash} color={brandColor} />
               }
             />
           }
