@@ -27,7 +27,7 @@ import { IoMdMoon, IoMdSunny } from "react-icons/io";
 import { FaEthereum } from "react-icons/fa";
 import routes from "routes.js";
 import { useDispatch } from "react-redux";
-import { logoutUser } from "actions/auth/auth";
+import { logoutUser } from "actions/auth"
 import { useHistory } from "react-router-dom";
 export default function HeaderLinks(props) {
   const { secondary } = props;

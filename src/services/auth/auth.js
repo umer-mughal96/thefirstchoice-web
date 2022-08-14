@@ -20,5 +20,7 @@ export const logoutUserServive = () => {
   return ( axios.get(`/api/v1/auth/logout`));
 };
 
+export const getMeService = () => axios.get('/api/v1/auth/me');
+export const checkUserStatus = () => axios.get(`/api/v1/auth/status`)
 export const activateAccountService = async (token) =>
   await axios.post(`/api/v1/auth/verify-acc?token=${token}`);

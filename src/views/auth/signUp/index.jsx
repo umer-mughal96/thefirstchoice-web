@@ -28,7 +28,7 @@ import { MdOutlineRemoveRedEye } from "react-icons/md";
 import { RiEyeCloseLine } from "react-icons/ri";
 import CountryList from "./component/CountryList";
 import { useDispatch, useSelector } from "react-redux";
-import { registerUser } from "actions/auth/auth";
+import { registerUser } from "actions/auth";
 import SidebarBrand from "components/sidebar/components/Brand";
 
 const SignUp = (props) => {

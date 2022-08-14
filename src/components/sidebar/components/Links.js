@@ -54,7 +54,7 @@ export function SidebarLinks(props) {
             {createLinks(route.items)}
           </>
         );
-      } else if (route.layout === "/admin") {
+      } else if (route.layout === "/user") {
         return (
           <NavLink key={index} to={route.layout + route.path}>
             {route.icon && (

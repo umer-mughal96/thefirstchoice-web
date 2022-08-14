@@ -13,9 +13,9 @@ import {
   Stack,
   useColorModeValue,
 } from "@chakra-ui/react";
-import { getUserAccount } from "actions/admin/admin";
-import { getUser } from "actions/admin/admin";
-import { getAllUsers } from "actions/auth/auth";
+import { getUserAccount } from "actions/user";
+import { getUser } from "actions/user";
+import { getAllUsers } from "actions/auth";
 // Assets
 import Usa from "assets/img/dashboards/usa.png";
 // Custom components
@@ -49,7 +49,7 @@ export default function UserReports(props) {
   const boxBg = useColorModeValue("secondaryGray.300", "whiteAlpha.100");
 
   const {loading, user} = useSelector(state => state.Auth)
-  const { userAccount } = useSelector(state => state.Admin)
+  const { userAccount } = useSelector(state => state.User)
 
   
 

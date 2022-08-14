@@ -39,14 +39,14 @@ import { GoDashboard } from "react-icons/go";
 const routes = [
   {
     name: "Main Dashboard",
-    layout: "/admin",
+    layout: "/user",
     path: "/default",
     icon: <Icon as={RiDashboardLine} width='20px' height='20px' color='inherit' />,
     component: MainDashboard,
   },
   {
     name: "Add Funds",
-    layout: "/admin",
+    layout: "/user",
     path: "/add-funds",
     icon: (
       <Icon
@@ -61,7 +61,7 @@ const routes = [
   },
   {
     name: "Membership",
-    layout: "/admin",
+    layout: "/user",
     path: "/membership",
     icon: (
       <Icon
@@ -76,7 +76,7 @@ const routes = [
   },
   {
     name: "Earning History",
-    layout: "/admin",
+    layout: "/user",
     path: "/eaning-history",
     icon: (
       <Icon
@@ -91,7 +91,7 @@ const routes = [
   },
   {
     name: "Referals",
-    layout: "/admin",
+    layout: "/user",
     path: "/referals",
     icon: (
       <Icon
@@ -106,7 +106,7 @@ const routes = [
   },
   {
     name: "Withdraw",
-    layout: "/admin",
+    layout: "/user",
     path: "/withdraw",
     icon: (
       <Icon
@@ -121,7 +121,7 @@ const routes = [
   },
   {
     name: "User Support",
-    layout: "/admin",
+    layout: "/user",
     path: "/user-support",
     icon: (
       <Icon
@@ -137,14 +137,14 @@ const routes = [
   ,
   // {
   //   name: "Data Tables",
-  //   layout: "/admin",
+  //   layout: "/user",
   //   icon: <Icon as={MdBarChart} width='20px' height='20px' color='inherit' />,
   //   path: "/data-tables",
   //   component: DataTables,
   // },
   {
     name: "Personal Details",
-    layout: "/admin",
+    layout: "/user",
     path: "/profile",
     icon: <Icon as={MdPerson} width='20px' height='20px' color='inherit' />,
     component: Profile,

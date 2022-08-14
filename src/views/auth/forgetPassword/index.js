@@ -25,7 +25,7 @@ import { FcGoogle } from "react-icons/fc";
 import { MdOutlineRemoveRedEye } from "react-icons/md";
 import { RiEyeCloseLine } from "react-icons/ri";
 import { useDispatch } from "react-redux";
-import { userRecovery } from "actions/auth/auth";
+import { userRecovery } from "actions/auth";
 
 const ForgetPassword = () => {
   // Chakra color mode
