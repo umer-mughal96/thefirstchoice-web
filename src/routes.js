@@ -2,14 +2,8 @@ import React from "react";
 
 import { Icon } from "@chakra-ui/react";
 import {
-  MdBarChart,
   MdPerson,
-  MdHome,
   MdLock,
-  MdOutlineShoppingCart,
-  BiSupport,
-  MdSupportAgent,
-  MdOutlineHeadset,
   MdOutlineHeadsetMic,
   MdCardMembership
 } from "react-icons/md";
@@ -33,7 +27,7 @@ import UserSupport from "views/admin/userSupport";
 import { FaDollyFlatbed } from "react-icons/fa";
 import { RiDashboardLine, RiNodeTree, RiRefund2Fill } from "react-icons/ri";
 import { AiOutlineHistory } from "react-icons/ai";
-import { GoDashboard } from "react-icons/go";
+
 
 
 const routes = [

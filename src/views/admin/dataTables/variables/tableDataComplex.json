@@ -1,29 +1,133 @@
-[
-  {
-    "ticket":"1",
-    "activated": "Approved",
-    "createdAt": "24.Jan.2021",
-    "action": 3 
-  },
-  {
-    "ticket":"2",
-    "activated": "Approved",
-    "createdAt": "24.Jan.2021",
-    "action": 2
-  },
-  {
-    "ticket":"3",
-    "activated": "Approved",
-    "createdAt": "24.Jan.2021",
-    "action": 1  
-  },
-  {
-    "ticket":"4",
-    "activated": "Approved",
-    "createdAt": "24.Jan.2021",
-    "action": 0  
-  }
-  
+{
+  "referalsDetails" : [
+    {
+      "ticket":"1",
+      "activated": "Approved",
+      "createdAt": "24.Jan.2021",
+      "action": 3 
+    },
+    {
+      "ticket":"2",
+      "activated": "Approved",
+      "createdAt": "24.Jan.2021",
+      "action": 2
+    },
+    {
+      "ticket":"3",
+      "activated": "Approved",
+      "createdAt": "24.Jan.2021",
+      "action": 1  
+    },
+    {
+      "ticket":"4",
+      "activated": "Approved",
+      "createdAt": "24.Jan.2021",
+      "action": 0  
+    } 
+  ],
+  "fundDetails" : [
+    {
+      "ticket":"1",
+      "activated": "Approved",
+      "createdAt": "24.Jan.2021",
+      "action": 3 
+    },
+    {
+      "ticket":"2",
+      "activated": "Approved",
+      "createdAt": "24.Jan.2021",
+      "action": 2
+    },
+    {
+      "ticket":"3",
+      "activated": "Approved",
+      "createdAt": "24.Jan.2021",
+      "action": 1  
+    },
+    {
+      "ticket":"4",
+      "activated": "Approved",
+      "createdAt": "24.Jan.2021",
+      "action": 0  
+    } 
+  ],
+  "earningHistory" : [
+    {
+      "ticket":"1",
+      "activated": "Approved",
+      "createdAt": "24.Jan.2021",
+      "action": 3 
+    },
+    {
+      "ticket":"2",
+      "activated": "Approved",
+      "createdAt": "24.Jan.2021",
+      "action": 2
+    },
+    {
+      "ticket":"3",
+      "activated": "Approved",
+      "createdAt": "24.Jan.2021",
+      "action": 1  
+    },
+    {
+      "ticket":"4",
+      "activated": "Approved",
+      "createdAt": "24.Jan.2021",
+      "action": 0  
+    } 
+  ],
+  "withdrawlList" : [
+    {
+      "ticket":"1",
+      "activated": "Approved",
+      "createdAt": "24.Jan.2021",
+      "action": 3 
+    },
+    {
+      "ticket":"2",
+      "activated": "Approved",
+      "createdAt": "24.Jan.2021",
+      "action": 2
+    },
+    {
+      "ticket":"3",
+      "activated": "Approved",
+      "createdAt": "24.Jan.2021",
+      "action": 1  
+    },
+    {
+      "ticket":"4",
+      "activated": "Approved",
+      "createdAt": "24.Jan.2021",
+      "action": 0  
+    } 
+  ],
+  "userSupportList" : [
+    {
+      "ticket":"1",
+      "activated": "Approved",
+      "createdAt": "24.Jan.2021",
+      "action": 3 
+    },
+    {
+      "ticket":"2",
+      "activated": "Approved",
+      "createdAt": "24.Jan.2021",
+      "action": 2
+    },
+    {
+      "ticket":"3",
+      "activated": "Approved",
+      "createdAt": "24.Jan.2021",
+      "action": 1  
+    },
+    {
+      "ticket":"4",
+      "activated": "Approved",
+      "createdAt": "24.Jan.2021",
+      "action": 0  
+    } 
+  ]
 
-  
-]
+}

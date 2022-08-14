@@ -4,14 +4,16 @@ import SupportBox from './components/SupportBox'
 import ComplexTable from '../dataTables/components/ComplexTable'
 import { columnsDataComplex } from '../dataTables/variables/columnsData'
 import tableDataComplex from '../dataTables/variables/tableDataComplex.json'
+import UserSupportTable from './components/table/UserSupportTable'
+
 
 const UserSupport = () => {
   return (
     <Box pt={{ base: "180px", md: "80px", xl: "80px" }}>
       <HStack width={'100%'} spacing={4} alignItems={'flex-start'}>
         <SupportBox />
-        <ComplexTable columnsData={columnsDataComplex}
-            tableData={tableDataComplex}/>
+        <UserSupportTable columnsData={columnsDataComplex}
+            tableData={tableDataComplex.userSupportList}/>
       </HStack>
     </Box>
   )

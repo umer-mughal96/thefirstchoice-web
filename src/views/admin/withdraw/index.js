@@ -7,9 +7,10 @@ import {
   VStack,
 } from "@chakra-ui/react";
 import React from "react";
-import ColumnsTable from "../dataTables/components/ColumnsTable";
-import { columnsDataColumns } from "../dataTables/variables/columnsData";
-import tableDataColumns from "../dataTables/variables/tableDataColumns.json";
+
+import { columnsDataComplex } from '../dataTables/variables/columnsData'
+import tableDataComplex from '../dataTables/variables/tableDataComplex.json'
+import WithdrawTable from "./components/table/WithdrawTable";
 
 const Withdraw = () => {
   const textColorPrimary = useColorModeValue("secondaryGray.900", "white");
@@ -70,10 +71,8 @@ const Withdraw = () => {
         Payouts Requested on Wednesday will be paid on Sunday and withdraw requested on Sunday will be paid on Wednesday.
       </Text>
 
-      <ColumnsTable
-        columnsData={columnsDataColumns}
-        tableData={tableDataColumns}
-      />
+      <WithdrawTable columnsData={columnsDataComplex}
+            tableData={tableDataComplex.withdrawlList}/>
     </Stack>
   );
 };

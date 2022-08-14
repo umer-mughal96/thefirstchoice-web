@@ -1,6 +1,9 @@
 import { Button, Heading, HStack, ListItem, Stack, Text, UnorderedList, useColorModeValue, VStack } from '@chakra-ui/react'
 import Card from 'components/card/Card'
 import React from 'react'
+import ReferalsTable from './components/table/ReferalsTable';
+import { columnsDataComplex } from '../dataTables/variables/columnsData'
+import tableDataComplex from '../dataTables/variables/tableDataComplex.json'
 
 const Referals = () => {
 
@@ -8,7 +11,7 @@ const Referals = () => {
   const textColorSecondary = "gray.400";
   const bg = useColorModeValue("#F4F7FE", "navy.700");
   return (
-    <Stack pt={{ base: "180px", md: "80px", xl: "80px" }}>
+    <Stack pt={{ base: "180px", md: "80px", xl: "80px" }} spacing={6}>
       <Card
       direction='column'
       w='100%'
@@ -60,6 +63,11 @@ const Referals = () => {
           </HStack>
         </VStack>
       </Card>
+
+      <HStack width={'100%'}>
+        <ReferalsTable columnsData={columnsDataComplex}
+            tableData={tableDataComplex.referalsDetails}/>
+      </HStack>
     </Stack>
   )
 }

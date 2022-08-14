@@ -7,28 +7,28 @@ const PrivateRoute = ({children, ...rest}) => {
     const { user } = useSelector(state => state.Auth)
   return (
 
-    <Route {...rest}
-    render={({ location }) => {
-      return user?.role == 'user' ? (
-        children
-      ) : (
-        <Redirect
-          to={{
-            pathname: "/auth",
-            state: { from: location },
-          }}/>
-          );
-      }}
-      />
+    // <Route {...rest}
+    // render={({ location }) => {
+    //   return user?.role == 'user' ? (
+    //     children
+    //   ) : (
+    //     <Redirect
+    //       to={{
+    //         pathname: "/auth",
+    //         state: { from: location },
+    //       }}/>
+    //       );
+    //   }}
+    //   />
 
-    // user?.role == 'user' ?( 
-    // <Stack>
-    // {children}
-    // </Stack>
-    // )
+    user?.success == true ?( 
+    <Stack>
+    {children}
+    </Stack>
+    )
     
-    //  : (<Redirect from='/admin' to={'/auth'}/>
-    //  )
+     : (<Redirect from='/admin' to={'/auth'}/>
+     )
      )
 }
 

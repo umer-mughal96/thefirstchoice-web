@@ -34,10 +34,10 @@ export const loginUser = (data, history) => async (dispatch) => {
 	try {
 		dispatch({type: constants.LOGIN_USER_REQUEST});
 		const res = await loginUserService(data)
-        console.log("🚀 ~ file: auth.js ~ line 27 ~ loginUser ~ res", res.data)
-
-		if (res.data.success == true && res.data.activated && !res.data.blocked ) {
-			dispatch({type: constants.LOGIN_USER_SUCCESS})
+		
+		if (res.data.success == true && res.data.activated == true && res.data.blocked == false ) {
+			console.log("🚀 ~ file: auth.js ~ line 27 ~ loginUser ~ res", res.data)
+			dispatch({type: constants.LOGIN_USER_SUCCESS, payload: res.data})
 			history.push('/admin/default')
 		}
 	} catch (err) {
