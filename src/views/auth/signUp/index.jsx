@@ -16,6 +16,7 @@ import {
   Text,
   useColorModeValue,
   Stack,
+  HStack,
 } from "@chakra-ui/react";
 // Custom components
 import { HSeparator } from "components/separator/Separator";
@@ -28,6 +29,7 @@ import { RiEyeCloseLine } from "react-icons/ri";
 import CountryList from "./component/CountryList";
 import { useDispatch, useSelector } from "react-redux";
 import { registerUser } from "actions/auth/auth";
+import SidebarBrand from "components/sidebar/components/Brand";
 
 const SignUp = (props) => {
   // Chakra color mode
@@ -109,7 +111,7 @@ const SignUp = (props) => {
         justifyContent="center"
         mb={{ base: "30px", md: "60px" }}
         px={{ base: "25px", md: "0px" }}
-        mt={{ base: "40px", md: "8vh" }}
+        mt={{ base: "40px", md: "6vh" }}
         flexDirection="column"
       >
         <Box me="auto" mb={6}>
@@ -365,6 +367,27 @@ const SignUp = (props) => {
               Sign Up
             </Button>
           </FormControl>
+          <Flex
+            flexDirection="column"
+            justifyContent="center"
+            alignItems="start"
+            maxW="100%"
+            mt="0px"
+          >
+            <Text color={textColorDetails} fontWeight="400" fontSize="14px">
+              Already have an account?
+              <NavLink to="/auth/sign-in">
+                <Text
+                  color={textColorBrand}
+                  as="span"
+                  ms="5px"
+                  fontWeight="500"
+                >
+                  Login Now
+                </Text>
+              </NavLink>
+            </Text>
+          </Flex>
         </Stack>
       </Flex>
     </DefaultAuth>

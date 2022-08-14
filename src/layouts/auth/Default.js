@@ -1,5 +1,5 @@
 // Chakra imports
-import { Box, Flex, Icon, Stack, Text } from "@chakra-ui/react";
+import { Box, Flex, Icon, Image, Stack, Text } from "@chakra-ui/react";
 import PropTypes from "prop-types";
 import React from "react";
 import Footer from "components/footer/FooterAuth";
@@ -9,6 +9,7 @@ import { NavLink } from "react-router-dom";
 // Assets
 import { FaChevronLeft } from "react-icons/fa";
 import AuthBg from '../../assets/img/landing/authBg.jpg'
+import Logo from '../../assets/img/landing/logo.png'
 
 function AuthIllustration(props) {
   const { children, illustrationBackground } = props;
@@ -31,7 +32,7 @@ function AuthIllustration(props) {
         justifyContent='start'
         direction='column'>
         <NavLink
-          to='/admin'
+          to='/'
           style={() => ({
             width: "fit-content",
             marginTop: "40px",
@@ -41,16 +42,7 @@ function AuthIllustration(props) {
             ps={{ base: "25px", lg: "0px" }}
             pt={{ lg: "0px", xl: "0px" }}
             w='fit-content'>
-            <Icon
-              as={FaChevronLeft}
-              me='12px'
-              h='13px'
-              w='8px'
-              color='secondaryGray.600'
-            />
-            <Text ms='0px' fontSize='sm' color='secondaryGray.600'>
-              Back to Simmmple
-            </Text>
+            <Image src={Logo}/>
           </Flex>
         </NavLink>
         {children}
