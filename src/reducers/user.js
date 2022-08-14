@@ -1,0 +1,94 @@
+import {CLEAR_USER_INFO} from '../actions/auth/constants';
+import * as userContstants from '../actions/user/constants';
+
+
+const iniitialState = {
+	loading: false,
+	userAccount: null,
+	error: null
+};
+
+
+export const User = (state = iniitialState, action) => {
+	const {type, payload} = action;
+	switch (type) {
+		case userContstants.GET_USER_REQUEST:
+		case userContstants.ADD_USER_FUND_REQUEST:
+		case userContstants.GET_ALL_USER_FUND_REQUEST:
+		case userContstants.BUY_MEMBERSHIP_REQUEST:
+		case userContstants.GET_ALL_MEMBERSHIPS_REQUEST:
+			return {
+				...state,
+				loading: true
+			}
+		case userContstants.GET_USER_SUCCESS:
+			return {
+				...state,
+				userAccount: payload,
+				loading: false
+			}
+		case userContstants.GET_USER_FAILED:
+			return {
+				...state,
+				loading: false,
+				error: payload
+			}
+		case CLEAR_USER_INFO:
+			return {
+				...state,
+				loading: false,
+				userAccount : null
+			}
+		case userContstants.ADD_USER_FUND_SUCCESS:
+			return {
+				...state,
+				loading: false
+			}
+		case userContstants.ADD_USER_FUND_FAILED:
+			return {
+				...state,
+				loading: false,
+				error: payload
+			}
+
+		case userContstants.GET_ALL_USER_FUND_SUCCESS:
+			return {
+				...state,
+				loading: false
+			}
+		case userContstants.GET_ALL_USER_FUND_FAILED:
+			return {
+				...state,
+				loading: false,
+				error: payload
+			}
+
+
+		case userContstants.BUY_MEMBERSHIP_SUCCESS:
+			return {
+				...state,
+				loading: false
+			}
+		case userContstants.BUY_MEMBERSHIP_FAILED:
+			return {
+				...state,
+				loading: false,
+				error: payload
+			}
+
+
+		case userContstants.GET_ALL_MEMBERSHIPS_SUCCESS:
+			return {
+				...state,
+				loading: false
+			}
+		case userContstants.GET_ALL_MEMBERSHIPS_FAILED:
+			return {
+				...state,
+				loading: false,
+				error: payload
+			}
+		default:
+			return state;
+	}
+};

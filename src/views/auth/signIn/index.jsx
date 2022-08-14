@@ -26,7 +26,7 @@ import { MdOutlineRemoveRedEye } from "react-icons/md";
 import { RiEyeCloseLine } from "react-icons/ri";
 import { useDispatch, useSelector } from "react-redux";
 import { loginUserService } from "services/auth/auth";
-import { loginUser } from "actions/auth/auth";
+import { loginUser } from "actions/auth";
 
 function SignIn() {
   // Chakra color mode

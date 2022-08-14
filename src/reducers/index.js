@@ -1,8 +1,8 @@
 import { combineReducers } from "redux";
 import { Auth } from "./auth";
-import {Admin} from './admin'
+import {User} from './user'
 
 export default combineReducers({
   Auth,
-  Admin
+  User
 });

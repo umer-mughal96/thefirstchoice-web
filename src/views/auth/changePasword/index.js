@@ -25,7 +25,7 @@ import { FcGoogle } from "react-icons/fc";
 import { MdOutlineRemoveRedEye } from "react-icons/md";
 import { RiEyeCloseLine } from "react-icons/ri";
 import { useDispatch } from "react-redux";
-import { updatePassword } from "actions/auth/auth";
+import { updatePassword } from "actions/auth";
 
 const ChangePassword = () => {
   // Chakra color mode

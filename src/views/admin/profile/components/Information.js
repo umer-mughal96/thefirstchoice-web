@@ -1,6 +1,6 @@
 // Chakra imports
 import { Box, Button, Heading, HStack, ListItem, Stack, Text, UnorderedList, useColorModeValue } from "@chakra-ui/react";
-import { buyUserMembership } from "actions/admin/admin";
+import { buyUserMembership } from "actions/user";
 // Custom components
 import Card from "components/card/Card.js";
 import React from "react";

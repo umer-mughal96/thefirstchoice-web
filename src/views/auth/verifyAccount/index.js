@@ -1,5 +1,5 @@
 import { Box, Button, Flex, Heading, Icon, Stack, Text, useColorModeValue } from "@chakra-ui/react";
-import { activateAccount } from "actions/auth/auth";
+import { activateAccount } from "actions/auth";
 import FixedPlugin from "components/fixedPlugin/FixedPlugin";
 import Footer from "components/footer/FooterAuth";
 import { SidebarContext } from "contexts/SidebarContext";
