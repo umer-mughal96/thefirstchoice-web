@@ -41,7 +41,7 @@ export const getMe = (history) => async (dispatch) => {
 
 
 	} catch (err) {
-		history.push('/signin')
+		// history.push('auth/sign-in')
 		dispatch({type: constants.GET_ME_FAILED})
 	}
 };
@@ -65,6 +65,7 @@ export const loginUser = (data, history) => async (dispatch) => {
 		dispatch({type: constants.LOGIN_USER_REQUEST});
 		const res = await loginUserService(data)
 		if (res.data.success == true && res.data.activated && !res.data.blocked) {
+			console.log('111111112',res)
 			dispatch({type: constants.LOGIN_USER_SUCCESS})
 			history.push('/user/default')
 		}
