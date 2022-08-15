@@ -6,6 +6,7 @@ const iniitialState = {
 	loading: false,
 	userAccount: null,
 	funds: null,
+	withdrawls: null,
 	error: null
 };
 
@@ -18,6 +19,7 @@ export const User = (state = iniitialState, action) => {
 		case userContstants.GET_ALL_USER_FUND_REQUEST:
 		case userContstants.BUY_MEMBERSHIP_REQUEST:
 		case userContstants.GET_ALL_MEMBERSHIPS_REQUEST:
+			case userContstants.WITHDRAW_FUND_REQUEST:
 			return {
 				...state,
 				loading: true
@@ -91,6 +93,20 @@ export const User = (state = iniitialState, action) => {
 				loading: false,
 				error: payload
 			}
+
+
+			case userContstants.WITHDRAW_FUND_SUCCESS:
+				return {
+					...state,
+					loading: false,
+					withdrawls: payload
+				}
+			case userContstants.WITHDRAW_FUND_FAILED:
+				return {
+					...state,
+					loading: false,
+					error: payload
+				}
 		default:
 			return state;
 	}

@@ -78,10 +78,7 @@ export const columnsDataComplex = [
 export const fundTableData = [
   {
     Header: "SN",
-    accessor: "sn",
-  },{
-    Header: 'USERNAME',
-    accessor: 'username'
+    accessor: "_id",
   },
   {
     Header: "STATUS",

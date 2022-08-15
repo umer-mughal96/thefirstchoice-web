@@ -100,12 +100,6 @@ import {
                                                 {cell.value}
                                             </Text>
                                         );
-                                    } else if (cell.column.Header === "USERNAME") {
-                                        data = (
-                                            <Text color={textColor} fontSize='sm' fontWeight='700'>
-                                                {cell.value}
-                                            </Text>
-                                        );
                                     }
                                      else if (cell.column.Header === "STATUS") {
                                         data = (

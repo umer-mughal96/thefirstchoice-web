@@ -1,12 +1,13 @@
 import * as constants from "./constants";
-import {getUserAccountService} from "services/admin/admin";
-import {addUserFundService} from "services/admin/admin";
-import {getAllUserFundService} from "services/admin/admin";
-import {buyMembershipService} from "services/admin/admin";
-import {getAllUserMembershipsService} from "services/admin/admin";
-import {uploadProfileImageService} from "services/admin/admin";
-import {updateAccountDetailsService} from "services/admin/admin";
+import {getUserAccountService} from "services/user/user";
+import {addUserFundService} from "services/user/user";
+import {getAllUserFundService} from "services/user/user";
+import {buyMembershipService} from "services/user/user";
+import {getAllUserMembershipsService} from "services/user/user";
+import {uploadProfileImageService} from "services/user/user";
+import {updateAccountDetailsService} from "services/user/user";
 import { successNotification } from "utils/notifications";
+import { withdrawFundService } from "services/user/user";
 
 
 export const getUserAccount = () => async (dispatch) => {
@@ -96,7 +97,7 @@ export const getAllUserFunds = () => async (dispatch) => {
 
 		if(res.data.success == true){
             const msg = 'Funds Fetched Successfully'
-			dispatch({type: constants.GET_ALL_USER_FUND_SUCCESS, payload: res.data.funds})
+			dispatch({type: constants.GET_ALL_USER_FUND_SUCCESS, payload: res.data})
 		}
 
 	} catch (err) {
@@ -144,3 +145,19 @@ export const getAllUserMemberships = (data) => async (dispatch) => {
 		dispatch({type: constants.BUY_MEMBERSHIP_FAILED})
 	}
 };
+
+export const withdrawFunds = (data) => async(dispatch) =>{
+	try {
+		dispatch({type: constants.WITHDRAW_FUND_REQUEST});
+		const res = await withdrawFundService(data);
+
+
+		if (res.data.success == true) {
+			dispatch({type: constants.WITHDRAW_FUND_SUCCESS, payload: res.data})
+		}
+		
+	} catch (err) {
+		dispatch({type: constants.WITHDRAW_FUND_FAILED})
+		
+	}
+}
