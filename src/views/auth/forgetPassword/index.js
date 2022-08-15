@@ -15,6 +15,7 @@ import {
 	InputRightElement,
 	Text,
 	useColorModeValue,
+	useToast,
 } from "@chakra-ui/react";
 // Custom components
 import {HSeparator} from "components/separator/Separator";
@@ -36,6 +37,7 @@ const ForgetPassword = () => {
 	const brandStars = useColorModeValue("brand.500", "brand.400");
 	const googleBg = useColorModeValue("secondaryGray.300", "whiteAlpha.200");
 	const googleText = useColorModeValue("navy.700", "white");
+	const toast = useToast();
 	const googleHover = useColorModeValue(
 		{bg: "gray.200"},
 		{bg: "whiteAlpha.300"}
@@ -50,14 +52,14 @@ const ForgetPassword = () => {
 	const history = useHistory()
 	const dispatch = useDispatch()
 	const {loading} = useSelector(s => s.Auth)
-    console.log("🚀 ~ file: index.js ~ line 53 ~ ForgetPassword ~ loading", loading)
+	console.log("🚀 ~ file: index.js ~ line 53 ~ ForgetPassword ~ loading", loading)
 
 	const emailRegex =
 		/^(([^<>()[\]\.,;:\s@\"]+(\.[^<>()[\]\.,;:\s@\"]+)*)|(\".+\"))@(([^<>()[\]\.,;:\s@\"]+\.)+[^<>()[\]\.,;:\s@\"]{2,})$/i;
 
 	const [recovery, setRecovery] = useState({
 		username: '',
-		email:false
+		email: false
 	})
 	const changeHandler = (e) => {
 		setRecovery({...recovery, [e.target.name]: e.target.value});
@@ -84,7 +86,7 @@ const ForgetPassword = () => {
 			};
 		}
 
-		dispatch(userRecovery(forgotPassword, history))
+		dispatch(userRecovery(forgotPassword, history,toast))
 	}
 	return (
 		<DefaultAuth illustrationBackground={illustration} image={illustration}>

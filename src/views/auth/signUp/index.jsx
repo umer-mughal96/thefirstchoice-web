@@ -17,6 +17,7 @@ import {
   useColorModeValue,
   Stack,
   HStack,
+  useToast,
 } from "@chakra-ui/react";
 // Custom components
 import { HSeparator } from "components/separator/Separator";
@@ -40,6 +41,7 @@ const SignUp = (props) => {
   const brandStars = useColorModeValue("brand.500", "brand.400");
   const googleBg = useColorModeValue("secondaryGray.300", "whiteAlpha.200");
   const googleText = useColorModeValue("navy.700", "white");
+  const toast = useToast();
   const googleHover = useColorModeValue(
     { bg: "gray.200" },
     { bg: "whiteAlpha.300" }
@@ -52,10 +54,7 @@ const SignUp = (props) => {
   const handleClick = () => setShow(!show);
 
   const query = new URLSearchParams(props.location.search);
-  console.log(
-    "🚀 ~ file: index.jsx ~ line 54 ~ SignUp ~ query",
-    query.get("ref")
-  );
+
   const refUserName = query.get("ref");
 
   const [countryName, setCountryName] = useState("");
@@ -68,14 +67,15 @@ const SignUp = (props) => {
     password: "",
     confirmpassword: "",
     country: countryName,
-    // referralUsername: refUserName,
   });
 
-  const [referralUsername, setReferralUsername] = useState(refUserName);
 
+  const {fullName ,username , email,phoneNumber , password , confirmpassword , country} = dataObj;
+  const [referralUsername, setReferralUsername] = useState(refUserName);
+  const regex =
+  /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
   const handler = (obj) => {
     setDataObj({ ...dataObj, country: obj.label });
-    console.log("🚀 ~ file: index.jsx ~ line 61 ~ handler ~ obj", obj);
   };
 
   const changeHandler = (e) => {
@@ -83,7 +83,6 @@ const SignUp = (props) => {
   };
 
   const auth = useSelector((state) => state.Auth);
-  console.log("asd", auth);
 
   const dispatch = useDispatch();
   const history = useHistory();
@@ -91,11 +90,54 @@ const SignUp = (props) => {
   useEffect(() => {
     if (refUserName) dataObj.referralUsername = referralUsername;
   }, [refUserName]);
+
+
+
   const submitHandler = () => {
-    console.log('first', dataObj)
+	if(!fullName){
+		return toast({
+			title: 'Name',
+			description: 'Name required.',
+			status: 'error',
+			duration: 3000,
+			isClosable: true,
+			position: 'top'
+		})
+	}
+	if(!refUserName){
+		return toast({
+			title: 'Referral',
+			description: 'Referral required.',
+			status: 'error',
+			duration: 3000,
+			isClosable: true,
+			position: 'top'
+		})
+	}
+	if(!regex.test(email)){
+		return toast({
+			title: 'Email',
+			description: 'Invalid email.',
+			status: 'error',
+			duration: 3000,
+			isClosable: true,
+			position: 'top'
+		})
+	}
+	if(password != confirmpassword){
+		return toast({
+			title: 'Password',
+			description: 'Password dont match.',
+			status: 'error',
+			duration: 3000,
+			isClosable: true,
+			position: 'top'
+		})
+	}
+
+	
     if (referralUsername && dataObj.password === dataObj.confirmpassword) {
-      console.log("first", dataObj);
-      dispatch(registerUser(dataObj, history));
+      dispatch(registerUser(dataObj, history, toast));
     }
   };
 

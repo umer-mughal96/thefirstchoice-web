@@ -15,6 +15,7 @@ import {
   InputRightElement,
   Text,
   useColorModeValue,
+  useToast,
 } from "@chakra-ui/react";
 // Custom components
 import { HSeparator } from "components/separator/Separator";
@@ -61,6 +62,7 @@ function SignIn() {
   };
 
   const {loading} = useSelector(state => state.Auth)
+  const toast = useToast();
 
   const dispatch = useDispatch();
   const history = useHistory();
@@ -80,7 +82,7 @@ function SignIn() {
         username: dataObj.username,
       };
     }
-    dispatch(loginUser(signInObject, history))
+    dispatch(loginUser(signInObject, history,toast))
     
   };
 
