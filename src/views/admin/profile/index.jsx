@@ -43,7 +43,6 @@ export default function Overview() {
     openedTabName
   );
 
-
   const getTabName = (val) => {
     setOpenedTabName(val);
   };
@@ -55,13 +54,14 @@ export default function Overview() {
         <VStack width={"25%"}>
           <UnorderedList width={"100%"} direction={"column"} pr={4}>
             <ListItem
-            borderRadius={'16px'}
-
+              borderRadius={"16px"}
               listStyleType={"none"}
               px={5}
               py={3}
+			  mt="12px"
               display={"flex"}
               flexDirection={"row"}
+			  backgroundColor={openedTabName == "General" ? "#7551ff" : ""}
               color={textColorPrimary}
               _active={{ color: "#121212", backgroundColor: "#7551ff" }}
               _hover={{ color: "#121212", backgroundColor: "#7551ff" }}
@@ -75,19 +75,18 @@ export default function Overview() {
             </ListItem>
 
             <ListItem
-            borderRadius={'16px'}
-
+              borderRadius={"16px"}
               listStyleType={"none"}
               px={5}
               py={3}
               display={"flex"}
+			  mt="12px"
               flexDirection={"row"}
               onClick={() => getTabName("Change Password")}
               color={textColorPrimary}
-              _active={{ color: "#121212", backgroundColor: "#7551ff" }}
+              backgroundColor={openedTabName == "Change Password" ? "#7551ff" : ""}
               _hover={{ color: "#121212", backgroundColor: "#7551ff" }}
               cursor={"pointer"}
-
             >
               <FontAwesomeIcon size="lg" icon={faLock} />
 
@@ -97,15 +96,15 @@ export default function Overview() {
             </ListItem>
 
             <ListItem
-            borderRadius={'16px'}
-
+              borderRadius={"16px"}
               listStyleType={"none"}
               px={5}
               py={3}
+			  mt="12px"
               display={"flex"}
               flexDirection={"row"}
               color={textColorPrimary}
-              _active={{ color: "#121212", backgroundColor: "#7551ff" }}
+              backgroundColor={openedTabName == "Payment Accounts" ? "#7551ff" : ""}
               _hover={{ color: "#121212", backgroundColor: "#7551ff" }}
               cursor={"pointer"}
               onClick={() => getTabName("Payment Accounts")}

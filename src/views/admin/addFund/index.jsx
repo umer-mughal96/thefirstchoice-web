@@ -44,10 +44,9 @@ import { useEffect } from "react";
 import { getAllUserFunds } from "actions/user";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCheck, faCopy } from "@fortawesome/free-solid-svg-icons";
-import { SuccessNoty } from "utils/notifications";
 import AddFundTable from "./components/table/AddFundTable";
-import { columnsDataComplex } from '../dataTables/variables/columnsData'
-import tableDataComplex from '../dataTables/variables/tableDataComplex.json'
+import { columnsDataComplex } from "../dataTables/variables/columnsData";
+import tableDataComplex from "../dataTables/variables/tableDataComplex.json";
 
 export default function AddFund() {
   // // Chakra Color Mode
@@ -88,13 +87,13 @@ export default function AddFund() {
     dispatch(addUserFund(addFundObj));
   };
 
-  useEffect(()=>{
-    if(copyIcon == faCheck){
-      setTimeout(()=>{
-        setCopyIcon(faCopy)
-      },[2500])
+  useEffect(() => {
+    if (copyIcon == faCheck) {
+      setTimeout(() => {
+        setCopyIcon(faCopy);
+      }, [2500]);
     }
-  },[copyIcon])
+  }, [copyIcon]);
 
   useEffect(() => {
     dispatch(getAllUserFunds());
@@ -274,7 +273,14 @@ export default function AddFund() {
                       fontWeight="500"
                       w="100%"
                       p={6}
-                      onClick={() => {{navigator.clipboard.writeText(walletaddress)}; {setCopyIcon(faCheck)}; {SuccessNoty('Copied to Clipboard')}}}
+                      onClick={() => {
+                        {
+                          navigator.clipboard.writeText(walletaddress);
+                        }
+                        {
+                          setCopyIcon(faCheck);
+                        }
+                      }}
                     >
                       <FontAwesomeIcon
                         size="lg"
@@ -398,11 +404,12 @@ export default function AddFund() {
         )}
 
         <Stack width={"100%"}>
-          <AddFundTable columnsData={columnsDataComplex}
-            tableData={tableDataComplex.fundDetails}/>
+          <AddFundTable
+            columnsData={columnsDataComplex}
+            tableData={tableDataComplex.fundDetails}
+          />
         </Stack>
       </VStack>
-
     </Box>
   );
 }

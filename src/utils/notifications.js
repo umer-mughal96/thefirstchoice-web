@@ -1,24 +1,20 @@
-import Swal from "sweetalert2"
+import { toast } from 'react-toastify'
+import 'react-toastify/dist/ReactToastify.css';
 
+// toast.configure()
 
-export const SuccessNoty = (msg)=>{
-console.log("🚀 ~ file: notifications.js ~ line 5 ~ SuccessNoty ~ msg", msg)
-    return (
-        Swal.fire({  
-            icon: 'success',
-            title: msg.loginUser ? `Hello${" "}${msg?.loginUser?.username}`: msg.msg,  
-            text: msg ? msg : msg.loginUser ? "Your are Successfully LoggedIn" : 'Your are Successfully Registered',
-          })
-    )
+export const successNotification = (msg) => {
+   return toast.success(msg, {position: toast.POSITION.TOP_RIGHT, autoClose: 2500})
 }
 
-export const ErrorNoty = (msg)=>{
-console.log("🚀 ~ file: notifications.js ~ line 16 ~ ErrorNoty ~ msg", msg)
-    return(
-        Swal.fire({  
-            icon: 'error',  
-            title: 'Oops...',  
-            text: msg,   
-          })
-    )
+export const errorNotification = (msg) => {
+    toast.error(msg, {position: toast.POSITION.TOP_RIGHT, autoClose: 2500})
+}
+    
+export const infoNotification = (msg) =>  {
+    toast.info(msg, {position: toast.POSITION.TOP_RIGHT, autoClose: 2500})
+}
+
+export const warningNotification = (msg) =>  {
+    toast.warning(msg, {position: toast.POSITION.TOP_RIGHT, autoClose: 2500})
 }
