@@ -44,7 +44,6 @@ import { useEffect } from "react";
 import { getAllUserFunds } from "actions/user";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCheck, faCopy } from "@fortawesome/free-solid-svg-icons";
-import { SuccessNoty } from "utils/notifications";
 import AddFundTable from "./components/table/AddFundTable";
 import { fundTableData } from '../dataTables/variables/columnsData'
 import tableDataComplex from '../dataTables/variables/tableDataComplex.json'
@@ -89,7 +88,6 @@ export default function AddFund() {
     dispatch(addUserFund(addFundObj));
   };
 
-
   const { funds } = useSelector((s) => s.User);
   console.log("🚀 ~ file: index.jsx ~ line 94 ~ getAlluserAddFund ~ funds", funds)
   const location = useLocation();
@@ -125,8 +123,8 @@ export default function AddFund() {
       setTimeout(()=>{
         setCopyIcon(faCopy)
       },[2500])
-    }
-  },[copyIcon])
+
+  }}, [copyIcon]);
 
   useEffect(() => {
     dispatch(getAllUserFunds());
@@ -306,7 +304,14 @@ export default function AddFund() {
                       fontWeight="500"
                       w="100%"
                       p={6}
-                      onClick={() => {{navigator.clipboard.writeText(walletaddress)}; {setCopyIcon(faCheck)}; {SuccessNoty('Copied to Clipboard')}}}
+                      onClick={() => {
+                        {
+                          navigator.clipboard.writeText(walletaddress);
+                        }
+                        {
+                          setCopyIcon(faCheck);
+                        }
+                      }}
                     >
                       <FontAwesomeIcon
                         size="lg"
@@ -442,7 +447,6 @@ export default function AddFund() {
         </Stack>
         )}
       </VStack>
-
     </Box>
   );
 }

@@ -20,6 +20,7 @@ import VerifyAccount from "views/auth/verifyAccount";
 import PrivateRoute from "routes/private";
 import {status} from 'actions/auth';
 import {getMe} from 'actions/auth/';
+import {successNotification} from "./utils/notifications";
 
 export const App = () => {
 	const {isLoggedIn} = useSelector(s => s.Auth);
@@ -39,9 +40,8 @@ export const App = () => {
 				dispatch(status())
 			},60000)
 		}
-		
 	}, [isLoggedIn]);
-
+	
 
 	return (
 		<ChakraProvider theme={theme}>
