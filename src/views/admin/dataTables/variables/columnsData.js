@@ -80,12 +80,12 @@ export const fundTableData = [
     Header: "SN",
     accessor: "sn",
   },{
-    Headers: 'USERNAME',
+    Header: 'USERNAME',
     accessor: 'username'
   },
   {
     Header: "STATUS",
-    accessor: "activated",
+    accessor: "status",
   },
   {
     Header: "DATE",
@@ -132,7 +132,7 @@ export const referalTableData = [
     Header: "NAME",
     accessor: "name",
   },{
-    Headers: 'USERNAME',
+    Header: 'USERNAME',
     accessor: 'username'
   },
   {

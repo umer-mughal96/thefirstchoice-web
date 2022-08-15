@@ -48,6 +48,7 @@ import AddFundTable from "./components/table/AddFundTable";
 import { fundTableData } from '../dataTables/variables/columnsData'
 import tableDataComplex from '../dataTables/variables/tableDataComplex.json'
 import PaginatedItems from "components/pagination";
+import { successNotification } from "utils/notifications";
 
 export default function AddFund() {
   // // Chakra Color Mode
@@ -85,6 +86,7 @@ export default function AddFund() {
   const [walletaddress, setWalletAddress] = useState("09209203910290");
 
   const depositHandler = () => {
+    // successNotification('Hello')
     dispatch(addUserFund(addFundObj));
   };
 
@@ -128,7 +130,7 @@ export default function AddFund() {
 
   useEffect(() => {
     dispatch(getAllUserFunds());
-  }, []);
+  }, [funds?.length]);
   return (
     <Box pt={{ base: "180px", md: "80px", xl: "80px" }}>
       <VStack width={"100%"} alignItems={"flex-start"} spacing={10}>
@@ -442,7 +444,7 @@ export default function AddFund() {
             removeQuery={removeQuery}/>
             <PaginatedItems itemsPerPage={limit}
             handlePageClickForApi={handlePageClick}
-            itemsCount={funds.length}
+            itemsCount={funds?.pagination?.total}
             />
         </Stack>
         )}

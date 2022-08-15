@@ -44,6 +44,7 @@ export const User = (state = iniitialState, action) => {
 			return {
 				...state,
 				loading: false,
+				...state.funds
 			}
 		case userContstants.ADD_USER_FUND_FAILED:
 			return {
