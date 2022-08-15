@@ -102,7 +102,7 @@ export const getAllUserFunds = () => async (dispatch) => {
 
 		if(res.data.success == true){
             const msg = 'Funds Fetched Successfully'
-			SuccessNoty(msg)
+			// SuccessNoty(msg)
 			dispatch({type: constants.GET_ALL_USER_FUND_SUCCESS, payload: res.data.funds})
 		}
 
