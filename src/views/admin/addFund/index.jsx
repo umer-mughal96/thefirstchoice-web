@@ -115,6 +115,10 @@ export default function AddFund() {
     });
   };
 
+  useEffect(() => {
+    dispatch(getAllUserFunds(location.search ? location.search : `?limit=${limit}&skip=0`));
+  }, [location.search]);
+
   const handlePageClick = (offset, pageCount) => {
     addQuery("skip", offset);
   };
@@ -128,9 +132,7 @@ export default function AddFund() {
 
   }}, [copyIcon]);
 
-  useEffect(() => {
-    dispatch(getAllUserFunds());
-  }, [funds?.length]);
+
   return (
     <Box pt={{ base: "180px", md: "80px", xl: "80px" }}>
       <VStack width={"100%"} alignItems={"flex-start"} spacing={10}>
@@ -436,15 +438,15 @@ export default function AddFund() {
           </HStack>
         )}
 
-        {funds?.length > 0 && (
+        {funds?.funds?.length > 0 && (
         <Stack width={"100%"}>
           <AddFundTable columnsData={fundTableData}
-            tableData={funds}
+            tableData={funds.funds}
             addQuery={addQuery}
             removeQuery={removeQuery}/>
             <PaginatedItems itemsPerPage={limit}
             handlePageClickForApi={handlePageClick}
-            itemsCount={funds?.pagination?.total}
+            itemsCount={funds.pagination.total}
             />
         </Stack>
         )}

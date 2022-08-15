@@ -5,18 +5,55 @@ import {
   Text,
   useColorModeValue,
   VStack,
+  FormControl,
+  FormLabel,
+  InputLeftElement,
+  Input,
+  InputGroup,
+  Button,
 } from "@chakra-ui/react";
-import React from "react";
+import { withdrawFunds } from "actions/user";
+import React, { useState } from "react";
+import { useDispatch } from "react-redux";
+import { useHistory } from "react-router-dom";
 
-import { columnsDataComplex, withdrawTableData } from '../dataTables/variables/columnsData'
-import tableDataComplex from '../dataTables/variables/tableDataComplex.json'
+import {
+  columnsDataComplex,
+  withdrawTableData,
+} from "../dataTables/variables/columnsData";
+import tableDataComplex from "../dataTables/variables/tableDataComplex.json";
 import WithdrawTable from "./components/table/WithdrawTable";
 
 const Withdraw = () => {
   const textColorPrimary = useColorModeValue("secondaryGray.900", "white");
+  const textColor = useColorModeValue("navy.700", "white");
+  const bgColor = useColorModeValue("white", "navy.700");
+  const brandStars = useColorModeValue("brand.500", "brand.400");
   const textColorSecondary = "gray.400";
   const bg = useColorModeValue("white", "navy.800");
   const bgSecondary = useColorModeValue("#FCEAEA", "navy.700");
+
+  const [withdrawObj, setWithdrawObj] = useState({
+    withdrawlFee: 2,
+    amount: null,
+  });
+  console.log("Withdraw fund", withdrawObj);
+
+  const changeHandler = (e) => {
+    setWithdrawObj({ ...withdrawObj, [e.target.name]: e.target.value });
+  };
+
+  const dispatch = useDispatch();
+  const history = useHistory();
+
+  const [firstVariation, setFirstVariation] = useState(true);
+  const [variationShow, setVariationShow] = useState(false);
+
+  const submitHandler = () => {
+    if(withdrawObj.amount != null){
+    dispatch(withdrawFunds(withdrawObj))
+  }
+  };
   return (
     <Stack
       width={"100%"}
@@ -25,13 +62,63 @@ const Withdraw = () => {
       spacing={10}
       pt={{ base: "180px", md: "80px", xl: "80px" }}
     >
-      <VStack
-        width={"70%"}
-        py={"24px"}
-        px={'26px'}
-        background={bg}
-        borderRadius={"20px"}
-        spacing={4}
+      {false && (
+        <VStack width={"100%"} alignItems={"center"} spacing={10}>
+          <VStack
+            width={"70%"}
+            py={"24px"}
+            px={"26px"}
+            background={bg}
+            borderRadius={"20px"}
+            spacing={4}
+          >
+            <HStack width={"100%"} justifyContent={"space-between"}>
+              <Heading
+                fontSize={"1.5rem"}
+                fontWeight={"500"}
+                color={textColorPrimary}
+              >
+                Withdraw Funds
+              </Heading>
+              <Text
+                fontSize={"0.875rem"}
+                fontWeight={"600"}
+                color={textColorPrimary}
+              >
+                My Balance: $0.00
+              </Text>
+            </HStack>
+
+            <HStack
+              width={"100%"}
+              background={bgSecondary}
+              color={"#EB5F60"}
+              p={"10px"}
+              borderRadius={"0.358rem"}
+              mb={"16px !important"}
+            >
+              <Text>
+                You do not have enough funds in your account to complete this
+                operation.
+              </Text>
+            </HStack>
+          </VStack>
+
+          <Text color={"#EB5F60"}>
+            <b>Note:</b> Payouts Requested on Wednesday will be paid on Sunday
+            and withdraw requested on Sunday will be paid on Wednesday.
+          </Text>
+        </VStack>
+      )}
+
+      <Stack
+        direction="column"
+        w={{ base: "50%" }}
+        background={bgColor}
+        borderRadius="20px"
+        mx={{ base: "auto", lg: "unset" }}
+        p={"20px"}
+        alignItems={"flex-start"}
       >
         <HStack width={"100%"} justifyContent={"space-between"}>
           <Heading
@@ -49,30 +136,98 @@ const Withdraw = () => {
             My Balance: $0.00
           </Text>
         </HStack>
+        <FormControl flexDirection={"column"} pt={4}>
+          <FormLabel
+            display="flex"
+            ms="4px"
+            fontSize="sm"
+            fontWeight="500"
+            color={textColor}
+            mb="8px"
+          >
+            Withdrawl Amount<Text color={brandStars}>*</Text>
+          </FormLabel>
 
-        <HStack
-          width={"100%"}
-          background={bgSecondary}
-          color={'#EB5F60'}
-          p={"10px"}
-          borderRadius={"0.358rem"}
-          mb={'16px !important'}
-        >
-          <Text>
-            You do not have enough funds in your account to complete this
-            operation.
-          </Text>
-        </HStack>
-      </VStack>
+          <InputGroup
+            display={"flex"}
+            flexDirection={"row"}
+            alignItems={"center"}
+          >
+            <InputLeftElement
+              pointerEvents="none"
+              color="gray.300"
+              fontSize="1.2em"
+              children="$"
+              height={'100%'}
+            />
+            <Input
+              variant="auth"
+              fontSize="sm"
+              ms={{ base: "0px", md: "0px" }}
+              type="number"
+              name="amount"
+              placeholder="Enter Amount..."
+              fontWeight="500"
+              size="lg"
+              onChange={changeHandler}
+            />
+          </InputGroup>
 
-      <Text color={'#EB5F60'}>
-        <b>Note:</b> 
-        {" "}
-        Payouts Requested on Wednesday will be paid on Sunday and withdraw requested on Sunday will be paid on Wednesday.
-      </Text>
+          <FormLabel
+            display="flex"
+            ms="4px"
+            fontSize="sm"
+            fontWeight="500"
+            color={textColor}
+            mt="16px"
+            name="withdrawlFee"
+          >
+            Withdrawl Fee<Text color={brandStars}>*</Text>
+          </FormLabel>
+          <InputGroup
+            display={"flex"}
+            flexDirection={"row"}
+            alignItems={"center"}
+          >
+            <InputLeftElement
+              pointerEvents="none"
+              color="gray.300"
+              fontSize="1.2em"
+              children="$"
+              height="70%"
+            />
+            <Input
+              variant="auth"
+              fontSize="sm"
+              ms={{ base: "0px", md: "0px" }}
+              type="number"
+              name="amount"
+              mb="24px"
+              fontWeight="500"
+              size="lg"
+              value={withdrawObj.withdrawlFee}
+              onChange={changeHandler}
+            />
+          </InputGroup>
 
-      <WithdrawTable columnsData={withdrawTableData}
-            tableData={tableDataComplex.withdrawlList}/>
+          <Button
+            fontSize="sm"
+            variant="brand"
+            fontWeight="500"
+            w="100%"
+            h="50"
+            mb="24px"
+            onClick={submitHandler}
+          >
+            Withdraw
+          </Button>
+        </FormControl>
+      </Stack>
+
+      <WithdrawTable
+        columnsData={withdrawTableData}
+        tableData={tableDataComplex.withdrawlList}
+      />
     </Stack>
   );
 };
