@@ -12,7 +12,7 @@ const Private = ({ component: Component, ...rest }) => {
     <Route
       {...rest}
       render={(props) =>
-         isLoggedIn ? <Component {...props} /> : <Redirect to='/auth/sign-in' /> 
+         isLoggedIn ? <Component {...props} /> : <Redirect to='/' /> 
       }
     />
   );

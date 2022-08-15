@@ -36,8 +36,8 @@ import NFT from "components/card/NFT";
 import Card from "components/card/Card.js";
 
 // Assets
-import { NavLink, useHistory } from "react-router-dom";
-import { useDispatch } from "react-redux";
+import { NavLink, useHistory, useLocation } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
 import { faDollarSign } from "@fortawesome/free-solid-svg-icons";
 import { addUserFund } from "actions/user";
 import { useEffect } from "react";
@@ -46,8 +46,9 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCheck, faCopy } from "@fortawesome/free-solid-svg-icons";
 import { SuccessNoty } from "utils/notifications";
 import AddFundTable from "./components/table/AddFundTable";
-import { columnsDataComplex } from '../dataTables/variables/columnsData'
+import { fundTableData } from '../dataTables/variables/columnsData'
 import tableDataComplex from '../dataTables/variables/tableDataComplex.json'
+import PaginatedItems from "components/pagination";
 
 export default function AddFund() {
   // // Chakra Color Mode
@@ -87,6 +88,37 @@ export default function AddFund() {
   const depositHandler = () => {
     dispatch(addUserFund(addFundObj));
   };
+
+
+  const { funds } = useSelector((s) => s.User);
+  console.log("🚀 ~ file: index.jsx ~ line 94 ~ getAlluserAddFund ~ funds", funds)
+  const location = useLocation();
+  const [limit, pageLimit] = useState(5);
+
+  const addQuery = (key, value) => {
+    let pathname = location.pathname;
+    let searchParams = new URLSearchParams(location.search);
+    searchParams.set(key, value);
+    history.push({
+      pathname: pathname,
+      search: searchParams.toString(),
+    });
+  };
+
+  const removeQuery = (key) => {
+    let pathname = location.pathname;
+    let searchParams = new URLSearchParams(location.search);
+    searchParams.delete(key);
+    history.push({
+      pathname: pathname,
+      search: searchParams.toString(),
+    });
+  };
+
+  const handlePageClick = (offset, pageCount) => {
+    addQuery("skip", offset);
+  };
+
 
   useEffect(()=>{
     if(copyIcon == faCheck){
@@ -397,10 +429,18 @@ export default function AddFund() {
           </HStack>
         )}
 
+        {funds?.length > 0 && (
         <Stack width={"100%"}>
-          <AddFundTable columnsData={columnsDataComplex}
-            tableData={tableDataComplex.fundDetails}/>
+          <AddFundTable columnsData={fundTableData}
+            tableData={funds}
+            addQuery={addQuery}
+            removeQuery={removeQuery}/>
+            <PaginatedItems itemsPerPage={limit}
+            handlePageClickForApi={handlePageClick}
+            itemsCount={funds.length}
+            />
         </Stack>
+        )}
       </VStack>
 
     </Box>

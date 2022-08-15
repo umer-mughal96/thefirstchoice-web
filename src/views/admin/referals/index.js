@@ -2,7 +2,7 @@ import { Button, Heading, HStack, ListItem, Stack, Text, UnorderedList, useColor
 import Card from 'components/card/Card'
 import React from 'react'
 import ReferalsTable from './components/table/ReferalsTable';
-import { columnsDataComplex } from '../dataTables/variables/columnsData'
+import { columnsDataComplex, referalTableData } from '../dataTables/variables/columnsData'
 import tableDataComplex from '../dataTables/variables/tableDataComplex.json'
 
 const Referals = () => {
@@ -65,7 +65,7 @@ const Referals = () => {
       </Card>
 
       <HStack width={'100%'}>
-        <ReferalsTable columnsData={columnsDataComplex}
+        <ReferalsTable columnsData={referalTableData}
             tableData={tableDataComplex.referalsDetails}/>
       </HStack>
     </Stack>

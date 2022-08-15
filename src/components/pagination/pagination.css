@@ -1,0 +1,27 @@
+
+.inactive-li{
+	border: 1px solid #422afb;
+	padding: 10px;
+	margin-left: 10px;
+	border-radius: 10px;
+
+}
+.inactive-li.selected{
+	border: 1px solid #422afb;
+	padding: 10px;
+	margin-left: 10px;
+	background-color: #422afb;
+	color: white;
+	border-radius: 10px;
+}
+
+
+.next {
+	margin-left: 10px;
+}
+ul{
+	list-style: none;
+	display: flex;
+	flex-direction: row;
+}
+

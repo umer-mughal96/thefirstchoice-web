@@ -93,63 +93,78 @@ import {
                         prepareRow(row);
                         return (
                             <Tr {...row.getRowProps()} key={index}>
-                                {row.cells.map((cell, index) => {
-                                    let data = "";
-                                    if (cell.column.Header === "TICKET NO") {
-                                        data = (
-                                            <Text color={textColor} fontSize='sm' fontWeight='700'>
-                                                {cell.value}
-                                            </Text>
-                                        );
-                                    } else if (cell.column.Header === "STATUS") {
-                                        data = (
-                                            <Flex align='center'>
-                                                <Icon
-                                                    w='24px'
-                                                    h='24px'
-                                                    me='5px'
-                                                    color={
-                                                        cell.value
-                                                            ? "green.500"
-                                                            :  "red.500"
-                                                    }
-                                                    as={
-                                                        cell.value
-                                                            ? MdCheckCircle
-                                                            :
-                                                            MdCancel
-                                                    }
-                                                />
-                                                <Text color={textColor} fontSize='sm' fontWeight='700'>
-                                                    {cell.value}
-                                                </Text>
-                                            </Flex>
-                                        );
-                                    } else if (cell.column.Header === "DATE") {
-                                        data = (
-                                            <Text color={textColor} fontSize='sm' fontWeight='700'>
-                                                {cell.value}
-                                            </Text>
-                                        );
-                                    } else if (cell.column.Header === "ACTION") {
-                                        data = (
-                                            <Text color={textColor} fontSize='sm' fontWeight='700'>
-                                                {cell.value}
-                                            </Text>
-                                        );
-                                    }
-                                    return (
-                                        <Td
-                                            {...cell.getCellProps()}
-                                            key={index}
-                                            fontSize={{sm: "14px"}}
-                                            minW={{sm: "150px", md: "200px", lg: "auto"}}
-                                            borderColor='transparent'>
-                                            {data}
-                                        </Td>
+                            {row.cells.map((cell, index) => {
+                                let data = "";
+                                if (cell.column.Header === "NAME") {
+                                    data = (
+                                        <Text color={textColor} fontSize='sm' fontWeight='700'>
+                                            {cell.value}
+                                        </Text>
                                     );
-                                })}
-                            </Tr>
+                                } else if (cell.column.Header === "USERNAME") {
+                                    data = (
+                                        <Text color={textColor} fontSize='sm' fontWeight='700'>
+                                            {cell.value}
+                                        </Text>
+                                    );
+                                }
+                                  else if (cell.column.Header === "REGISTER DATE") {
+                                    data = (
+                                        <Text color={textColor} fontSize='sm' fontWeight='700'>
+                                            {cell.value}
+                                        </Text>
+                                    );
+                                } else if (cell.column.Header === "PHONE") {
+                                    data = (
+                                        <Text color={textColor} fontSize='sm' fontWeight='700'>
+                                            {cell.value}
+                                        </Text>
+                                    );
+                                }
+                                else if (cell.column.Header === "PLANS") {
+                                    data = (
+                                        <Text color={textColor} fontSize='sm' fontWeight='700'>
+                                            {cell.value}
+                                        </Text>
+                                    );
+                                }
+                                else if (cell.column.Header === "STATUS") {
+                                    data = (
+                                        <Flex align='center'>
+                                            <Icon
+                                                w='24px'
+                                                h='24px'
+                                                me='5px'
+                                                color={
+                                                    cell.value
+                                                        ? "green.500"
+                                                        :  "red.500"
+                                                }
+                                                as={
+                                                    cell.value
+                                                        ? MdCheckCircle
+                                                        :
+                                                        MdCancel
+                                                }
+                                            />
+                                            <Text color={textColor} fontSize='sm' fontWeight='700'>
+                                                {cell.value}
+                                            </Text>
+                                        </Flex>
+                                    );
+                                }
+                                return (
+                                    <Td
+                                        {...cell.getCellProps()}
+                                        key={index}
+                                        fontSize={{sm: "14px"}}
+                                        minW={{sm: "150px", md: "200px", lg: "auto"}}
+                                        borderColor='transparent'>
+                                        {data}
+                                    </Td>
+                                );
+                            })}
+                        </Tr>
                         );
                     })}
                 </Tbody>

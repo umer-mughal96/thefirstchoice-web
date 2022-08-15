@@ -1,106 +1,146 @@
 {
   "referalsDetails" : [
     {
-      "ticket":"1",
-      "activated": "Approved",
+      "name":"AHtisham",
+      "username" : "shami",
       "createdAt": "24.Jan.2021",
-      "action": 3 
+      "phone": "03077283491",
+      "plans": 3,
+      "activated": "direct / referal"
     },
     {
-      "ticket":"2",
-      "activated": "Approved",
+      "name":"AHtisham",
+      "username" : "shami",
       "createdAt": "24.Jan.2021",
-      "action": 2
+      "phone": "03077283491",
+      "plans": 3,
+      "activated": "direct / referal"
     },
     {
-      "ticket":"3",
-      "activated": "Approved",
+      "name":"AHtisham",
+      "username" : "shami",
       "createdAt": "24.Jan.2021",
-      "action": 1  
+      "phone": "03077283491",
+      "plans": 3,
+      "activated": "direct / referal"
     },
     {
-      "ticket":"4",
-      "activated": "Approved",
+      "name":"AHtisham",
+      "username" : "shami",
       "createdAt": "24.Jan.2021",
-      "action": 0  
+      "phone": "03077283491",
+      "plans": 3,
+      "activated": "direct / referal"
     } 
   ],
   "fundDetails" : [
     {
-      "ticket":"1",
+      "sn":"1",
+      "username" : "Ahtisham",
       "activated": "Approved",
       "createdAt": "24.Jan.2021",
-      "action": 3 
+      "amount": 3 ,
+      "transactionId": 12343
     },
     {
-      "ticket":"2",
+      "sn":"1",
+      "username" : "Ahtisham",
       "activated": "Approved",
       "createdAt": "24.Jan.2021",
-      "action": 2
+      "amount": 3 ,
+      "transactionId": 12343
     },
     {
-      "ticket":"3",
+      "sn":"1",
+      "username" : "Ahtisham",
       "activated": "Approved",
       "createdAt": "24.Jan.2021",
-      "action": 1  
+      "amount": 3 ,
+      "transactionId": 12343  
     },
     {
-      "ticket":"4",
+      "sn":"1",
+      "username" : "Ahtisham",
       "activated": "Approved",
       "createdAt": "24.Jan.2021",
-      "action": 0  
+      "amount": 3 ,
+      "transactionId": 12343  
     } 
   ],
-  "earningHistory" : [
+  "earningHistory" :  [
     {
-      "ticket":"1",
+      "sn":"1",
+      "username" : "Ahtisham",
       "activated": "Approved",
       "createdAt": "24.Jan.2021",
-      "action": 3 
+      "amount": 3 ,
+      "type": "direct / referal"
     },
     {
-      "ticket":"2",
+      "sn":"1",
+      "username" : "Ahtisham",
       "activated": "Approved",
       "createdAt": "24.Jan.2021",
-      "action": 2
+      "amount": 3 ,
+      "type": "direct / referal"
     },
     {
-      "ticket":"3",
+      "sn":"1",
+      "username" : "Ahtisham",
       "activated": "Approved",
       "createdAt": "24.Jan.2021",
-      "action": 1  
+      "amount": 3 ,
+      "type": "direct / referal"  
     },
     {
-      "ticket":"4",
+      "sn":"1",
+      "username" : "Ahtisham",
       "activated": "Approved",
       "createdAt": "24.Jan.2021",
-      "action": 0  
+      "amount": 3 ,
+      "type": "direct / referal"  
     } 
   ],
   "withdrawlList" : [
     {
-      "ticket":"1",
-      "activated": "Approved",
+      "sn":"1",
+      "username" : "Ahtisham",
       "createdAt": "24.Jan.2021",
-      "action": 3 
+      "amount": 3 ,
+      "fee": "direct / referal",
+      "transactionId" : "12323",
+      "reason" : "Due to Urgency",
+      "activated": "Approved"
     },
     {
-      "ticket":"2",
-      "activated": "Approved",
+      "sn":"1",
+      "username" : "Ahtisham",
       "createdAt": "24.Jan.2021",
-      "action": 2
+      "amount": 3 ,
+      "fee": "direct / referal",
+      "transactionId" : "12323",
+      "reason" : "Due to Urgency",
+      "activated": "Approved"
     },
     {
-      "ticket":"3",
-      "activated": "Approved",
+      "sn":"1",
+      "username" : "Ahtisham",
       "createdAt": "24.Jan.2021",
-      "action": 1  
+      "amount": 3 ,
+      "fee": "direct / referal",
+      "transactionId" : "12323",
+      "reason" : "Due to Urgency",
+      "activated": "Approved"
     },
     {
-      "ticket":"4",
-      "activated": "Approved",
+      "sn":"1",
+      "username" : "Ahtisham",
       "createdAt": "24.Jan.2021",
-      "action": 0  
+      "amount": 3 ,
+      "fee": "direct / referal",
+      "transactionId" : "12323",
+      "reason" : "Due to Urgency",
+      "activated": "Approved"
     } 
   ],
   "userSupportList" : [

@@ -61,7 +61,7 @@ import {
                     fontSize='22px'
                     fontWeight='700'
                     lineHeight='100%'>
-                    Fund Details
+                    My Deposits
                 </Text>
                 <Menu />
             </Flex>
@@ -94,13 +94,20 @@ import {
                             <Tr {...row.getRowProps()} key={index}>
                                 {row.cells.map((cell, index) => {
                                     let data = "";
-                                    if (cell.column.Header === "TICKET NO") {
+                                    if (cell.column.Header === "SN") {
                                         data = (
                                             <Text color={textColor} fontSize='sm' fontWeight='700'>
                                                 {cell.value}
                                             </Text>
                                         );
-                                    } else if (cell.column.Header === "STATUS") {
+                                    } else if (cell.column.Header === "USERNAME") {
+                                        data = (
+                                            <Text color={textColor} fontSize='sm' fontWeight='700'>
+                                                {cell.value}
+                                            </Text>
+                                        );
+                                    }
+                                     else if (cell.column.Header === "STATUS") {
                                         data = (
                                             <Flex align='center'>
                                                 <Icon
@@ -130,13 +137,21 @@ import {
                                                 {cell.value}
                                             </Text>
                                         );
-                                    } else if (cell.column.Header === "ACTION") {
+                                    } else if (cell.column.Header === "AMOUNT") {
                                         data = (
                                             <Text color={textColor} fontSize='sm' fontWeight='700'>
                                                 {cell.value}
                                             </Text>
                                         );
                                     }
+                                    else if (cell.column.Header === "TRANSACTION ID") {
+                                        data = (
+                                            <Text color={textColor} fontSize='sm' fontWeight='700'>
+                                                {cell.value}
+                                            </Text>
+                                        );
+                                    }
+                                    
                                     return (
                                         <Td
                                             {...cell.getCellProps()}
