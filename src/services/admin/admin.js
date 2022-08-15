@@ -10,3 +10,8 @@ export const getAllUserFundService = () => axios.get(`/api/v1/fund`)
 export const buyMembershipService = (data) => axios.post(`/api/v1/membership/buy`, data)
 
 export const getAllUserMembershipsService = () => axios.get(`/api/v1/membership/all`)
+
+
+export const uploadProfileImageService = (data) => axios.post(`/api/v1/user/profile-image`,data)
+
+export const updateAccountDetailsService = (data) => axios.patch(`/api/v1/user/account-details`,data)

@@ -1,3 +1,6 @@
+import {UPDATE_ACCOUNNT_DETAILS_FAILED} from 'actions/user/constants';
+import {UPDATE_ACCOUNNT_DETAILS_SUCCESS} from 'actions/user/constants';
+import {UPDATE_ACCOUNNT_DETAILS_REQUEST} from 'actions/user/constants';
 import * as authConstants from '../actions/auth/constants';
 
 
@@ -15,8 +18,7 @@ export const Auth = (state = iniitialState, action) => {
 		case authConstants.LOGIN_USER_REQUEST:
 		case authConstants.RECOVERY_USER_REQUEST:
 		case authConstants.VERIFY_PASSWORD_REQUEST:
-		case authConstants.USER_SESSION_REQUEST:
-		case authConstants.GET_ME_REQUEST:
+		case UPDATE_ACCOUNNT_DETAILS_REQUEST:
 			return {
 				...state,
 				loading: true
@@ -34,6 +36,7 @@ export const Auth = (state = iniitialState, action) => {
 				loading: false
 			}
 		case authConstants.REGISTER_USER_FAILED:
+		case UPDATE_ACCOUNNT_DETAILS_FAILED:
 			return {
 				...state,
 				loading: false,
@@ -60,7 +63,7 @@ export const Auth = (state = iniitialState, action) => {
 				...state,
 				user: null,
 				loading: false,
-				isLoggedIn : false
+				isLoggedIn: false
 			}
 		case authConstants.USER_LOGOUT_FAILED:
 			return {
@@ -71,6 +74,7 @@ export const Auth = (state = iniitialState, action) => {
 
 
 		case authConstants.RECOVERY_USER_SUCCESS:
+		case UPDATE_ACCOUNNT_DETAILS_SUCCESS:
 			return {
 				...state,
 				loading: false

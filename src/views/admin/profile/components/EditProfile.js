@@ -1,219 +1,257 @@
 import {
-    Avatar,
-  Button,
-  FormControl,
-  FormLabel,
-  HStack,
-  Input,
-  InputGroup,
-  Stack,
-  Text,
-  useColorModeValue,
-  VStack,
-  WrapItem,
+	Avatar,
+	Button,
+	FormControl,
+	FormLabel,
+	HStack,
+	Image,
+	Input,
+	InputGroup,
+	Stack,
+	Text,
+	useColorModeValue,
+	VStack,
+	WrapItem,
 } from "@chakra-ui/react";
+import {updateAccountDetails} from "actions/user";
+import {uploadUserProfileImage} from "actions/user";
 import React from "react";
-import { useSelector } from "react-redux";
+import {useEffect} from "react";
+import {useState} from "react";
+import {useDispatch, useSelector} from "react-redux";
 
 const EditProfile = () => {
-  const textColor = useColorModeValue("navy.700", "white");
-  const bgColor = useColorModeValue("white", "navy.800");
-  const bgField = useColorModeValue("#F4F7FE", "navy.700");
+	const textColor = useColorModeValue("navy.700", "white");
+	const bgColor = useColorModeValue("white", "navy.800");
+	const bgField = useColorModeValue("#F4F7FE", "navy.700");
+	const [profileImage, setProfileImage] = useState("");
+	const dispatch = useDispatch()
 
-  const {loading, user} = useSelector(state => state.Auth)
-  return (
-    <HStack width={"100%"} spacing={6} alignItems={"flex-start"}>
-      <Stack
-        direction="column"
-        w={{ base: "100%" }}
-        background={bgColor}
-        borderRadius="20px"
-        p={"10px"}
-        alignItems={"flex-start"}
-        spacing={4}
-      >
-        <HStack spacing={6}>
-            <WrapItem>
-            <Avatar size='xl' name='Dan Abrahmov' src='https://bit.ly/dan-abramov' />
-            </WrapItem>
-            <VStack alignItems={'flex-start'}>
-            <Button
-            fontSize="sm"
-            variant="brand"
-            fontWeight="500"
-            w="max-content"
-            px={4}
-            py={2}
-            //   onClick={submitHandler}
-          >
-            Upload
-          </Button>
-          <Text
-            color={textColor}
-            fontSize="14px"
-            fontWeight="500"
-            lineHeight="100%"
-          >
-            Allowed JPG or PNG. Max size of 2 MB
-          </Text>
-          </VStack>
-        </HStack>
-        <FormControl flexDirection={"column"} pt={2}>
-          <HStack width={"100%"}>
-            <VStack width={"50%"} alignItems={"flex-start"}>
-              <FormLabel
-                display="flex"
-                ms="4px"
-                fontSize="sm"
-                fontWeight="500"
-                color={textColor}
-                
-                name="amount"
-              >
-                Username
-              </FormLabel>
-              <InputGroup
-                display={"flex"}
-                flexDirection={"row"}
-                alignItems={"center"}
-              >
-                <Input
-                  isRequired={true}
-                  isDisabled
-                  variant="auth"
-                  fontSize="sm"
-                  ms={{ base: "0px", md: "0px" }}
-                  type="number"
-                  name="amount"
-                  placeholder={user?.username}
-                  mb="24px"
-                  fontWeight="500"
-                  size="lg"
-                  bg={bgField}
-                />
-              </InputGroup>
-            </VStack>
-
-            <VStack width={"50%"} alignItems={"flex-start"}>
-              <FormLabel
-                display="flex"
-                ms="4px"
-                fontSize="sm"
-                fontWeight="500"
-                color={textColor}
-                
-                name="amount"
-              >
-                Email
-              </FormLabel>
-              <InputGroup
-                display={"flex"}
-                flexDirection={"row"}
-                alignItems={"center"}
-              >
-                <Input
-                  isRequired={true}
-                  variant="auth"
-                  fontSize="sm"
-                  ms={{ base: "0px", md: "0px" }}
-                  type="number"
-                  name="amount"
-                  placeholder={user?.email}
-                  mb="24px"
-                  fontWeight="500"
-                  size="lg"
-                  bg={bgField}
-                />
-              </InputGroup>
-            </VStack>
-          </HStack>
-
-          <HStack width={"100%"}>
-            <VStack width={"50%"} alignItems={"flex-start"}>
-              <FormLabel
-                display="flex"
-                ms="4px"
-                fontSize="sm"
-                fontWeight="500"
-                color={textColor}
-                
-                name="amount"
-              >
-                Full Name
-              </FormLabel>
-              <InputGroup
-                display={"flex"}
-                flexDirection={"row"}
-                alignItems={"center"}
-              >
-                <Input
-                  isRequired={true}
-                  variant="auth"
-                  fontSize="sm"
-                  ms={{ base: "0px", md: "0px" }}
-                  type="text"
-                  name="amount"
-                  placeholder={user?.fullName}
-                  mb="24px"
-                  fontWeight="500"
-                  size="lg"
-                  // onChange={changeHandler}
-                />
-              </InputGroup>
-            </VStack>
-
-            <VStack width={"50%"} alignItems={"flex-start"}>
-              <FormLabel
-                display="flex"
-                ms="4px"
-                fontSize="sm"
-                fontWeight="500"
-                color={textColor}
-                
-                name="amount"
-              >
-                Phone No.
-              </FormLabel>
-              <InputGroup
-                display={"flex"}
-                flexDirection={"row"}
-                alignItems={"center"}
-              >
-                <Input
-                  isRequired={true}
-                  variant="auth"
-                  fontSize="sm"
-                  ms={{ base: "0px", md: "0px" }}
-                  type="number"
-                  name="phoneNumber"
-                  placeholder={user?.phoneNumber}
-                  mb="24px"
-                  fontWeight="500"
-                  size="lg"
-                  // onChange={changeHandler}
-                />
-              </InputGroup>
-            </VStack>
-          </HStack>
+	const [showImage, setShowImage] = useState(null);
+	const {loading, user} = useSelector(state => state.Auth)
+	const [formData, setFormData] = useState({
+		fullName: '',
+		phoneNumber: ''
+	})
 
 
-          <Button
-            fontSize="sm"
-            variant="brand"
-            fontWeight="500"
-            w="100%"
-            h="50"
-            mb="24px"
-            //   onClick={submitHandler}
-          >
-            Save Changes
-          </Button>
-        </FormControl>
-        <Stack>
-        </Stack>
-      </Stack>
-    </HStack>
-  );
+
+	const changeHandler = (e) => {
+		setFormData({...formData, [e.target.name]: e.target.value})
+	}
+
+	const submitHandler = () => {
+		dispatch(updateAccountDetails(formData));
+	}
+
+	useEffect(() => {
+		if (user) {
+			setFormData({...formData, fullName: user.fullName, phoneNumber: user.phoneNumber})
+		}
+	}, [user])
+	return (
+		<HStack width={"100%"} spacing={6} alignItems={"flex-start"}>
+			<Stack
+				direction="column"
+				w={{base: "100%"}}
+				background={bgColor}
+				borderRadius="20px"
+				p={"10px"}
+				alignItems={"flex-start"}
+				spacing={4}
+			>
+				<HStack spacing={6}>
+					<WrapItem>
+						<Avatar size='xl' name={user?.fullName} src={showImage ? showImage : user?.profileImage} />
+						{/* <Image
+							boxSize='100px'
+							objectFit='cover'
+							src={user?.profileImage}
+							alt='img'
+						/> */}
+					</WrapItem>
+					<VStack alignItems={'flex-start'}>
+						<input
+							type="file"
+							className=""
+							id="avatar"
+							accept="image/x-png, image/gif, image/jpeg"
+							name="avatar"
+							onChange={(e) => {
+								const data = new FormData();
+								data.append("profile", e.target.files[0]);
+								setShowImage(URL.createObjectURL(e.target.files[0]));
+								dispatch(uploadUserProfileImage(data))
+							}}
+						/>
+						<Text
+							color={textColor}
+							fontSize="14px"
+							fontWeight="500"
+							lineHeight="100%"
+						>
+							Allowed JPG or PNG. Max size of 2 MB
+						</Text>
+					</VStack>
+				</HStack>
+				<FormControl flexDirection={"column"} pt={2}>
+					<HStack width={"100%"}>
+						<VStack width={"50%"} alignItems={"flex-start"}>
+							<FormLabel
+								display="flex"
+								ms="4px"
+								fontSize="sm"
+								fontWeight="500"
+								color={textColor}
+								name="amount"
+							>
+								Username
+							</FormLabel>
+							<InputGroup
+								display={"flex"}
+								flexDirection={"row"}
+								alignItems={"center"}
+							>
+								<Input
+									isRequired={true}
+									isDisabled
+									variant="auth"
+									fontSize="sm"
+									ms={{base: "0px", md: "0px"}}
+									type="number"
+									name="amount"
+									placeholder={user?.username}
+									mb="24px"
+									fontWeight="500"
+									size="lg"
+									bg={bgField}
+								/>
+							</InputGroup>
+						</VStack>
+
+						<VStack width={"50%"} alignItems={"flex-start"}>
+							<FormLabel
+								display="flex"
+								ms="4px"
+								fontSize="sm"
+								fontWeight="500"
+								color={textColor}
+
+								name="amount"
+							>
+								Email
+							</FormLabel>
+							<InputGroup
+								display={"flex"}
+								flexDirection={"row"}
+								alignItems={"center"}
+							>
+								<Input
+									isRequired={true}
+									variant="auth"
+									fontSize="sm"
+									ms={{base: "0px", md: "0px"}}
+									type="number"
+									name="amount"
+									placeholder={user?.email}
+									mb="24px"
+									fontWeight="500"
+									size="lg"
+									bg={bgField}
+								/>
+							</InputGroup>
+						</VStack>
+					</HStack>
+
+					<HStack width={"100%"}>
+						<VStack width={"50%"} alignItems={"flex-start"}>
+							<FormLabel
+								display="flex"
+								ms="4px"
+								fontSize="sm"
+								fontWeight="500"
+								color={textColor}
+
+								name="fullName"
+							>
+								Full Name
+							</FormLabel>
+							<InputGroup
+								display={"flex"}
+								flexDirection={"row"}
+								alignItems={"center"}
+							>
+								<Input
+									isRequired={true}
+									variant="auth"
+									fontSize="sm"
+									ms={{base: "0px", md: "0px"}}
+									type="text"
+									name="fullName"
+									mb="24px"
+									fontWeight="500"
+									size="lg"
+									value={formData?.fullName}
+									onChange={changeHandler}
+								/>
+							</InputGroup>
+						</VStack>
+
+						<VStack width={"50%"} alignItems={"flex-start"}>
+							<FormLabel
+								display="flex"
+								ms="4px"
+								fontSize="sm"
+								fontWeight="500"
+								color={textColor}
+
+								name="phoneNumber"
+							>
+								Phone No.
+							</FormLabel>
+							<InputGroup
+								display={"flex"}
+								flexDirection={"row"}
+								alignItems={"center"}
+							>
+								<Input
+									isRequired={true}
+									variant="auth"
+									fontSize="sm"
+									ms={{base: "0px", md: "0px"}}
+									type="number"
+									name="phoneNumber"
+									value={formData?.phoneNumber}
+									mb="24px"
+									fontWeight="500"
+									size="lg"
+									onChange={changeHandler}
+								/>
+							</InputGroup>
+						</VStack>
+					</HStack>
+
+
+					<Button
+						fontSize="sm"
+						variant="brand"
+						fontWeight="500"
+						w="100%"
+						h="50"
+						mb="24px"
+						onClick={submitHandler}
+						isLoading={loading}
+						loadingText="Updating ..."
+						colorScheme="teal"
+					>
+						Save Changes
+					</Button>
+				</FormControl>
+				<Stack>
+				</Stack>
+			</Stack>
+		</HStack>
+	);
 };
 
 export default EditProfile;
