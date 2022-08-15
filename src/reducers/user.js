@@ -5,6 +5,7 @@ import * as userContstants from '../actions/user/constants';
 const iniitialState = {
 	loading: false,
 	userAccount: null,
+	funds: null,
 	error: null
 };
 
@@ -42,7 +43,7 @@ export const User = (state = iniitialState, action) => {
 		case userContstants.ADD_USER_FUND_SUCCESS:
 			return {
 				...state,
-				loading: false
+				loading: false,
 			}
 		case userContstants.ADD_USER_FUND_FAILED:
 			return {
@@ -54,7 +55,8 @@ export const User = (state = iniitialState, action) => {
 		case userContstants.GET_ALL_USER_FUND_SUCCESS:
 			return {
 				...state,
-				loading: false
+				loading: false,
+				funds: payload
 			}
 		case userContstants.GET_ALL_USER_FUND_FAILED:
 			return {

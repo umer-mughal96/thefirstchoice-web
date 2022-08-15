@@ -98,16 +98,13 @@ export const updateAccountDetails = (data) => async (dispatch) => {
 export const getAllUserFunds = () => async (dispatch) => {
 	try {
 		dispatch({type: constants.GET_ALL_USER_FUND_REQUEST});
-		const res = await getAllUserFundService()
-		console.log("🚀 ~ file: admin.js ~ line 10 ~ Addfund ~ res", res)
+		const res = await getAllUserFundService()        
 
-
-		if (res.data.success == true) {
-			const msg = 'Funds Fetched Successfully'
-			// SuccessNoty(msg)
-			dispatch({type: constants.GET_ALL_USER_FUND_SUCCESS, payload: res.data})
+		if(res.data.success == true){
+            const msg = 'Funds Fetched Successfully'
+			SuccessNoty(msg)
+			dispatch({type: constants.GET_ALL_USER_FUND_SUCCESS, payload: res.data.funds})
 		}
-
 
 	} catch (err) {
 		// ErrorNoty(err?.response?.data?.msg)

@@ -8,7 +8,7 @@ import {
 } from "@chakra-ui/react";
 import React from "react";
 
-import { columnsDataComplex } from '../dataTables/variables/columnsData'
+import { columnsDataComplex, withdrawTableData } from '../dataTables/variables/columnsData'
 import tableDataComplex from '../dataTables/variables/tableDataComplex.json'
 import WithdrawTable from "./components/table/WithdrawTable";
 
@@ -71,7 +71,7 @@ const Withdraw = () => {
         Payouts Requested on Wednesday will be paid on Sunday and withdraw requested on Sunday will be paid on Wednesday.
       </Text>
 
-      <WithdrawTable columnsData={columnsDataComplex}
+      <WithdrawTable columnsData={withdrawTableData}
             tableData={tableDataComplex.withdrawlList}/>
     </Stack>
   );

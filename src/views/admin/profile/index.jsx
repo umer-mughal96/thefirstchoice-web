@@ -52,7 +52,7 @@ export default function Overview() {
       {/* Main Fields */}
       <HStack width={"100%"} alignItems={"flex-start"}>
         <VStack width={"25%"}>
-          <UnorderedList width={"100%"} direction={"column"} pr={4}>
+          <UnorderedList width={"100%"} flexDirection={"column"} pr={4}>
             <ListItem
               borderRadius={"16px"}
               listStyleType={"none"}

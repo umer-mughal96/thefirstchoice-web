@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { NavLink, useHistory } from "react-router-dom";
 // Chakra imports
 import {
@@ -80,8 +80,17 @@ function SignIn() {
         username: dataObj.username,
       };
     }
-    dispatch(loginUser(signInObject, history));
+    dispatch(loginUser(signInObject, history))
+    
   };
+
+  useEffect(()=>{
+    if(loading == true){
+    setTimeout(()=>{
+      loading = false;
+    },[3000]);
+  }
+  },[])
 
   return (
     <DefaultAuth illustrationBackground={illustration} image={illustration}>
