@@ -138,7 +138,7 @@ export const getUserEarningHistory = (query) => async (dispatch) => {
 };
 
 
-export const getAllSupportTickets = (query) => async (dispatch) => {
+export const getAllSupportTickets = (query, toast) => async (dispatch) => {
 	try {
 		dispatch({type: constants.GET_ALL_TICKET_REQUEST});
 		const res = await getAllSupportTicketService(query)   
@@ -146,6 +146,14 @@ export const getAllSupportTickets = (query) => async (dispatch) => {
 
 		if(res.data.success == true){
 			dispatch({type: constants.GET_ALL_TICKET_SUCCESS, payload: res.data})
+			toast({
+				title: 'Tickets Fetched',
+				description: `You have got your support tickets!`,
+				status: 'success',
+				duration: 6000,
+				isClosable: true,
+				position: 'top'
+			})
 		}
 
 	} catch (err) {
@@ -217,15 +225,15 @@ export const createWithdraw = (data, toast) => async(dispatch) =>{
 
 
 		if (res.data.success == true) {
+			dispatch({type: constants.WITHDRAW_FUND_SUCCESS, payload: res.data})
 			toast({
 				title: 'Withdrawl Created',
-				description: 'Your withdrawl amount is ',
-				status: 'error',
+				description: `You requested $${data.amount} for withdrawl .`,
+				status: 'success',
 				duration: 6000,
 				isClosable: true,
 				position: 'top'
 			})
-			dispatch({type: constants.WITHDRAW_FUND_SUCCESS, payload: res.data})
 		}
 		
 	} catch (err) {

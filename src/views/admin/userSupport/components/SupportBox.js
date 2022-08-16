@@ -10,6 +10,7 @@ import {
   Text,
   Textarea,
   useColorModeValue,
+  useToast
 } from "@chakra-ui/react";
 import { createSupportTicket } from "actions/user";
 import React, { useState } from "react";
@@ -22,6 +23,7 @@ const SupportBox = () => {
   const brandStars = useColorModeValue("brand.500", "brand.400");
 
   const { loading } = useSelector(state => state.User)
+  const toast = useToast()
 
   const dispatch = useDispatch()
   const [userSupportObj, setUserSupportObj] = useState({
@@ -44,8 +46,40 @@ const SupportBox = () => {
   
 
   const submitHandler = () => {
-    dispatch(createSupportTicket(userSupportObj))
-    console.log('User Support Data', userSupportObj)
+    if(!userSupportObj.question){
+      toast({
+        title: "Question Required",
+        description: "Please select question!!",
+        status: "error",
+        duration: 6000,
+        isClosable: true,
+        position: "top",
+      })
+    }
+    if(!userSupportObj.subject){
+      toast({
+        title: "Subject Required",
+        description: "Please enter subject!",
+        status: "error",
+        duration: 6000,
+        isClosable: true,
+        position: "top",
+      })
+    }
+    if(!userSupportObj.message){
+      toast({
+        title: "Message Required",
+        description: "Please enter Message!",
+        status: "error",
+        duration: 6000,
+        isClosable: true,
+        position: "top",
+      })
+    }
+    console.log('12222331')
+    if(userSupportObj.question && userSupportObj.subject && userSupportObj.message){
+      dispatch(createSupportTicket(userSupportObj))
+    }
   };
   return (
     <Stack

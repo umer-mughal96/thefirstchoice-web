@@ -58,10 +58,10 @@ const Withdraw = () => {
   const [variationShow, setVariationShow] = useState(false);
 
   const submitHandler = () => {
-    if (withdrawObj.amount == null) {
+    if (!withdrawObj.amount) {
       toast({
         title: "Amount Required",
-        description: "You did nott fill amount",
+        description: "Please enter amount for withdraw!",
         status: "error",
         duration: 6000,
         isClosable: true,
@@ -101,7 +101,7 @@ const Withdraw = () => {
         toast
       )
     );
-  }, []);
+  }, [location.search]);
 
   const handlePageClick = (offset, pageCount) => {
     addQuery("skip", offset);

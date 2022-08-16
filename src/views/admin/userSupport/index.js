@@ -1,4 +1,4 @@
-import { Box, HStack, Text, Stack } from '@chakra-ui/react'
+import { Box, HStack, Text, Stack, useToast } from '@chakra-ui/react'
 import React, { useEffect, useState } from 'react'
 import SupportBox from './components/SupportBox'
 import ComplexTable from '../dataTables/components/ComplexTable'
@@ -16,6 +16,7 @@ const UserSupport = () => {
   const dispatch = useDispatch();
   const location = useLocation();
   const history = useHistory();
+  const toast = useToast();
   const [limit, pageLimit] = useState(5);
 
   const { supportTickets } = useSelector(state => state.User)
@@ -42,7 +43,7 @@ const UserSupport = () => {
 
 
   useEffect(()=>{
-    dispatch(getAllSupportTickets(location.search ? location.search : `?limit=${limit}&skip=0`))
+    dispatch(getAllSupportTickets(location.search ? location.search : `?limit=${limit}&skip=0`, toast))
   },[location.search])
 
 
