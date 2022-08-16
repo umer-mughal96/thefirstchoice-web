@@ -68,6 +68,26 @@ function SignIn() {
   const history = useHistory();
   const submitHandler = () => {
     let signInObject;
+    if(!dataObj.username){
+      return toast({
+        title: 'Username',
+        description: 'Username required.',
+        status: 'error',
+        duration: 3000,
+        isClosable: true,
+        position: 'top'
+      })
+    }
+    if(!dataObj.password){
+      return toast({
+        title: 'Password Required',
+        description: 'Please enter password.',
+        status: 'error',
+        duration: 3000,
+        isClosable: true,
+        position: 'top'
+      })
+    }
     if (regex.test(dataObj.username)) {
       signInObject = {
         password: dataObj.password,
