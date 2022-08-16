@@ -75,6 +75,26 @@ export const columnsDataComplex = [
 ];
 
 
+export const supportTableData = [
+  {
+    Header: "TICKET NO",
+    accessor: "ticketNumber",
+  },
+  {
+    Header: "STATUS",
+    accessor: "activated",
+  },
+  {
+    Header: "DATE",
+    accessor: "createdAt",
+  },
+  {
+    Header: "ACTION",
+    accessor: "action",
+  },
+];
+
+
 export const fundTableData = [
   {
     Header: "SN",

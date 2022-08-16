@@ -11,7 +11,9 @@ import {
   Textarea,
   useColorModeValue,
 } from "@chakra-ui/react";
+import { createSupportTicket } from "actions/user";
 import React, { useState } from "react";
+import { useDispatch } from "react-redux";
 
 const SupportBox = () => {
   const textColor = useColorModeValue("navy.700", "white");
@@ -19,23 +21,28 @@ const SupportBox = () => {
 
   const brandStars = useColorModeValue("brand.500", "brand.400");
 
+  const dispatch = useDispatch()
   const [userSupportObj, setUserSupportObj] = useState({
-    token: "",
+    question: "",
     subject: "",
     message: ''
   });
 
   console.log(
     "🚀 ~ file: index.jsx ~ line 61 ~ handler ~ obj",
-    userSupportObj.token
+    userSupportObj.question
   );
-  const tokenHandler = (e) => {
+  // const tokenHandler = (e) => {
+  // };
+  
+  const changeHandler = (e) => {
     setUserSupportObj({ ...userSupportObj, [e.target.name]: e.target.value });
   };
 
-  const changeHandler = () => {};
+  
 
   const submitHandler = () => {
+    dispatch(createSupportTicket(userSupportObj))
     console.log('User Support Data', userSupportObj)
   };
   return (
@@ -76,13 +83,13 @@ const SupportBox = () => {
           placeholder="Select"
           variant="outline"
           size="lg"
-          name='token'
+          name='question'
           fontSize="0.875rem"
           fontWeight={"500"}
           color={textColor}
           _placeholder={{ color: "red !important" }}
-          onChange={tokenHandler}
-          value={userSupportObj.token}
+          onChange={changeHandler}
+          value={userSupportObj.question}
         >
           <option value="Option 1">Payment Deposit</option>
           <option value="Option 2">Membership</option>
@@ -113,7 +120,7 @@ const SupportBox = () => {
           mb="16px"
           fontWeight="500"
           size="lg"
-          onChange={tokenHandler}
+          onChange={changeHandler}
         />
 
         <FormLabel
@@ -128,7 +135,7 @@ const SupportBox = () => {
         </FormLabel>
         <Textarea
           height={'350px'}
-          onChange={tokenHandler}
+          onChange={changeHandler}
           name='message'
           placeholder="Tell us more..."
           size="sm"
