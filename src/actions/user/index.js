@@ -8,6 +8,9 @@ import {uploadProfileImageService} from "services/user/user";
 import {updateAccountDetailsService} from "services/user/user";
 import { successNotification } from "utils/notifications";
 import { withdrawFundService } from "services/user/user";
+import { userEarningHistoryService } from "services/user/user";
+import { createSupportTicketService } from "services/user/user";
+import { getAllSupportTicketService } from "services/user/user";
 
 
 export const getUserAccount = () => async (dispatch) => {
@@ -103,6 +106,54 @@ export const getAllUserFunds = (query) => async (dispatch) => {
 	} catch (err) {
 		console.log("🚀 ~ file: auth.js ~ line 10 ~ registerUser ~ err", err)
 		dispatch({type: constants.GET_ALL_USER_FUND_FAILED})
+	}
+};
+
+
+export const getUserEarningHistory = (query) => async (dispatch) => {
+	try {
+		dispatch({type: constants.USER_EARNING_HISTORY_REQUEST});
+		const res = await userEarningHistoryService(query)   
+		console.log('earning History', res.data)     
+
+		if(res.data.success == true){
+			dispatch({type: constants.USER_EARNING_HISTORY_SUCCESS, payload: res.data})
+		}
+
+	} catch (err) {
+		dispatch({type: constants.USER_EARNING_HISTORY_FAILED})
+	}
+};
+
+
+export const getAllSupportTickets = (query) => async (dispatch) => {
+	try {
+		dispatch({type: constants.GET_ALL_TICKET_REQUEST});
+		const res = await getAllSupportTicketService(query)   
+		console.log('get all support tickets', res.data)     
+
+		if(res.data.success == true){
+			dispatch({type: constants.GET_ALL_TICKET_SUCCESS, payload: res.data})
+		}
+
+	} catch (err) {
+		dispatch({type: constants.GET_ALL_TICKET_FAILED})
+	}
+};
+
+
+export const createSupportTicket = (data) => async (dispatch) => {
+	try {
+		dispatch({type: constants.CREATE_SUPPORT_TICKET_REQUEST});
+		const res = await createSupportTicketService(data)   
+		console.log('create support ticket', res.data)     
+
+		if(res.data.success == true){
+			dispatch({type: constants.CREATE_SUPPORT_TICKET_SUCCESS})
+		}
+
+	} catch (err) {
+		dispatch({type: constants.CREATE_SUPPORT_TICKET_FAILED})
 	}
 };
 

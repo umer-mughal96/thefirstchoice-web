@@ -7,6 +7,8 @@ const iniitialState = {
 	userAccount: null,
 	funds: null,
 	withdrawls: null,
+	earningHistory: null,
+	supportTickets: null,
 	error: null
 };
 
@@ -20,6 +22,7 @@ export const User = (state = iniitialState, action) => {
 		case userContstants.BUY_MEMBERSHIP_REQUEST:
 		case userContstants.GET_ALL_MEMBERSHIPS_REQUEST:
 			case userContstants.WITHDRAW_FUND_REQUEST:
+				case userContstants.USER_EARNING_HISTORY_REQUEST:
 			return {
 				...state,
 				loading: true
@@ -107,6 +110,44 @@ export const User = (state = iniitialState, action) => {
 					loading: false,
 					error: payload
 				}
+
+				case userContstants.USER_EARNING_HISTORY_SUCCESS:
+					return {
+						...state,
+						loading: false,
+						earningHistory: payload
+					}
+				case userContstants.WITHDRAW_FUND_FAILED:
+					return {
+						...state,
+						loading: false,
+						error: payload
+					}
+
+					case userContstants.CREATE_SUPPORT_TICKET_SUCCESS:
+					return {
+						...state,
+						loading: false
+					}
+				case userContstants.CREATE_SUPPORT_TICKET_FAILED:
+					return {
+						...state,
+						loading: false,
+						error: payload
+					}
+
+					case userContstants.GET_ALL_TICKET_SUCCESS:
+					return {
+						...state,
+						loading: false,
+						supportTickets: payload
+					}
+				case userContstants.GET_ALL_TICKET_FAILED:
+					return {
+						...state,
+						loading: false,
+						error: payload
+					}
 		default:
 			return state;
 	}
