@@ -50,8 +50,12 @@ export default function Overview() {
   return (
     <Box pt={{ base: "130px", md: "80px", xl: "80px" }}>
       {/* Main Fields */}
-      <Stack direction={{base: 'column',md: 'row'}} width={"100%"} alignItems={"flex-start"}>
-        <VStack width={{base: "100%",md: "25%"}}>
+      <Stack
+        direction={{ base: "column", md: "row" }}
+        width={"100%"}
+        alignItems={"flex-start"}
+      >
+        <VStack width={{ base: "100%", md: "25%" }}>
           <UnorderedList width={"100%"} flexDirection={"column"} pr={4}>
             <ListItem
               borderRadius={"16px"}
@@ -61,10 +65,8 @@ export default function Overview() {
               mt="12px"
               display={"flex"}
               flexDirection={"row"}
-              backgroundColor={openedTabName == "General" ? "#7551ff" : ""}
-              color={textColorPrimary}
-              _active={{ color: "#121212", backgroundColor: "#7551ff" }}
-              _hover={{ color: "#121212", backgroundColor: "#7551ff" }}
+              backgroundColor={openedTabName == "General" ? "#422AFB" : ""}
+              color={openedTabName == "General" ? "white" : "black"}
               cursor={"pointer"}
               onClick={() => getTabName("General")}
             >
@@ -83,11 +85,10 @@ export default function Overview() {
               mt="12px"
               flexDirection={"row"}
               onClick={() => getTabName("Change Password")}
-              color={textColorPrimary}
+              color={openedTabName == "Change Password" ? "white" : "black"}
               backgroundColor={
-                openedTabName == "Change Password" ? "#7551ff" : ""
+                openedTabName == "Change Password" ? "#422AFB" : ""
               }
-              _hover={{ color: "#121212", backgroundColor: "#7551ff" }}
               cursor={"pointer"}
             >
               <FontAwesomeIcon size="lg" icon={faLock} />
@@ -105,11 +106,10 @@ export default function Overview() {
               mt="12px"
               display={"flex"}
               flexDirection={"row"}
-              color={textColorPrimary}
+              color={openedTabName == "Payment Accounts" ? "white" : "black"}
               backgroundColor={
-                openedTabName == "Payment Accounts" ? "#7551ff" : ""
+                openedTabName == "Payment Accounts" ? "#422AFB" : ""
               }
-              _hover={{ color: "#121212", backgroundColor: "#7551ff" }}
               cursor={"pointer"}
               onClick={() => getTabName("Payment Accounts")}
             >
@@ -122,7 +122,7 @@ export default function Overview() {
           </UnorderedList>
         </VStack>
         <Card
-          width={{base: "100%",md: "75%"}}
+          width={{ base: "100%", md: "75%" }}
           mb={{ base: "0px", "2xl": "20px" }}
           gridArea={{ base: "2 / 1 / 3 / 2", lg: "1 / 2 / 2 / 3" }}
           pe="20px"
