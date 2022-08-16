@@ -122,16 +122,21 @@ import {
                                         );
                                     }
                                     else if (cell.column.Header === "WITHDRAWL FEE") {
+                                        let withdrawlFee = 2;
                                         data = (
                                             <Text color={textColor} fontSize='sm' fontWeight='700'>
-                                                {cell.value}
+                                                {withdrawlFee}
                                             </Text>
                                         );
                                     }
                                     else if (cell.column.Header === "TRX ID") {
+                                        let trxId = '';
+                                        if(cell.value == null){
+                                            trxId = <span style={{color: 'orange'}}>waiting...</span>;
+                                        }
                                         data = (
                                             <Text color={textColor} fontSize='sm' fontWeight='700'>
-                                                {cell.value}
+                                                {trxId}
                                             </Text>
                                         );
                                     }else if (cell.column.Header === "REASON") {

@@ -215,12 +215,22 @@ export const getAllUsers = () => async (dispatch) => {
 };
 
 
-export const activateAccount = (token, history) => async (dispatch) => {
+export const activateAccount = (token, history, toast) => async (dispatch) => {
 	try {
 		dispatch({type: constants.ACTIVATE_ACCOUNT_REQUEST});
 		const res = await activateAccountService(token)
-		alert('Verified Signin again')
-		history.push('/auth/sign-in')
+		toast({
+			title: 'Activated!',
+			description: 'Your account has been activated',
+			status: 'success',
+			duration: 6000,
+			isClosable: true,
+			position: 'top'
+		})
+		setTimeout(()=>{
+
+			history.push('/auth/sign-in')
+		},[2500])
 
 	} catch (err) {
 		dispatch({type: constants.ACTIVATE_ACCOUNT_FAILED, payload: err})

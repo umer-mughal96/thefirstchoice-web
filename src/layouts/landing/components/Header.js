@@ -33,7 +33,7 @@ const Header = () => {
         justifyContent={"space-between"}
         alignItems={"center"}
       >
-       <Image src={Logo}/> 
+       <Image width={'140px'} src={Logo}/> 
       </Stack>
       <Stack
         direction={"row"}

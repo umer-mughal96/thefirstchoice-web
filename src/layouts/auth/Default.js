@@ -35,14 +35,18 @@ function AuthIllustration(props) {
           to='/'
           style={() => ({
             width: "fit-content",
-            marginTop: "40px",
+            paddingTop: "40px",
+            backgroundColor: '#0B1437',
+            borderBottomLeftRadius: '40%',
+            borderBottomRightRadius: '40%'
           })}>
           <Flex
             align='center'
             ps={{ base: "25px", lg: "0px" }}
             pt={{ lg: "0px", xl: "0px" }}
-            w='fit-content'>
-            <Image src={Logo}/>
+            w='140px'
+            >
+            <Image src={Logo} p={1}/>
           </Flex>
         </NavLink>
         {children}

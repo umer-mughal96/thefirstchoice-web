@@ -173,7 +173,7 @@ export const referalTableData = [
 export const withdrawTableData = [
   {
     Header: "SN",
-    accessor: "sn",
+    accessor: "_id",
   },{
     Header: 'USERNAME',
     accessor: 'username'
@@ -192,7 +192,7 @@ export const withdrawTableData = [
   },
   {
     Header: "TRX ID",
-    accessor: "transactionId",
+    accessor: "txId",
   },
   {
     Header: "REASON",
@@ -200,6 +200,6 @@ export const withdrawTableData = [
   },
   {
     Header: "STATUS",
-    accessor: "activated",
+    accessor: "status",
   },
 ];

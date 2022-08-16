@@ -94,6 +94,16 @@ const SignUp = (props) => {
 
 
   const submitHandler = () => {
+    if(!refUserName){
+      return toast({
+        title: 'Referral',
+        description: 'Referral required.',
+        status: 'error',
+        duration: 3000,
+        isClosable: true,
+        position: 'top'
+      })
+    }
 	if(!fullName){
 		return toast({
 			title: 'Name',
@@ -104,16 +114,17 @@ const SignUp = (props) => {
 			position: 'top'
 		})
 	}
-	if(!refUserName){
+  if(!username){
 		return toast({
-			title: 'Referral',
-			description: 'Referral required.',
+			title: 'Username',
+			description: 'Username required.',
 			status: 'error',
 			duration: 3000,
 			isClosable: true,
 			position: 'top'
 		})
 	}
+	
 	if(!regex.test(email)){
 		return toast({
 			title: 'Email',
@@ -127,7 +138,7 @@ const SignUp = (props) => {
 	if(password != confirmpassword){
 		return toast({
 			title: 'Password',
-			description: 'Password dont match.',
+			description: 'Password does not match.',
 			status: 'error',
 			duration: 3000,
 			isClosable: true,

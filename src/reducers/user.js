@@ -23,6 +23,7 @@ export const User = (state = iniitialState, action) => {
 		case userContstants.GET_ALL_MEMBERSHIPS_REQUEST:
 			case userContstants.WITHDRAW_FUND_REQUEST:
 				case userContstants.USER_EARNING_HISTORY_REQUEST:
+					case userContstants.CREATE_SUPPORT_TICKET_REQUEST:
 			return {
 				...state,
 				loading: true
@@ -49,7 +50,6 @@ export const User = (state = iniitialState, action) => {
 			return {
 				...state,
 				loading: false,
-				...state.funds
 			}
 		case userContstants.ADD_USER_FUND_FAILED:
 			return {
@@ -102,9 +102,22 @@ export const User = (state = iniitialState, action) => {
 				return {
 					...state,
 					loading: false,
-					withdrawls: payload
 				}
 			case userContstants.WITHDRAW_FUND_FAILED:
+				return {
+					...state,
+					loading: false,
+					error: payload
+				}
+
+
+				case userContstants.GET_ALL_WITHDRAWS_SUCCESS:
+				return {
+					...state,
+					loading: false,
+					withdrawls: payload
+				}
+			case userContstants.GET_ALL_WITHDRAWS_FAILED:
 				return {
 					...state,
 					loading: false,
@@ -117,7 +130,7 @@ export const User = (state = iniitialState, action) => {
 						loading: false,
 						earningHistory: payload
 					}
-				case userContstants.WITHDRAW_FUND_FAILED:
+				case userContstants.USER_EARNING_HISTORY_FAILED:
 					return {
 						...state,
 						loading: false,

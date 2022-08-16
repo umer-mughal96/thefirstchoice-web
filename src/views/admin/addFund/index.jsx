@@ -26,6 +26,7 @@ import {
   ListItem,
   UnorderedList,
   Heading,
+  useToast
 } from "@chakra-ui/react";
 
 // Custom components
@@ -63,11 +64,13 @@ export default function AddFund() {
   const brandStars = useColorModeValue("brand.500", "brand.400");
 
   const [addFundObj, setAddFundObj] = useState({
-    transactionId: "",
-    amount: "",
+    transactionId: null,
+    amount: null,
   });
   console.log("add fund", addFundObj);
 
+
+  const toast = useToast();
   const changeHandler = (e) => {
     setAddFundObj({ ...addFundObj, [e.target.name]: e.target.value });
   };
@@ -79,18 +82,41 @@ export default function AddFund() {
   const [variationShow, setVariationShow] = useState(false);
 
   const submitHandler = () => {
+    if(addFundObj.amount == null){
+      toast({
+        title: 'Invalid Amount',
+        description: 'Please enter amount first',
+        status: 'error',
+        duration: 6000,
+        isClosable: true,
+        position: 'top'
+      })
+    }
+    else if(addFundObj.amount != null){
     setVariationShow(true);
     setFirstVariation(false);
+  }
   };
   const [copyIcon, setCopyIcon] = useState(faCopy);
   const [walletaddress, setWalletAddress] = useState("09209203910290");
 
   const depositHandler = () => {
-    // successNotification('Hello')
-    dispatch(addUserFund(addFundObj));
+    if(addFundObj.transactionId == null){
+      toast({
+        title: 'Empty transaction field',
+        description: 'Please enter your Transaction ID',
+        status: 'error',
+        duration: 6000,
+        isClosable: true,
+        position: 'top'
+      })
+    }
+    else if(addFundObj.transactionId != null){
+    dispatch(addUserFund(addFundObj, toast));
+  }
   };
 
-  const { funds } = useSelector((s) => s.User);
+  const { funds, loading } = useSelector((s) => s.User);
   console.log("🚀 ~ file: index.jsx ~ line 94 ~ getAlluserAddFund ~ funds", funds)
   const location = useLocation();
   const [limit, pageLimit] = useState(5);
@@ -124,13 +150,18 @@ export default function AddFund() {
   };
 
 
-  // useEffect(()=>{
-  //   if(copyIcon == faCheck){
-  //     setTimeout(()=>{
-  //       setCopyIcon(faCopy)
-  //     },[2500])
+  useEffect(()=>{
+    if(copyIcon == faCheck){
+      setTimeout(()=>{
+        setCopyIcon(faCopy)
+      },[2500])
 
-  // }}, [copyIcon]);
+  }}, [copyIcon]);
+
+  useEffect(()=>{
+    setVariationShow(false);
+    setFirstVariation(true);
+  },[funds])
 
 
   return (
@@ -359,6 +390,7 @@ export default function AddFund() {
                 </InputGroup>
 
                 <Button
+                isLoading={loading}
                   fontSize="sm"
                   variant="brand"
                   fontWeight="500"
