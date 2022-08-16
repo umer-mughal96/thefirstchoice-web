@@ -61,12 +61,11 @@ export default function Overview() {
 			  mt="12px"
               display={"flex"}
               flexDirection={"row"}
-			  backgroundColor={openedTabName == "General" ? "#7551ff" : ""}
-              color={textColorPrimary}
-              _active={{ color: "#121212", backgroundColor: "#7551ff" }}
-              _hover={{ color: "#121212", backgroundColor: "#7551ff" }}
+			  backgroundColor={openedTabName == "General" ? "#422AFB" : ""}
+			  color={openedTabName == 'General' ? 'white' : 'black'}
               cursor={"pointer"}
               onClick={() => getTabName("General")}
+
             >
               <FontAwesomeIcon size="lg" icon={faUserAlt} />
               <Text fontWeight={"600"} pl={4}>
@@ -83,9 +82,8 @@ export default function Overview() {
 			  mt="12px"
               flexDirection={"row"}
               onClick={() => getTabName("Change Password")}
-              color={textColorPrimary}
-              backgroundColor={openedTabName == "Change Password" ? "#7551ff" : ""}
-              _hover={{ color: "#121212", backgroundColor: "#7551ff" }}
+              color={openedTabName == 'Change Password' ? 'white' : 'black'}
+              backgroundColor={openedTabName == "Change Password" ? "#422AFB" : ""}
               cursor={"pointer"}
             >
               <FontAwesomeIcon size="lg" icon={faLock} />
@@ -103,9 +101,8 @@ export default function Overview() {
 			  mt="12px"
               display={"flex"}
               flexDirection={"row"}
-              color={textColorPrimary}
-              backgroundColor={openedTabName == "Payment Accounts" ? "#7551ff" : ""}
-              _hover={{ color: "#121212", backgroundColor: "#7551ff" }}
+              color={openedTabName == 'Payment Accounts' ? 'white' : 'black'}
+              backgroundColor={openedTabName == "Payment Accounts" ? "#422AFB" : ""}
               cursor={"pointer"}
               onClick={() => getTabName("Payment Accounts")}
             >
