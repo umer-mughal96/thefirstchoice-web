@@ -19,22 +19,25 @@ const SupportBox = () => {
 
   const brandStars = useColorModeValue("brand.500", "brand.400");
 
-  const [tokenMethod, setTokenMethod] = useState({
+  const [userSupportObj, setUserSupportObj] = useState({
     token: "",
-    amount: "",
+    subject: "",
+    message: ''
   });
 
   console.log(
     "🚀 ~ file: index.jsx ~ line 61 ~ handler ~ obj",
-    tokenMethod.token
+    userSupportObj.token
   );
   const tokenHandler = (e) => {
-    setTokenMethod({ ...tokenMethod, token: e.target.value });
+    setUserSupportObj({ ...userSupportObj, [e.target.name]: e.target.value });
   };
 
   const changeHandler = () => {};
 
-  const submitHandler = () => {};
+  const submitHandler = () => {
+    console.log('User Support Data', userSupportObj)
+  };
   return (
     <Stack
       direction="column"
@@ -73,12 +76,13 @@ const SupportBox = () => {
           placeholder="Select"
           variant="outline"
           size="lg"
+          name='token'
           fontSize="0.875rem"
           fontWeight={"500"}
           color={textColor}
           _placeholder={{ color: "red !important" }}
           onChange={tokenHandler}
-          value={tokenMethod.token}
+          value={userSupportObj.token}
         >
           <option value="Option 1">Payment Deposit</option>
           <option value="Option 2">Membership</option>
@@ -103,13 +107,13 @@ const SupportBox = () => {
           variant="auth"
           fontSize="sm"
           ms={{ base: "0px", md: "0px" }}
-          type="username"
-          name="username"
+          type="text"
+          name="subject"
           placeholder="Subject"
           mb="16px"
           fontWeight="500"
           size="lg"
-          onChange={changeHandler}
+          onChange={tokenHandler}
         />
 
         <FormLabel
@@ -124,8 +128,8 @@ const SupportBox = () => {
         </FormLabel>
         <Textarea
           height={'350px'}
-          value={''}
-          onChange={changeHandler}
+          onChange={tokenHandler}
+          name='message'
           placeholder="Tell us more..."
           size="sm"
           mb={'24px'}

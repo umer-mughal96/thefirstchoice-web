@@ -90,10 +90,10 @@ export const updateAccountDetails = (data) => async (dispatch) => {
 	}
 };
 
-export const getAllUserFunds = () => async (dispatch) => {
+export const getAllUserFunds = (query) => async (dispatch) => {
 	try {
 		dispatch({type: constants.GET_ALL_USER_FUND_REQUEST});
-		const res = await getAllUserFundService()        
+		const res = await getAllUserFundService(query)        
 
 		if(res.data.success == true){
             const msg = 'Funds Fetched Successfully'

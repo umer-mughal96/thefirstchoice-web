@@ -47,7 +47,7 @@ import { faCheck, faCopy } from "@fortawesome/free-solid-svg-icons";
 import AddFundTable from "./components/table/AddFundTable";
 import { fundTableData } from '../dataTables/variables/columnsData'
 import tableDataComplex from '../dataTables/variables/tableDataComplex.json'
-import PaginatedItems from "components/pagination";
+import PaginatedItems from "../../../components/pagination/index";
 import { successNotification } from "utils/notifications";
 
 export default function AddFund() {
@@ -124,13 +124,13 @@ export default function AddFund() {
   };
 
 
-  useEffect(()=>{
-    if(copyIcon == faCheck){
-      setTimeout(()=>{
-        setCopyIcon(faCopy)
-      },[2500])
+  // useEffect(()=>{
+  //   if(copyIcon == faCheck){
+  //     setTimeout(()=>{
+  //       setCopyIcon(faCopy)
+  //     },[2500])
 
-  }}, [copyIcon]);
+  // }}, [copyIcon]);
 
 
   return (
