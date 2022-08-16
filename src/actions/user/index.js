@@ -6,11 +6,11 @@ import {buyMembershipService} from "services/user/user";
 import {getAllUserMembershipsService} from "services/user/user";
 import {uploadProfileImageService} from "services/user/user";
 import {updateAccountDetailsService} from "services/user/user";
-import { successNotification } from "utils/notifications";
-import { withdrawFundService } from "services/user/user";
 import { userEarningHistoryService } from "services/user/user";
 import { createSupportTicketService } from "services/user/user";
 import { getAllSupportTicketService } from "services/user/user";
+import { createWithdrawService } from "services/user/user";
+import { getAllWithdrawService } from "services/user/user";
 
 
 export const getUserAccount = () => async (dispatch) => {
@@ -33,7 +33,7 @@ export const getUserAccount = () => async (dispatch) => {
 };
 
 
-export const addUserFund = (data) => async (dispatch) => {
+export const addUserFund = (data, toast) => async (dispatch) => {
 	try {
 		dispatch({type: constants.ADD_USER_FUND_REQUEST});
 		const res = await addUserFundService(data)
@@ -41,15 +41,27 @@ export const addUserFund = (data) => async (dispatch) => {
 
 
 		if (res.data.success == true) {
-			const msg = 'Fund Added Successfully'
-			console.log(msg)
-			successNotification(msg)
+			toast({
+				title: 'Funds Added',
+				description: 'Your funds has been added Successfully',
+				status: 'success',
+				duration: 6000,
+				isClosable: true,
+				position: 'top'
+			})
 			dispatch({type: constants.ADD_USER_FUND_SUCCESS, payload: res.data})
 		}
 
 
 	} catch (err) {
-		console.log("🚀 ~ file: auth.js ~ line 10 ~ registerUser ~ err", err)
+		toast({
+			title: 'Funds Not Added',
+			description: err.message,
+			status: 'success',
+			duration: 6000,
+			isClosable: true,
+			position: 'top'
+		})
 		dispatch({type: constants.ADD_USER_FUND_FAILED})
 	}
 };
@@ -197,18 +209,69 @@ export const getAllUserMemberships = (data) => async (dispatch) => {
 	}
 };
 
-export const withdrawFunds = (data) => async(dispatch) =>{
+export const createWithdraw = (data, toast) => async(dispatch) =>{
 	try {
 		dispatch({type: constants.WITHDRAW_FUND_REQUEST});
-		const res = await withdrawFundService(data);
+		const res = await createWithdrawService(data);
+		console.log('create withdraw service', res)
 
 
 		if (res.data.success == true) {
+			toast({
+				title: 'Withdrawl Created',
+				description: 'Your withdrawl amount is ',
+				status: 'error',
+				duration: 6000,
+				isClosable: true,
+				position: 'top'
+			})
 			dispatch({type: constants.WITHDRAW_FUND_SUCCESS, payload: res.data})
 		}
 		
 	} catch (err) {
+		toast({
+			title: 'Withdrawl Denied',
+			description: err.message,
+			status: 'error',
+			duration: 6000,
+			isClosable: true,
+			position: 'top'
+		})
 		dispatch({type: constants.WITHDRAW_FUND_FAILED})
+		
+	}
+}
+
+
+export const getAllWithdraws = (query, toast) => async(dispatch) =>{
+	try {
+		dispatch({type: constants.GET_ALL_WITHDRAWS_REQUEST});
+		const res = await getAllWithdrawService(query);
+		console.log('get all withdraw service', res)
+
+
+		if (res.data.success == true) {
+			dispatch({type: constants.GET_ALL_WITHDRAWS_SUCCESS, payload: res.data})
+			toast({
+				title: 'Withdrawls Fetched',
+				description: 'You have got your withdrawl list!',
+				status: 'success',
+				duration: 6000,
+				isClosable: true,
+				position: 'top'
+			})
+		}
+		
+	} catch (err) {
+		toast({
+			title: 'Withdrawl Denied',
+			description: err,
+			status: 'error',
+			duration: 6000,
+			isClosable: true,
+			position: 'top'
+		})
+		dispatch({type: constants.GET_ALL_WITHDRAWS_FAILED})
 		
 	}
 }

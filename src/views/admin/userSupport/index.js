@@ -56,7 +56,7 @@ const UserSupport = () => {
         <SupportBox />
         
         {supportTickets?.tickets.length > 0 ?
-        <Stack>
+        <Stack width={'100%'}>
         <UserSupportTable columnsData={supportTableData}
             tableData={supportTickets.tickets}
             addQuery={addQuery}

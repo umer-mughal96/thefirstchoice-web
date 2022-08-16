@@ -20,7 +20,9 @@ export const uploadProfileImageService = (data) => axios.post(`/api/v1/user/prof
 
 export const updateAccountDetailsService = (data) => axios.patch(`/api/v1/user/account-details`,data)
 
-export const withdrawFundService = (data) => axios.post('')
+export const createWithdrawService = (amount) => axios.post('/api/v1/withdraw/create', amount)
+
+export const getAllWithdrawService = (query) => axios.get(`/api/v1/withdraw${query}`)
 
 export const createSupportTicketService = (data) => axios.post('/api/v1/support/appeal', data)
 

@@ -41,7 +41,7 @@ function AuthIllustration(props) {
             align='center'
             ps={{ base: "25px", lg: "0px" }}
             pt={{ lg: "0px", xl: "0px" }}
-            w='fit-content'>
+            w='140px'>
             <Image src={Logo}/>
           </Flex>
         </NavLink>

@@ -11,18 +11,21 @@ import {
   Input,
   InputGroup,
   Button,
+  useToast,
 } from "@chakra-ui/react";
-import { withdrawFunds } from "actions/user";
-import React, { useState } from "react";
-import { useDispatch } from "react-redux";
-import { useHistory } from "react-router-dom";
+import { getAllWithdraws } from "actions/user";
+import { createWithdraw } from "actions/user";
+import React, { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { useHistory, useLocation } from "react-router-dom";
 
 import {
-  columnsDataComplex,
   withdrawTableData,
 } from "../dataTables/variables/columnsData";
 import tableDataComplex from "../dataTables/variables/tableDataComplex.json";
 import WithdrawTable from "./components/table/WithdrawTable";
+import PaginatedItems from "../../../components/pagination/index";
+
 
 const Withdraw = () => {
   const textColorPrimary = useColorModeValue("secondaryGray.900", "white");
@@ -33,10 +36,14 @@ const Withdraw = () => {
   const bg = useColorModeValue("white", "navy.800");
   const bgSecondary = useColorModeValue("#FCEAEA", "navy.700");
 
+  const { loading, withdrawls } = useSelector((state) => state.User);
+  const location = useLocation();
+
   const [withdrawObj, setWithdrawObj] = useState({
-    withdrawlFee: 2,
     amount: null,
   });
+
+  const defaultWithdrawlFee = 2;
   console.log("Withdraw fund", withdrawObj);
 
   const changeHandler = (e) => {
@@ -45,15 +52,61 @@ const Withdraw = () => {
 
   const dispatch = useDispatch();
   const history = useHistory();
+  const toast = useToast();
 
   const [firstVariation, setFirstVariation] = useState(true);
   const [variationShow, setVariationShow] = useState(false);
 
   const submitHandler = () => {
-    if(withdrawObj.amount != null){
-    dispatch(withdrawFunds(withdrawObj))
-  }
+    if (withdrawObj.amount == null) {
+      toast({
+        title: "Amount Required",
+        description: "You did nott fill amount",
+        status: "error",
+        duration: 6000,
+        isClosable: true,
+        position: "top",
+      });
+    } else {
+      dispatch(createWithdraw(withdrawObj, toast));
+    }
   };
+
+  const [limit, pageLimit] = useState(5);
+
+  const addQuery = (key, value) => {
+    let pathname = location.pathname;
+    let searchParams = new URLSearchParams(location.search);
+    searchParams.set(key, value);
+    history.push({
+      pathname: pathname,
+      search: searchParams.toString(),
+    });
+  };
+
+  const removeQuery = (key) => {
+    let pathname = location.pathname;
+    let searchParams = new URLSearchParams(location.search);
+    searchParams.delete(key);
+    history.push({
+      pathname: pathname,
+      search: searchParams.toString(),
+    });
+  };
+
+  useEffect(() => {
+    dispatch(
+      getAllWithdraws(
+        location.search ? location.search : `?limit=${limit}&skip=0`,
+        toast
+      )
+    );
+  }, []);
+
+  const handlePageClick = (offset, pageCount) => {
+    addQuery("skip", offset);
+  };
+
   return (
     <Stack
       width={"100%"}
@@ -158,7 +211,7 @@ const Withdraw = () => {
               color="gray.300"
               fontSize="1.2em"
               children="$"
-              height={'100%'}
+              height={"100%"}
             />
             <Input
               variant="auth"
@@ -197,6 +250,7 @@ const Withdraw = () => {
               height="70%"
             />
             <Input
+              isDisabled
               variant="auth"
               fontSize="sm"
               ms={{ base: "0px", md: "0px" }}
@@ -205,12 +259,12 @@ const Withdraw = () => {
               mb="24px"
               fontWeight="500"
               size="lg"
-              value={withdrawObj.withdrawlFee}
-              onChange={changeHandler}
+              value={defaultWithdrawlFee}
             />
           </InputGroup>
 
           <Button
+            isLoading={loading}
             fontSize="sm"
             variant="brand"
             fontWeight="500"
@@ -224,10 +278,23 @@ const Withdraw = () => {
         </FormControl>
       </Stack>
 
+      {withdrawls?.withdraws?.length > 0 ?
+    <VStack width={'100%'}>
       <WithdrawTable
         columnsData={withdrawTableData}
-        tableData={tableDataComplex.withdrawlList}
+        tableData={withdrawls?.withdraws}
+        addQuery={addQuery}
+        removeQuery={removeQuery}
       />
+      <PaginatedItems
+        itemsPerPage={limit}
+        handlePageClickForApi={handlePageClick}
+        itemsCount={withdrawls?.pagination?.total}
+      />
+      </VStack>
+      :
+      ''
+    }
     </Stack>
   );
 };

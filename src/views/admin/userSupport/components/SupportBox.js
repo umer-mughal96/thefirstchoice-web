@@ -13,13 +13,15 @@ import {
 } from "@chakra-ui/react";
 import { createSupportTicket } from "actions/user";
 import React, { useState } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 
 const SupportBox = () => {
   const textColor = useColorModeValue("navy.700", "white");
   const bgColor = useColorModeValue("white", "navy.700");
 
   const brandStars = useColorModeValue("brand.500", "brand.400");
+
+  const { loading } = useSelector(state => state.User)
 
   const dispatch = useDispatch()
   const [userSupportObj, setUserSupportObj] = useState({
@@ -145,6 +147,7 @@ const SupportBox = () => {
         ></Textarea>
 
         <Button
+        isLoading={loading}
           fontSize="sm"
           variant="brand"
           fontWeight="500"
