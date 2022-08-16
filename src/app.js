@@ -11,7 +11,7 @@ import {
 import Landing from "layouts/landing/index";
 import AuthLayout from "layouts/auth";
 import UserLayout from "layouts/user";
-import {ChakraProvider, useToast} from "@chakra-ui/react";
+import {useToast} from "@chakra-ui/react";
 
 import {init} from "utils/Socket";
 import {useDispatch, useSelector} from "react-redux";
@@ -20,8 +20,6 @@ import VerifyAccount from "views/auth/verifyAccount";
 import PrivateRoute from "routes/private";
 import {status} from 'actions/auth';
 import {getMe} from 'actions/auth/';
-import {successNotification} from "./utils/notifications";
-import { injectStyle } from "react-toastify/dist/inject-style";
 
 
 export const App = () => {
@@ -36,9 +34,6 @@ export const App = () => {
 		// skt.on("userConnected", (msg) => {
 		// 	console.log("🚀 ~ file: app.js ~ line 17 ~ skt.on ~ msg", msg);
 		// });
-		if (typeof window !== "undefined") {
-			injectStyle();
-		  }
 		if(isLoggedIn){
 			dispatch(getMe(toast))
 			dispatch(status())
