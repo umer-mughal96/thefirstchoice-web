@@ -26,7 +26,6 @@ import {
 // Custom components
 import Card from "components/card/Card";
 import Menu from "components/menu/MainMenu";
-import ChakraPagination from "views/admin/pagination";
 export default function ColumnsTable(props) {
   const { columnsData, tableData, earningHistory } = props;
   const brandStars = useColorModeValue("brand.500", "brand.400");
@@ -237,9 +236,7 @@ export default function ColumnsTable(props) {
       </Table>
       </Stack>
 
-      <HStack width={"100%"}>
-        <ChakraPagination />
-      </HStack>
+      
     </Card>
   );
 }

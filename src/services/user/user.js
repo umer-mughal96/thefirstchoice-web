@@ -5,7 +5,7 @@ export const getUserAccountService = async () => await axios.get(`/api/v1/accoun
 
 export const addUserFundService = (data) => axios.post(`/api/v1/fund/add`, data)
 
-export const getAllUserFundService = () => axios.get(`/api/v1/fund`)
+export const getAllUserFundService = (query) => axios.get(`/api/v1/fund${query}`)
 
 export const buyMembershipService = (data) => axios.post(`/api/v1/membership/buy`, data)
 
