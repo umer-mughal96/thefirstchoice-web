@@ -95,8 +95,8 @@ const EditProfile = () => {
 					</VStack>
 				</HStack>
 				<FormControl flexDirection={"column"} pt={2}>
-					<HStack width={"100%"}>
-						<VStack width={"50%"} alignItems={"flex-start"}>
+					<Stack direction={{base: 'column', md:'row'}} width={"100%"}>
+						<VStack width={{base: '100%',md: "50%"}} alignItems={"flex-start"}>
 							<FormLabel
 								display="flex"
 								ms="4px"
@@ -129,7 +129,7 @@ const EditProfile = () => {
 							</InputGroup>
 						</VStack>
 
-						<VStack width={"50%"} alignItems={"flex-start"}>
+						<VStack width={{base: '100%',md: "50%"}} alignItems={"flex-start"}>
 							<FormLabel
 								display="flex"
 								ms="4px"
@@ -161,10 +161,10 @@ const EditProfile = () => {
 								/>
 							</InputGroup>
 						</VStack>
-					</HStack>
+					</Stack>
 
-					<HStack width={"100%"}>
-						<VStack width={"50%"} alignItems={"flex-start"}>
+					<Stack direction={{base: 'column', md:'row'}} width={"100%"}>
+						<VStack width={{base: '100%',md: "50%"}} alignItems={"flex-start"}>
 							<FormLabel
 								display="flex"
 								ms="4px"
@@ -197,7 +197,7 @@ const EditProfile = () => {
 							</InputGroup>
 						</VStack>
 
-						<VStack width={"50%"} alignItems={"flex-start"}>
+						<VStack width={{base: '100%',md: "50%"}} alignItems={"flex-start"}>
 							<FormLabel
 								display="flex"
 								ms="4px"
@@ -229,7 +229,7 @@ const EditProfile = () => {
 								/>
 							</InputGroup>
 						</VStack>
-					</HStack>
+					</Stack>
 
 
 					<Button

@@ -59,7 +59,7 @@ export default function UserReports(props) {
   }, []);
   return (
     <Box pt={{ base: "130px", md: "80px", xl: "80px" }}>
-      <Stack direction={"row"} spacing="20px" mb="20px">
+      <Stack direction={{base: 'column', lg: "row"}} spacing="20px" mb="20px">
         <MiniStatistics
           startContent={
             <IconBox

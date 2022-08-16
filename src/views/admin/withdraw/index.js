@@ -166,7 +166,7 @@ const Withdraw = () => {
 
       <Stack
         direction="column"
-        w={{ base: "50%" }}
+        w={{ base: "100%",md: "60%", lg: '50%' }}
         background={bgColor}
         borderRadius="20px"
         mx={{ base: "auto", lg: "unset" }}

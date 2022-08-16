@@ -110,7 +110,7 @@ export default function GeneralInformation(props) {
         a hand. We get our heart broken by people we love, even that we give
         them all...
       </Text> */}
-      <SimpleGrid columns="3" gap="20px" pt={20}>
+      <SimpleGrid columns={{base: '1', md: "2", lg: "3"}} gap="20px" pt={20}>
         {memberships.map((obj, index) => {
           return (
           <Information

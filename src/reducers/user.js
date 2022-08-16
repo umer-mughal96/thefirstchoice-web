@@ -9,6 +9,7 @@ const iniitialState = {
 	withdrawls: null,
 	earningHistory: null,
 	supportTickets: null,
+	referals: null,
 	error: null
 };
 
@@ -161,6 +162,19 @@ export const User = (state = iniitialState, action) => {
 						loading: false,
 						error: payload
 					}
+
+					case userContstants.GET_ALL_REFERALS_SUCCESS:
+				return {
+					...state,
+					loading: false,
+					referals: payload
+				}
+			case userContstants.GET_ALL_REFERALS_FAILED:
+				return {
+					...state,
+					loading: false,
+					error: payload
+				}
 		default:
 			return state;
 	}

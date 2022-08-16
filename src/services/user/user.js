@@ -26,3 +26,4 @@ export const getAllWithdrawService = (query) => axios.get(`/api/v1/withdraw${que
 
 export const createSupportTicketService = (data) => axios.post('/api/v1/support/appeal', data)
 
+export const getAllReferalsService = () => axios.get(`/api/v1/user/referrals`)

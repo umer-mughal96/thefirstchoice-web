@@ -26,7 +26,7 @@ import { MdNotificationsNone, MdInfoOutline } from "react-icons/md";
 import { IoMdMoon, IoMdSunny } from "react-icons/io";
 import { FaEthereum } from "react-icons/fa";
 import routes from "routes.js";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { logoutUser } from "actions/auth"
 import { useHistory } from "react-router-dom";
 export default function HeaderLinks(props) {
@@ -47,6 +47,7 @@ export default function HeaderLinks(props) {
   );
   const borderButton = useColorModeValue("secondaryGray.500", "whiteAlpha.200");
 
+  const { user } = useSelector(state => state.Auth)
 
   const dispatch = useDispatch()
   const history = useHistory()
@@ -113,7 +114,7 @@ export default function HeaderLinks(props) {
             me='10px'
           />
         </MenuButton>
-        <MenuList
+        {/* <MenuList
           boxShadow={shadow}
           p='20px'
           borderRadius='20px'
@@ -157,7 +158,7 @@ export default function HeaderLinks(props) {
               />
             </MenuItem>
           </Flex>
-        </MenuList>
+        </MenuList> */}
       </Menu>
 
       <Menu>
@@ -171,7 +172,7 @@ export default function HeaderLinks(props) {
             me='10px'
           />
         </MenuButton>
-        <MenuList
+        {/* <MenuList
           boxShadow={shadow}
           p='20px'
           me={{ base: "30px", md: "unset" }}
@@ -214,7 +215,7 @@ export default function HeaderLinks(props) {
               </Button>
             </Link>
           </Flex>
-        </MenuList>
+        </MenuList> */}
       </Menu>
 
       <Button
@@ -264,7 +265,7 @@ export default function HeaderLinks(props) {
               fontSize='sm'
               fontWeight='700'
               color={textColor}>
-              👋&nbsp; Hey, Adela
+              👋&nbsp; Hey, {user?.username}
             </Text>
           </Flex>
           <Flex flexDirection='column' p='10px'>
@@ -272,16 +273,17 @@ export default function HeaderLinks(props) {
               _hover={{ bg: "none" }}
               _focus={{ bg: "none" }}
               borderRadius='8px'
-              px='14px'>
+              px='14px'
+              onClick={()=> history.push('/user/profile')}>
               <Text fontSize='sm'>Profile Settings</Text>
             </MenuItem>
-            <MenuItem
+            {/* <MenuItem
               _hover={{ bg: "none" }}
               _focus={{ bg: "none" }}
               borderRadius='8px'
               px='14px'>
               <Text fontSize='sm'>Newsletter Settings</Text>
-            </MenuItem>
+            </MenuItem> */}
             <MenuItem
               _hover={{ bg: "none" }}
               _focus={{ bg: "none" }}

@@ -38,7 +38,8 @@ function AuthIllustration(props) {
             paddingTop: "40px",
             backgroundColor: '#0B1437',
             borderBottomLeftRadius: '40%',
-            borderBottomRightRadius: '40%'
+            borderBottomRightRadius: '40%',
+            boxShadow: '8px 8px 15px #00000029'
           })}>
           <Flex
             align='center'

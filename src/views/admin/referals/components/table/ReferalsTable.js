@@ -49,6 +49,7 @@ import {
     initialState.pageSize = 5;
     const textColor = useColorModeValue("secondaryGray.900", "white");
     const borderColor = useColorModeValue("gray.200", "whiteAlpha.100");
+    const bg = useColorModeValue("#F4F7FE", "navy.700");
     console.log(headerGroups)
     return (
         <Card
@@ -69,7 +70,7 @@ import {
             <Table {...getTableProps()} variant='simple' color='gray.500' mb='24px'>
                 <Thead>
                     {headerGroups.map((headerGroup, index) => (
-                        <Tr {...headerGroup.getHeaderGroupProps()} key={index}>
+                        <Tr {...headerGroup.getHeaderGroupProps()} key={index} background={bg}>
                             {headerGroup.headers.map((column, index) => (
                                 <Th
                                     {...column.getHeaderProps(column.getSortByToggleProps())}

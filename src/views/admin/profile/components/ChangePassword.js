@@ -66,7 +66,7 @@ const ChangePassword = () => {
 			>
 				<FormControl flexDirection={"column"} pt={2}>
 					<HStack width={"100%"}>
-						<VStack width={"50%"} alignItems={"flex-start"}>
+						<VStack width={{base: '100%' ,md:"50%"}} alignItems={"flex-start"}>
 							<FormLabel
 								ms="4px"
 								fontSize="sm"
@@ -100,8 +100,8 @@ const ChangePassword = () => {
 						</VStack>
 					</HStack>
 
-					<HStack width={"100%"}>
-						<VStack width={"50%"} alignItems={"flex-start"}>
+					<Stack direction={{base: 'column', md: 'row'}} width={"100%"}>
+						<VStack width={{base: '100%' ,md:"50%"}} alignItems={"flex-start"}>
 							<FormLabel
 								ms="4px"
 								fontSize="sm"
@@ -135,7 +135,7 @@ const ChangePassword = () => {
 							</InputGroup>
 						</VStack>
 
-						<VStack width={"50%"} alignItems={"flex-start"}>
+						<VStack width={{base: '100%' ,md:"50%"}} alignItems={"flex-start"}>
 							<FormLabel
 								ms="4px"
 								fontSize="sm"
@@ -168,7 +168,7 @@ const ChangePassword = () => {
 								</InputRightElement>
 							</InputGroup>
 						</VStack>
-					</HStack>
+					</Stack>
 
 					<Button
 						fontSize="sm"

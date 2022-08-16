@@ -52,8 +52,8 @@ const UserSupport = () => {
   };
 
   return (
-    <Box pt={{ base: "180px", md: "80px", xl: "80px" }}>
-      <HStack width={'100%'} spacing={4} alignItems={'flex-start'}>
+    <Box pt={{ base: "180px", md: "102px", xl: "80px" }}>
+      <Stack direction={{base: 'column', lg: "row"}} width={'100%'} spacing={{base: 8,lg: 4}} alignItems={'flex-start'}>
         <SupportBox />
         
         {supportTickets?.tickets.length > 0 ?
@@ -70,7 +70,7 @@ const UserSupport = () => {
           :
           <Text>There is no data of support tickets</Text>
           }
-      </HStack>
+      </Stack>
     </Box>
   )
 }

@@ -142,7 +142,7 @@ export default function AddFund() {
   };
 
   useEffect(() => {
-    dispatch(getAllUserFunds(location.search ? location.search : `?limit=${limit}&skip=0`));
+    dispatch(getAllUserFunds(location.search ? location.search : `?limit=${limit}&skip=0`, toast));
   }, [location.search]);
 
   const handlePageClick = (offset, pageCount) => {
@@ -170,7 +170,7 @@ export default function AddFund() {
         {firstVariation && (
           <Stack
             direction="column"
-            w={{ base: "50%" }}
+            w={{ base: "100%",md: '50%' }}
             background={bgColor}
             borderRadius="20px"
             mx={{ base: "auto", lg: "unset" }}
@@ -265,10 +265,10 @@ export default function AddFund() {
         )}
 
         {variationShow && (
-          <HStack width={"100%"} spacing={6} alignItems={"flex-start"}>
+          <Stack direction={{base: 'column',lg: 'row' }} width={"100%"} spacing={6} alignItems={"flex-start"}>
             <Stack
               direction="column"
-              w={{ base: "50%" }}
+              w={{ base: "100%", lg: '50%' }}
               background={bgColor}
               borderRadius="20px"
               mx={{ base: "auto", lg: "unset" }}
@@ -287,7 +287,7 @@ export default function AddFund() {
               </Stack>
               <FormControl flexDirection={"column"} pt={4}>
                 <HStack width={"100%"} alignItems={"flex-start"}>
-                  <VStack width={"75%"} alignItems={"flex-start"}>
+                  <VStack width={{base: "67.5%", md: "75%"}} alignItems={"flex-start"}>
                     <FormLabel
                       display="flex"
                       ms="4px"
@@ -321,7 +321,7 @@ export default function AddFund() {
                     </InputGroup>
                   </VStack>
 
-                  <VStack width={"25%"} alignItems={"flex-start"}>
+                  <VStack width={{base: "32.5%", md:"25%"}} alignItems={"flex-start"}>
                     <FormLabel
                       display="flex"
                       ms="4px"
@@ -406,7 +406,7 @@ export default function AddFund() {
 
             <Stack
               direction="column"
-              w={{ base: "50%" }}
+              w={{ base: "100%", lg: '50%' }}
               background={bgColor}
               borderRadius="20px"
               mx={{ base: "auto", lg: "unset" }}
@@ -467,7 +467,7 @@ export default function AddFund() {
                 </OrderedList>
               </Stack>
             </Stack>
-          </HStack>
+          </Stack>
         )}
 
         {funds?.funds?.length > 0 && (

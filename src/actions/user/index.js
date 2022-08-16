@@ -11,6 +11,7 @@ import { createSupportTicketService } from "services/user/user";
 import { getAllSupportTicketService } from "services/user/user";
 import { createWithdrawService } from "services/user/user";
 import { getAllWithdrawService } from "services/user/user";
+import { getAllReferalsService } from "services/user/user";
 
 
 export const getUserAccount = () => async (dispatch) => {
@@ -105,14 +106,21 @@ export const updateAccountDetails = (data) => async (dispatch) => {
 	}
 };
 
-export const getAllUserFunds = (query) => async (dispatch) => {
+export const getAllUserFunds = (query, toast) => async (dispatch) => {
 	try {
 		dispatch({type: constants.GET_ALL_USER_FUND_REQUEST});
 		const res = await getAllUserFundService(query)        
 
 		if(res.data.success == true){
-            const msg = 'Funds Fetched Successfully'
 			dispatch({type: constants.GET_ALL_USER_FUND_SUCCESS, payload: res.data})
+			toast({
+				title: 'Funds Fetched',
+				description: `You have got your funds list!`,
+				status: 'success',
+				duration: 6000,
+				isClosable: true,
+				position: 'top'
+			})
 		}
 
 	} catch (err) {
@@ -122,7 +130,7 @@ export const getAllUserFunds = (query) => async (dispatch) => {
 };
 
 
-export const getUserEarningHistory = (query) => async (dispatch) => {
+export const getUserEarningHistory = (query, toast) => async (dispatch) => {
 	try {
 		dispatch({type: constants.USER_EARNING_HISTORY_REQUEST});
 		const res = await userEarningHistoryService(query)   
@@ -130,6 +138,14 @@ export const getUserEarningHistory = (query) => async (dispatch) => {
 
 		if(res.data.success == true){
 			dispatch({type: constants.USER_EARNING_HISTORY_SUCCESS, payload: res.data})
+			toast({
+				title: 'Earning History',
+				description: `You have got your earning History!`,
+				status: 'success',
+				duration: 6000,
+				isClosable: true,
+				position: 'top'
+			})
 		}
 
 	} catch (err) {
@@ -280,6 +296,40 @@ export const getAllWithdraws = (query, toast) => async(dispatch) =>{
 			position: 'top'
 		})
 		dispatch({type: constants.GET_ALL_WITHDRAWS_FAILED})
+		
+	}
+}
+
+
+export const getAllReferals = (toast) => async(dispatch) =>{
+	try {
+		dispatch({type: constants.GET_ALL_REFERALS_REQUEST});
+		const res = await getAllReferalsService();
+		console.log('get all referal list', res)
+
+
+		if (res.data.success == true) {
+			dispatch({type: constants.GET_ALL_REFERALS_SUCCESS, payload: res.data})
+			toast({
+				title: 'Referals Fetched',
+				description: 'You have got your Referal list!',
+				status: 'success',
+				duration: 6000,
+				isClosable: true,
+				position: 'top'
+			})
+		}
+		
+	} catch (err) {
+		toast({
+			title: 'Referals Denied',
+			description: err,
+			status: 'error',
+			duration: 6000,
+			isClosable: true,
+			position: 'top'
+		})
+		dispatch({type: constants.GET_ALL_REFERALS_FAILED})
 		
 	}
 }

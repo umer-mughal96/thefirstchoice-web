@@ -1,4 +1,4 @@
-import { Stack,Text } from '@chakra-ui/react'
+import { Stack,Text, useToast } from '@chakra-ui/react'
 import React, { useEffect, useState } from 'react'
 
 import EarningHistoryTable from './components/table/EarningHistoryTable';
@@ -13,6 +13,7 @@ const EarningHistory = () => {
   const location = useLocation();
   const dispatch = useDispatch()
   const history = useHistory()
+  const toast = useToast();
   const [limit, pageLimit] = useState(5);
 
   const { earningHistory } = useSelector(state => state.User)
@@ -39,7 +40,7 @@ const EarningHistory = () => {
 
 
   useEffect(()=>{
-    dispatch(getUserEarningHistory(location.search ? location.search : `?limit=${limit}&skip=0`));
+    dispatch(getUserEarningHistory(location.search ? location.search : `?limit=${limit}&skip=0`, toast));
   },[location.search])
 
   const handlePageClick = (offset, pageCount) => {

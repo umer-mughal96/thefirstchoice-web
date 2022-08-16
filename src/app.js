@@ -20,6 +20,7 @@ import VerifyAccount from "views/auth/verifyAccount";
 import PrivateRoute from "routes/private";
 import {status} from 'actions/auth';
 import {getMe} from 'actions/auth/';
+import { getAllReferals } from "actions/user";
 
 
 export const App = () => {
@@ -37,6 +38,7 @@ export const App = () => {
 		if(isLoggedIn){
 			dispatch(getMe(toast))
 			dispatch(status())
+			dispatch(getAllReferals(toast))
 			setInterval(() =>{
 				dispatch(status())
 			},60000)
