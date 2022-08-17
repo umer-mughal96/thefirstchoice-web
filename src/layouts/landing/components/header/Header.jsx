@@ -10,7 +10,7 @@ const Header = () => {
             <HStack borderBottom={'1px'} borderColor={'#635895'} pt={'5'} pb={'2'} justifyContent={'center'}>
                 <Heading fontSize={'1.5rem'} fontWeight={'bold'}>TheFirstchoice - Growth that give you the Confidence</Heading>
             </HStack>
-            <Stack direction={['row', 'row']} justifyContent={'space-between'} px={'32'} py={'5'}>
+            <Stack direction={'row'} justifyContent={'space-between'} px={{lg: 10, xl: 24}} py={'5'}>
                 <Image src={logo} width={'150px'} height={'auto'} objectFit={'contain'}/>
                 <HStack spacing={'10'}>
                     <HStack><Text>HOME</Text> </HStack>

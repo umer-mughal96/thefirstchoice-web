@@ -54,6 +54,13 @@ export default function UserReports(props) {
   const [totalBalance , setTotalBalance] = useState(0)
   const [remainingEarning, setRemainingEarning] = useState(0)
 
+//new changes
+  // const myearning = null;
+  // const referalEarning = null;
+  // const totalEarning = null;
+
+  // totalEarning = myearning + referalEarning
+
   
 
   const dispatch = useDispatch();
