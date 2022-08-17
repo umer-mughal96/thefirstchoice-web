@@ -6,7 +6,7 @@ import { useHistory } from 'react-router-dom';
 const Header = () => {
     const history = useHistory()
     return (
-        <Stack bgColor={'#160847'} color={'white'}>
+        <Stack bgColor={'#160847'} color={'white'} marginTop={0}>
             <HStack borderBottom={'1px'} borderColor={'#635895'} pt={'5'} pb={'2'} justifyContent={'center'}>
                 <Heading fontSize={'1.5rem'} fontWeight={'bold'}>TheFirstchoice - Growth that give you the Confidence</Heading>
             </HStack>

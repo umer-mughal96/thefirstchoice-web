@@ -30,6 +30,7 @@ import investors from '../../assets/img/landing/icons/investors.png';
 import MATURITYbg from '../../assets/img/landing/MATURITYbg.png';
 import metaRoadmap from '../../assets/img/landing/metaRoadmap.png';
 import Header from "./components/header/Header";
+import MobileHeader from "./components/mobileHeader";
 
 
 
@@ -37,15 +38,20 @@ const Index = () => {
   
   return (
 
-    <>
+    <VStack width={'100%'} >
+    <Stack width={'100%'} marginTop={'0px !important'} display={{base: 'none', lg: 'flex'}}>
     <Header/>
-    <Stack spacing={0} >
+    </Stack>
+    <Stack width={'100%'} marginTop={'0px !important'} display={{base: 'flex', lg: 'none'}}>
+    <MobileHeader/>
+    </Stack>
+    <Stack spacing={0} mt={'0px !important'}>
     {/* Hero Section */}
-    <VStack pt={'16'} px={'32'} bgColor={'#160847'} spacing={'0'} color={'white'}>
-        <Heading fontSize={'5.625rem'} fontWeight={'lighter'} fontFamily={'system-ui'}>TAKE YOUR</Heading>
-        <Heading color={'#f50'} py={'5'} fontSize={'5.625rem'} fontWeight={'700'} fontFamily={'system-ui'}>INVEST STARTEGY</Heading>
-        <Heading fontSize={'6.625rem'} fontWeight={'400'} fontFamily={'system-ui'}>TO THE NEXT LEVEL</Heading>
-        <Heading pb={'10'} pt={'5'} size={'md'} fontWeight={'400'} fontSize={'1.75rem'} color={'#e4e2e2'}>A Profitable platform for high-margin investment</Heading>
+    <VStack width={'100%'}  pt={'16'} px={{md: '20',lg:'32'}} bgColor={'#160847'} spacing={'0'} color={'white'}>
+        <Heading fontSize={{base: '1.8rem',md: '3.375rem' ,lg:'5.625rem'}} fontWeight={'light'} fontFamily={'system-ui'}>TAKE YOUR</Heading>
+        <Heading color={'#f50'} py={'5'} fontSize={{base: '1.8rem',md: '3.375rem' ,lg:'5.625rem'}} fontWeight={'700'} fontFamily={'system-ui'}>INVEST STARTEGY</Heading>
+        <Heading fontSize={{base: '1.8rem',md: '3.375rem' ,lg:'5.625rem'}} fontWeight={'400'} fontFamily={'system-ui'}>TO THE NEXT LEVEL</Heading>
+        <Heading pb={'10'} pt={'5'} size={'md'} fontWeight={'400'} fontSize={{base: '1.65rem'}} color={'#e4e2e2'}>A Profitable platform for high-margin investment</Heading>
         <Button
             borderWidth={'2px'}
             borderColor={'#f50'}
@@ -60,28 +66,28 @@ const Index = () => {
         <Stack direction={['row', 'row']} pt={'24'} pb={'10'} justifyContent={'space-between'} w={'full'}>
             <VStack>
                 <Image src={deposites} />
-                {/* <i class="ren-reguser"></i> */}
+                {/* <i className="ren-reguser"></i> */}
                 <Heading>500900</Heading>
                 <Text color={'#e15218'} fontSize={'1.125rem'}>TOTAL $ DEPOSITS</Text>
             </VStack>
             <Divider className='Divider_vertical' borderColor={'white'} h={'24'} orientation='vertical' />
             <VStack>
                 <Image src={world} />
-                {/* <i class="ren-web"></i> */}
+                {/* <i className="ren-web"></i> */}
                 <Heading>178</Heading>
                 <Text color={'#e15218'} fontSize={'1.125rem'}>Countries  supported</Text>
             </VStack>
             <Divider className='Divider_vertical' borderColor={'white'} h={'24'} orientation='vertical' />
             <VStack>
                 <Image src={withdraw} />
-                {/* <i class="ren-withdraw"></i> */}
+                {/* <i className="ren-withdraw"></i> */}
                 <Heading>47093</Heading>
                 <Text color={'#e15218'} fontSize={'1.125rem'}>Total $ Withdraw</Text>
             </VStack>
             <Divider className='Divider_vertical' borderColor={'white'} h={'24'} orientation='vertical' />
             <VStack>
                 <Image src={investors} />
-                {/* <i class="ren-people"></i> */}
+                {/* <i className="ren-people"></i> */}
                 <Heading>3135</Heading>
                 <Text color={'#e15218'} fontSize={'1.125rem'}>Active investors daily</Text>
             </VStack>
@@ -89,7 +95,7 @@ const Index = () => {
     </VStack>
     {/* Hero Section */}
     <HStack w={'full'} py={'10'} px={'32'} bgColor={'#313a87'} spacing={'0'} color={'white'}>
-        {/* <i class="ren-calculator"></i> */}
+        {/* <i className="ren-calculator"></i> */}
         <Image src={calclogo} pr={'10'} />
         <VStack flex={'1'} alignItems={'flex-start'}>
             <Text>Enter Investment Amount</Text>
@@ -97,15 +103,15 @@ const Index = () => {
         </VStack>
         <HStack flex={'1'} alignItems={'center'} justifyContent={'space-between'} pl={'20'}>
             <VStack textAlign={'center'}>
-                <span class="counter calculator-result-daily daily">0</span>
+                <span className="counter calculator-result-daily daily">0</span>
                 <Text mt={'0'} pt={'0'}>DAILY PROFIT</Text>
             </VStack>
             <VStack>
-                <span class="counter calculator-result-daily daily">0</span>
+                <span className="counter calculator-result-daily daily">0</span>
                 <Text mt={'0'} pt={'0'}>DAILY PROFIT</Text>
             </VStack>
             <VStack>
-                <span class="counter calculator-result-daily daily">0</span>
+                <span className="counter calculator-result-daily daily">0</span>
                 <Text mt={'0'} pt={'0'}>DAILY PROFIT</Text>
             </VStack>
         </HStack>
@@ -117,7 +123,7 @@ const Index = () => {
                 <Text color={'#1d193b'} fontSize={'1.5rem'} fontWeight={'600'}>WELCOME TO </Text>
                 <Text color={'#ff5500'} fontSize={'1.5rem'} fontWeight={'600'}>THE FIRSTCHOICE</Text>
             </HStack>
-            <h2 class="about-subtitle">A few words About Us</h2>
+            <h2 className="about-subtitle">A few words About Us</h2>
             <Text>
                 We exist to give Investors like you – who see opportunities where others don’t – earn profit from thousands of financial markets.
             </Text>
@@ -138,7 +144,7 @@ const Index = () => {
                     <Box className='' borderColor={'#dcd5f7'} borderWidth={'1.5px'} p={'2'} borderRadius={'full'}>
                         <Circle size='70px' className={'icon-box'} color='white'>
                             {/* <PhoneIcon /> */}
-                            <i class="fa-solid fa-chart-line"></i>
+                            <i className="fa-solid fa-chart-line"></i>
                         </Circle>
                     </Box>
 
@@ -148,7 +154,7 @@ const Index = () => {
                     <Box className='' borderColor={'#dcd5f7'} borderWidth={'1.5px'} p={'2'} borderRadius={'full'}>
                         <Circle size='70px' className={'bg-ex'} color='white'>
                             {/* <PhoneIcon /> */}
-                            <i class="fa-solid fa-chart-line"></i>
+                            <i className="fa-solid fa-chart-line"></i>
                         </Circle>
                     </Box>
                     <Text color={'#323639'} fontSize={'1.25rem'} fontWeight={'600'}>24/7 WITHDRAWALS</Text>
@@ -157,7 +163,7 @@ const Index = () => {
                     <Box className='' borderColor={'#dcd5f7'} borderWidth={'1.5px'} p={'2'} borderRadius={'full'}>
                         <Circle size='70px' className={'bg-security'} color='white'>
                             {/* <PhoneIcon /> */}
-                            <i class="fa-solid fa-chart-line"></i>
+                            <i className="fa-solid fa-chart-line"></i>
                         </Circle>
                     </Box>
                     <Text color={'#323639'} fontSize={'1.25rem'} fontWeight={'600'}>3XRETURNS</Text>
@@ -168,7 +174,7 @@ const Index = () => {
                     <Box className='' borderColor={'#dcd5f7'} borderWidth={'1.5px'} p={'2'} borderRadius={'full'}>
                         <Circle size='70px' className={'bg-trans'} color='white'>
                             {/* <PhoneIcon /> */}
-                            <i class="fa-solid fa-chart-line"></i>
+                            <i className="fa-solid fa-chart-line"></i>
                         </Circle>
                     </Box>
                     <Text color={'#323639'} fontSize={'1.25rem'} fontWeight={'600'}>EXPERT TRADERS</Text>
@@ -177,7 +183,7 @@ const Index = () => {
                     <Box className='' borderColor={'#dcd5f7'} borderWidth={'1.5px'} p={'2'} borderRadius={'full'}>
                         <Circle size='70px' className={'bg-simple'} color='white'>
                             {/* <PhoneIcon /> */}
-                            <i class="fa-solid fa-chart-line"></i>
+                            <i className="fa-solid fa-chart-line"></i>
                         </Circle>
                     </Box>
                     <Text color={'#323639'} fontSize={'1.25rem'} fontWeight={'600'}>24/7 WITHDRAWALS</Text>
@@ -186,7 +192,7 @@ const Index = () => {
                     <Box className='' borderColor={'#dcd5f7'} borderWidth={'1.5px'} p={'2'} borderRadius={'full'}>
                         <Circle size='70px' className={'bg-com'} color='white'>
                             {/* <PhoneIcon /> */}
-                            <i class="fa-solid fa-chart-line"></i>
+                            <i className="fa-solid fa-chart-line"></i>
                         </Circle>
                     </Box>
                     <Text color={'#323639'} fontSize={'1.25rem'} fontWeight={'600'}>3XRETURNS</Text>
@@ -216,7 +222,7 @@ const Index = () => {
         <VStack h={'full'} className='overlay' position={'relative'}>
             <Container maxW='3xl' textAlign={'center'} pt={'20'}>
                 <Text color={'#1d193b'} fontSize={'1.5rem'} fontWeight={'600'}>How You Can Invest Your</Text>
-                <h2 class="invest-subtitle">Money More Smartly</h2>
+                <h2 className="invest-subtitle">Money More Smartly</h2>
                 <Text fontSize={'1.125rem'}>It’s a simple way to start invest.You don’t need a deep wallet to start behoof. Pick an amount you can afford, and build your behoof over time.</Text>
             </Container>
             <HStack w={'full'}>
@@ -249,7 +255,7 @@ const Index = () => {
     {/* ADVANTAGE */}
     <VStack px={'32'} className='advantage-section' bgImage={advantageBg} padding={'6.938rem 0 6.938rem'} bgRepeat={'no-repeat'} bgSize={'cover'} position={'relative'} h={'70vh'}>
         <Heading>Our Biggest</Heading>
-        <h2 class="invest-subtitle">ADVANTAGE</h2>
+        <h2 className="invest-subtitle">ADVANTAGE</h2>
         <HStack px={'32'} w={'full'} justifyContent={'space-between'}>
             <VStack>
                 <Image src={TEAM} />
@@ -272,7 +278,7 @@ const Index = () => {
     <VStack color={'#1d193b'} px={'32'} background={'white'}>
         <Container maxW='3xl' textAlign={'center'} pt={'20'}>
             <Text color={'#1d193b'} fontSize={'1.5rem'} fontWeight={'600'}>What You’ll Get As</Text>
-            <h2 class="invest-subtitle">AN AFFILIATE PARTNER</h2>
+            <h2 className="invest-subtitle">AN AFFILIATE PARTNER</h2>
             <Text fontSize={'1.125rem'}>
                 We give you the opportunity to earn money by recommending our Plan to others. Create posts on online forums and social networks. Remember to use the referral link. Build your structure and receive a commission from ten levels whenever someone earns a profit in your downline. Earnings from the affiliate program are immediately available in the account balance. You can invest or withdraw funds at any time.
             </Text>
@@ -299,80 +305,80 @@ const Index = () => {
                 <HStack justifyContent={'space-between'} w={'full'}>
                     <VStack spacing={'0'}>
                         <HStack border={'1px'} borderColor={'#d6d7d7'} px={'5'} py={'2'} alignItems={'center'}>
-                            <i class="fa-solid fa-user icon__"></i>
+                            <i className="fa-solid fa-user icon__"></i>
                             <VStack>
-                                <span class="percentage">10%</span>
+                                <span className="percentage">10%</span>
                                 <Text pt={'0'} mt={'0'}>DIRECT <br /> REFERRAL</Text>
                             </VStack>
                         </HStack>
                         <HStack border={'1px'} borderColor={'#d6d7d7'} px={'5'} py={'2'} alignItems={'center'}>
-                            <i class="fa-solid fa-user icon__"></i>
+                            <i className="fa-solid fa-user icon__"></i>
                             <VStack>
-                                <span class="percentage">10%</span>
-                                <Text pt={'0'} mt={'0'}>DIRECT <br /> REFERRAL</Text>
-                            </VStack>
-                        </HStack>
-                    </VStack>
-                    <VStack spacing={'0'}>
-                        <HStack border={'1px'} borderColor={'#d6d7d7'} px={'5'} py={'2'} alignItems={'center'}>
-                            <i class="fa-solid fa-user icon__"></i>
-                            <VStack>
-                                <span class="percentage">10%</span>
-                                <Text pt={'0'} mt={'0'}>DIRECT <br /> REFERRAL</Text>
-                            </VStack>
-                        </HStack>
-                        <HStack border={'1px'} borderColor={'#d6d7d7'} px={'5'} py={'2'} alignItems={'center'}>
-                            <i class="fa-solid fa-user icon__"></i>
-                            <VStack>
-                                <span class="percentage">10%</span>
+                                <span className="percentage">10%</span>
                                 <Text pt={'0'} mt={'0'}>DIRECT <br /> REFERRAL</Text>
                             </VStack>
                         </HStack>
                     </VStack>
                     <VStack spacing={'0'}>
                         <HStack border={'1px'} borderColor={'#d6d7d7'} px={'5'} py={'2'} alignItems={'center'}>
-                            <i class="fa-solid fa-user icon__"></i>
+                            <i className="fa-solid fa-user icon__"></i>
                             <VStack>
-                                <span class="percentage">10%</span>
+                                <span className="percentage">10%</span>
                                 <Text pt={'0'} mt={'0'}>DIRECT <br /> REFERRAL</Text>
                             </VStack>
                         </HStack>
                         <HStack border={'1px'} borderColor={'#d6d7d7'} px={'5'} py={'2'} alignItems={'center'}>
-                            <i class="fa-solid fa-user icon__"></i>
+                            <i className="fa-solid fa-user icon__"></i>
                             <VStack>
-                                <span class="percentage">10%</span>
-                                <Text pt={'0'} mt={'0'}>DIRECT <br /> REFERRAL</Text>
-                            </VStack>
-                        </HStack>
-                    </VStack>
-                    <VStack spacing={'0'}>
-                        <HStack border={'1px'} borderColor={'#d6d7d7'} px={'5'} py={'2'} alignItems={'center'}>
-                            <i class="fa-solid fa-user icon__"></i>
-                            <VStack>
-                                <span class="percentage">10%</span>
-                                <Text pt={'0'} mt={'0'}>DIRECT <br /> REFERRAL</Text>
-                            </VStack>
-                        </HStack>
-                        <HStack border={'1px'} borderColor={'#d6d7d7'} px={'5'} py={'2'} alignItems={'center'}>
-                            <i class="fa-solid fa-user icon__"></i>
-                            <VStack>
-                                <span class="percentage">10%</span>
+                                <span className="percentage">10%</span>
                                 <Text pt={'0'} mt={'0'}>DIRECT <br /> REFERRAL</Text>
                             </VStack>
                         </HStack>
                     </VStack>
                     <VStack spacing={'0'}>
                         <HStack border={'1px'} borderColor={'#d6d7d7'} px={'5'} py={'2'} alignItems={'center'}>
-                            <i class="fa-solid fa-user icon__"></i>
+                            <i className="fa-solid fa-user icon__"></i>
                             <VStack>
-                                <span class="percentage">10%</span>
+                                <span className="percentage">10%</span>
                                 <Text pt={'0'} mt={'0'}>DIRECT <br /> REFERRAL</Text>
                             </VStack>
                         </HStack>
                         <HStack border={'1px'} borderColor={'#d6d7d7'} px={'5'} py={'2'} alignItems={'center'}>
-                            <i class="fa-solid fa-user icon__"></i>
+                            <i className="fa-solid fa-user icon__"></i>
                             <VStack>
-                                <span class="percentage">10%</span>
+                                <span className="percentage">10%</span>
+                                <Text pt={'0'} mt={'0'}>DIRECT <br /> REFERRAL</Text>
+                            </VStack>
+                        </HStack>
+                    </VStack>
+                    <VStack spacing={'0'}>
+                        <HStack border={'1px'} borderColor={'#d6d7d7'} px={'5'} py={'2'} alignItems={'center'}>
+                            <i className="fa-solid fa-user icon__"></i>
+                            <VStack>
+                                <span className="percentage">10%</span>
+                                <Text pt={'0'} mt={'0'}>DIRECT <br /> REFERRAL</Text>
+                            </VStack>
+                        </HStack>
+                        <HStack border={'1px'} borderColor={'#d6d7d7'} px={'5'} py={'2'} alignItems={'center'}>
+                            <i className="fa-solid fa-user icon__"></i>
+                            <VStack>
+                                <span className="percentage">10%</span>
+                                <Text pt={'0'} mt={'0'}>DIRECT <br /> REFERRAL</Text>
+                            </VStack>
+                        </HStack>
+                    </VStack>
+                    <VStack spacing={'0'}>
+                        <HStack border={'1px'} borderColor={'#d6d7d7'} px={'5'} py={'2'} alignItems={'center'}>
+                            <i className="fa-solid fa-user icon__"></i>
+                            <VStack>
+                                <span className="percentage">10%</span>
+                                <Text pt={'0'} mt={'0'}>DIRECT <br /> REFERRAL</Text>
+                            </VStack>
+                        </HStack>
+                        <HStack border={'1px'} borderColor={'#d6d7d7'} px={'5'} py={'2'} alignItems={'center'}>
+                            <i className="fa-solid fa-user icon__"></i>
+                            <VStack>
+                                <span className="percentage">10%</span>
                                 <Text pt={'0'} mt={'0'}>DIRECT <br /> REFERRAL</Text>
                             </VStack>
                         </HStack>
@@ -388,7 +394,7 @@ const Index = () => {
     <VStack px={'28'} bg={'white'}>
         <Container maxW='3xl' textAlign={'center'} pt={'20'}>
             <Text color={'#1d193b'} fontSize={'1.5rem'} fontWeight={'600'}>Convenient Money</Text>
-            <h2 class="invest-subtitle">DEPOSIT & WITHDRAWAL</h2>
+            <h2 className="invest-subtitle">DEPOSIT & WITHDRAWAL</h2>
             <Text fontSize={'1.125rem'} color={'#3F3C57'}>Depositing or withdrawing money is simple. We only accept USDT payments to ensure that you pay minimum transaction fees all over the world and can withdraw cash at any time.</Text>
         </Container>
         <HStack color={'#1d193b'} w={'full'} justifyContent={'space-between'}>
@@ -420,7 +426,7 @@ const Index = () => {
     <HStack color={'#1d193b'} w={'full'} bg={'white'}>
         <VStack flex={'1'} alignItems={'flex-start'} pl={'32'}>
             <Text fontSize={'1.5rem'} fontWeight={'600'}>Learn, Plan, Invest in our app </Text>
-            <h2 class="invest-subtitle">OUR SMART APP</h2>
+            <h2 className="invest-subtitle">OUR SMART APP</h2>
             <Text>Our application is a set of tools designed to facilitate making money.</Text>
             <HStack>
                 <Image src={CalculatorsIcon} />
@@ -450,7 +456,7 @@ const Index = () => {
     <VStack color={'#1d193b'} w={'full'} px={'32'} bg={'white'}>
         <Container maxW='3xl' textAlign={'center'} pt={'20'}>
             <Text color={'#1d193b'} fontSize={'1.5rem'} fontWeight={'600'}>Got Any Questions</Text>
-            <h2 class="invest-subtitle">WE'VE GOT ANSWERS</h2>
+            <h2 className="invest-subtitle">WE'VE GOT ANSWERS</h2>
         </Container>
         <Button
             borderWidth={'2px'}
@@ -502,7 +508,7 @@ const Index = () => {
         <HStack w={'full'} px={'32'}>
             <VStack flex={'1'} alignItems={'flex-start'}>
                 <Text fontSize={'1.5rem'}>CREATE YOUR PERSONAL ACCOUNT</Text>
-                <h2 class="invest-subtitle">GET STARTED NOW</h2>
+                <h2 className="invest-subtitle">GET STARTED NOW</h2>
                 <Text fontSize={'1.125rem'}>
                     Get Started Now,Create your personal account as a first step to become a sucessfull investor.Are you ready to start earning with us?
                 </Text>
@@ -526,7 +532,7 @@ const Index = () => {
     <VStack color={'#1d193b'} px={'32'} py={'20'} w={'full'} background={'white'}>
         <Container maxW='3xl' textAlign={'center'}>
             <Text fontSize={'1.5rem'}>Contact Us</Text>
-            <h2 class="invest-subtitle">GET STARTED NOW</h2>
+            <h2 className="invest-subtitle">GET STARTED NOW</h2>
             <Text fontSize={'17px'}>
                 Please feel free to contact us through our support center. Simply choose the appropriate support options to send us
                 your questions, concerns and/or feedback.Our customer service team is ready to overcome any
@@ -568,7 +574,7 @@ const Index = () => {
     <VStack className='footer-content' >
         <Container maxW='3xl' textAlign={'center'} pb={'5'}>
             <Text fontSize={'1.5rem'}>Subscribe to TheFirstchoice</Text>
-            <h2 class="invest-subtitle">TO GET EXCLUSIVE BENEFITS</h2>
+            <h2 className="invest-subtitle">TO GET EXCLUSIVE BENEFITS</h2>
         </Container>
         <HStack w={'full'} pb={'32'}>
             <Input type='email' color={'#a680e5'} _placeholder={{ color: '#a680e5' }} placeholder='Your Name' py={'5'} borderRadius={'full'} borderColor={'#a680e5'} h={'16'} flex={'1.3'} mr={'5'} />
@@ -585,7 +591,8 @@ const Index = () => {
         </HStack>
     </VStack>
 </Stack>
-</>
+</VStack>
+
   );
 };
 
