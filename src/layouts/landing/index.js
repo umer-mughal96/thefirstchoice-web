@@ -1,26 +1,591 @@
-import { Button, Heading, Image, Stack,Text, VStack } from "@chakra-ui/react";
+import { Accordion, AccordionButton, AccordionItem,AccordionIcon, Textarea, AccordionPanel, Box, Button, Circle, Container, Divider, Flex, FormControl, Heading, HStack, Image, Input, Stack,Text, VStack } from "@chakra-ui/react";
 import React from "react";
-import AboutUs from "./components/AboutUs";
-import Features from "./components/Features";
-import Header from "./components/Header";
-import HeroSection from "./components/HeroSection";
+// import AboutUs from "./components/AboutUs";
+
+
+
+// new Imports to check! not cleared
+import { ArrowForwardIcon } from '@chakra-ui/icons'
+import calclogo from '../../assets/img/landing/icons/calclogo.png';
+import METAVEST from '../../assets/img/landing/METAVEST3X.jpg';
+import MoneyMore from '../../assets/img/landing/MoneyMore.jpg';
+import FIRSTSTEP from '../../assets/img/landing/icons/sign-up.svg';
+import advantageBg from '../../assets/img/landing/advantage-bg.jpg';
+import signupBg from '../../assets/img/landing/signup-bg.jpg';
+import TEAM from '../../assets/img/landing/icons/TEAM.png';
+import XRETURNS from '../../assets/img/landing/icons/3XRETURNS.png';
+import comp from '../../assets/img/landing/icons/comp.png';
+import referralImg from '../../assets/img/landing/referral-img.png';
+import Convenient from '../../assets/img/landing/icons/Convenient.png';
+import NoLimit from '../../assets/img/landing/icons/NoLimit.png';
+import withdrwal from '../../assets/img/landing/icons/withdrwal.png';
+import SmartPhone from '../../assets/img/landing/download-smart-phone.png';
+import CalculatorsIcon from '../../assets/img/landing/icons/CalculatorsIcon.png';
+import googlePlay from '../../assets/img/landing/icons/googlePlay.png';
+import contactus from '../../assets/img/landing/contact-us.jpg';
+import deposites from '../../assets/img/landing/icons/deposites.png';
+import world from '../../assets/img/landing/icons/world.png';
+import withdraw from '../../assets/img/landing/icons/withdraw.png';
+import investors from '../../assets/img/landing/icons/investors.png';
+import MATURITYbg from '../../assets/img/landing/MATURITYbg.png';
+import metaRoadmap from '../../assets/img/landing/metaRoadmap.png';
+import Header from "./components/header/Header";
+
 
 
 const Index = () => {
   
   return (
-    <Stack width={'100%'} backgroundColor={'transparent !important'}>
-      <VStack px={{ lg: 14, xl: 24, "2xl": "30em" }} background={'transparent linear-gradient(180deg, #11047A 0%, #09023D 100%) 0% 0% no-repeat padding-box'} width={'100%'}>
-      
-      <Header/>
 
-      <HeroSection/>
+    <>
+    <Header/>
+    <Stack spacing={0} >
+    {/* Hero Section */}
+    <VStack pt={'16'} px={'32'} bgColor={'#160847'} spacing={'0'} color={'white'}>
+        <Heading fontSize={'5.625rem'} fontWeight={'lighter'} fontFamily={'system-ui'}>TAKE YOUR</Heading>
+        <Heading color={'#f50'} py={'5'} fontSize={'5.625rem'} fontWeight={'700'} fontFamily={'system-ui'}>INVEST STARTEGY</Heading>
+        <Heading fontSize={'6.625rem'} fontWeight={'400'} fontFamily={'system-ui'}>TO THE NEXT LEVEL</Heading>
+        <Heading pb={'10'} pt={'5'} size={'md'} fontWeight={'400'} fontSize={'1.75rem'} color={'#e4e2e2'}>A Profitable platform for high-margin investment</Heading>
+        <Button
+            borderWidth={'2px'}
+            borderColor={'#f50'}
+            borderRadius={'3xl'}
+            px={'3.188rem'}
+            py={'1.5rem'}
+            bgGradient='linear(to-r, #750075, #e40015)'
+            
+        >
+            GET STARTED NOW!
+        </Button>
+        <Stack direction={['row', 'row']} pt={'24'} pb={'10'} justifyContent={'space-between'} w={'full'}>
+            <VStack>
+                <Image src={deposites} />
+                {/* <i class="ren-reguser"></i> */}
+                <Heading>500900</Heading>
+                <Text color={'#e15218'} fontSize={'1.125rem'}>TOTAL $ DEPOSITS</Text>
+            </VStack>
+            <Divider className='Divider_vertical' borderColor={'white'} h={'24'} orientation='vertical' />
+            <VStack>
+                <Image src={world} />
+                {/* <i class="ren-web"></i> */}
+                <Heading>178</Heading>
+                <Text color={'#e15218'} fontSize={'1.125rem'}>Countries  supported</Text>
+            </VStack>
+            <Divider className='Divider_vertical' borderColor={'white'} h={'24'} orientation='vertical' />
+            <VStack>
+                <Image src={withdraw} />
+                {/* <i class="ren-withdraw"></i> */}
+                <Heading>47093</Heading>
+                <Text color={'#e15218'} fontSize={'1.125rem'}>Total $ Withdraw</Text>
+            </VStack>
+            <Divider className='Divider_vertical' borderColor={'white'} h={'24'} orientation='vertical' />
+            <VStack>
+                <Image src={investors} />
+                {/* <i class="ren-people"></i> */}
+                <Heading>3135</Heading>
+                <Text color={'#e15218'} fontSize={'1.125rem'}>Active investors daily</Text>
+            </VStack>
+        </Stack>
+    </VStack>
+    {/* Hero Section */}
+    <HStack w={'full'} py={'10'} px={'32'} bgColor={'#313a87'} spacing={'0'} color={'white'}>
+        {/* <i class="ren-calculator"></i> */}
+        <Image src={calclogo} pr={'10'} />
+        <VStack flex={'1'} alignItems={'flex-start'}>
+            <Text>Enter Investment Amount</Text>
+            <Input placeholder={'$500'} bgColor={'#272e71'} borderColor={'#8389b7'} borderWidth={'1px'} borderRadius={'full'} py={'7'} />
+        </VStack>
+        <HStack flex={'1'} alignItems={'center'} justifyContent={'space-between'} pl={'20'}>
+            <VStack textAlign={'center'}>
+                <span class="counter calculator-result-daily daily">0</span>
+                <Text mt={'0'} pt={'0'}>DAILY PROFIT</Text>
+            </VStack>
+            <VStack>
+                <span class="counter calculator-result-daily daily">0</span>
+                <Text mt={'0'} pt={'0'}>DAILY PROFIT</Text>
+            </VStack>
+            <VStack>
+                <span class="counter calculator-result-daily daily">0</span>
+                <Text mt={'0'} pt={'0'}>DAILY PROFIT</Text>
+            </VStack>
+        </HStack>
+    </HStack>
+    {/* 2nd section End */}
+    <HStack color={'#000000'} spacing={'0'} pl={'32'} py={'10'} background={'white'} alignItems={'flex-start'}>
+        <VStack flex={'1'} alignItems={'flex-start'}>
+            <HStack>
+                <Text color={'#1d193b'} fontSize={'1.5rem'} fontWeight={'600'}>WELCOME TO </Text>
+                <Text color={'#ff5500'} fontSize={'1.5rem'} fontWeight={'600'}>THE FIRSTCHOICE</Text>
+            </HStack>
+            <h2 class="about-subtitle">A few words About Us</h2>
+            <Text>
+                We exist to give Investors like you – who see opportunities where others don’t – earn profit from thousands of financial markets.
+            </Text>
+            <Text>
+                We are a team of expert and experienced traders. In contrast to a single-source investment model, we diversify investments in multiple sources of income. Our expert traders and trusted Bots have proven strategies of 100% risk-free trades. Your success is important to us. So we’re on hand to help you achieve your profit goals, right from the moment you join. We distribute investment in:
+            </Text>
+            <VStack px={'10'} py={'5'} alignItems={'flex-start'}>
+                <Text>1. Gold & Stocks trading.</Text>
+                <Text>2. Forex Trading</Text>
+                <Text>3. Crypto trading </Text>
+            </VStack>
+            <Text>
+                The First Choice brand is authorized and regulated in the financial hub of United Kingdom. If you want to give us feedback please send an email at info@thefirstchoice.com.
+            </Text>
+            <Flex flexWrap={'wrap'} justifyContent={'space-between'} w={'full'} pt={'20'}>
+                <VStack flex={'1'}>
+                    {/* <Image src={calclogo} borderRadius={'full'} objectFit={'contain'} /> */}
+                    <Box className='' borderColor={'#dcd5f7'} borderWidth={'1.5px'} p={'2'} borderRadius={'full'}>
+                        <Circle size='70px' className={'icon-box'} color='white'>
+                            {/* <PhoneIcon /> */}
+                            <i class="fa-solid fa-chart-line"></i>
+                        </Circle>
+                    </Box>
 
-      <Features/>
+                    <Text color={'#323639'} fontSize={'1.25rem'} fontWeight={'600'}>EXPERT TRADERS</Text>
+                </VStack>
+                <VStack flex={'1'}>
+                    <Box className='' borderColor={'#dcd5f7'} borderWidth={'1.5px'} p={'2'} borderRadius={'full'}>
+                        <Circle size='70px' className={'bg-ex'} color='white'>
+                            {/* <PhoneIcon /> */}
+                            <i class="fa-solid fa-chart-line"></i>
+                        </Circle>
+                    </Box>
+                    <Text color={'#323639'} fontSize={'1.25rem'} fontWeight={'600'}>24/7 WITHDRAWALS</Text>
+                </VStack>
+                <VStack flex={'1'}>
+                    <Box className='' borderColor={'#dcd5f7'} borderWidth={'1.5px'} p={'2'} borderRadius={'full'}>
+                        <Circle size='70px' className={'bg-security'} color='white'>
+                            {/* <PhoneIcon /> */}
+                            <i class="fa-solid fa-chart-line"></i>
+                        </Circle>
+                    </Box>
+                    <Text color={'#323639'} fontSize={'1.25rem'} fontWeight={'600'}>3XRETURNS</Text>
+                </VStack>
+            </Flex>
+            <Flex flexWrap={'wrap'} justifyContent={'space-between'} w={'full'} pt={'20'}>
+                <VStack flex={'1'}>
+                    <Box className='' borderColor={'#dcd5f7'} borderWidth={'1.5px'} p={'2'} borderRadius={'full'}>
+                        <Circle size='70px' className={'bg-trans'} color='white'>
+                            {/* <PhoneIcon /> */}
+                            <i class="fa-solid fa-chart-line"></i>
+                        </Circle>
+                    </Box>
+                    <Text color={'#323639'} fontSize={'1.25rem'} fontWeight={'600'}>EXPERT TRADERS</Text>
+                </VStack>
+                <VStack flex={'1'}>
+                    <Box className='' borderColor={'#dcd5f7'} borderWidth={'1.5px'} p={'2'} borderRadius={'full'}>
+                        <Circle size='70px' className={'bg-simple'} color='white'>
+                            {/* <PhoneIcon /> */}
+                            <i class="fa-solid fa-chart-line"></i>
+                        </Circle>
+                    </Box>
+                    <Text color={'#323639'} fontSize={'1.25rem'} fontWeight={'600'}>24/7 WITHDRAWALS</Text>
+                </VStack>
+                <VStack flex={'1'}>
+                    <Box className='' borderColor={'#dcd5f7'} borderWidth={'1.5px'} p={'2'} borderRadius={'full'}>
+                        <Circle size='70px' className={'bg-com'} color='white'>
+                            {/* <PhoneIcon /> */}
+                            <i class="fa-solid fa-chart-line"></i>
+                        </Circle>
+                    </Box>
+                    <Text color={'#323639'} fontSize={'1.25rem'} fontWeight={'600'}>3XRETURNS</Text>
+                </VStack>
+            </Flex>
+        </VStack>
+        <VStack flex={'1'}>
+            <Image src={METAVEST} w={'full'} h={'auto'} />
+        </VStack>
+    </HStack>
+    {/* advantage-section  */}
+    <VStack className="advantage-section" h={'150vh'} bgRepeat={'no-repeat'} bgSize={'cover'} position={'relative'} alignItems={'flex-start'} py={'10'} px={'32'}>
+        <Heading color={'#fb9516'} fontSize={'30px'}>MATURITY OF ACCOUNT</Heading>
+        <Text>Account Matures when inome received is 3-times of capital investment</Text>
+        <Image src={MATURITYbg} />
+        <Text>Note: at maturity, the account will be inactive for income only, MetaVest ecosystem transaction will remain active</Text>
+        <VStack pt={'20'} alignItems={'flex-starts'}>
+            <Heading color={'#fb9516'} fontSize={'30px'}>THE FIRSTCHOICE ROADMAP OF SUCCESS</Heading>
+            <Text>Success start with proper plan</Text>
+            <Image src={metaRoadmap} w={'full'} h={'full'} />
+        </VStack>
+    </VStack>
+    {/* advantage-section  */}
 
-      <AboutUs/>
-      </VStack>
-    </Stack>
+    {/* Money More Smartly */}
+    <VStack bgImage={MoneyMore} bgRepeat={'no-repeat'} bgSize={'cover'} position={'relative'} h={'120vh'} color={'#1d193b'}>
+        <VStack h={'full'} className='overlay' position={'relative'}>
+            <Container maxW='3xl' textAlign={'center'} pt={'20'}>
+                <Text color={'#1d193b'} fontSize={'1.5rem'} fontWeight={'600'}>How You Can Invest Your</Text>
+                <h2 class="invest-subtitle">Money More Smartly</h2>
+                <Text fontSize={'1.125rem'}>It’s a simple way to start invest.You don’t need a deep wallet to start behoof. Pick an amount you can afford, and build your behoof over time.</Text>
+            </Container>
+            <HStack w={'full'}>
+                <VStack position={'absolute'} className="mony_box" bottom={'28'} left={'-14'}>
+                    <Box className='back-side'>
+                        <Image src={FIRSTSTEP} boxSizing={'130px'} />
+                    </Box>
+                    <Text color={'#1d193b'} fontWeight={'300'} fontSize={'.875rem'}>FIRST STEP <ArrowForwardIcon /> </Text>
+                    <Text fontSize={'1.25rem'} color={'#e15218'} fontWeight={'600'}>SIGN UP</Text>
+                </VStack>
+                <VStack position={'absolute'} className="mony_box" bottom={'40'} left={'80'}>
+                    <Box className='back-side'>
+                        <Image src={FIRSTSTEP} boxSizing={'130px'} />
+                    </Box>
+                    <Text color={'#1d193b'} fontWeight={'300'} fontSize={'.875rem'}>FIRST STEP <ArrowForwardIcon /> </Text>
+                    <Text fontSize={'1.25rem'} color={'#e15218'} fontWeight={'600'}>SIGN UP</Text>
+                </VStack>
+                <VStack position={'absolute'} className="mony_box" bottom={'20'} right={'-14'}>
+                    <Box className='back-side'>
+                        <Image src={FIRSTSTEP} boxSizing={'130px'} />
+                    </Box>
+                    <Text color={'#1d193b'} fontWeight={'300'} fontSize={'.875rem'}>FIRST STEP <ArrowForwardIcon /> </Text>
+                    <Text fontSize={'1.25rem'} color={'#e15218'} fontWeight={'600'}>SIGN UP</Text>
+                </VStack>
+            </HStack>
+        </VStack>
+    </VStack>
+    {/* Money More Smartly */}
+
+    {/* ADVANTAGE */}
+    <VStack px={'32'} className='advantage-section' bgImage={advantageBg} padding={'6.938rem 0 6.938rem'} bgRepeat={'no-repeat'} bgSize={'cover'} position={'relative'} h={'70vh'}>
+        <Heading>Our Biggest</Heading>
+        <h2 class="invest-subtitle">ADVANTAGE</h2>
+        <HStack px={'32'} w={'full'} justifyContent={'space-between'}>
+            <VStack>
+                <Image src={TEAM} />
+                <Text fontSize={'1.5rem'} fontWeight={'500'}>PROFESSIONAL TEAM</Text>
+            </VStack>
+            <VStack>
+                <Image src={XRETURNS} />
+                <Text fontSize={'1.5rem'} fontWeight={'500'}>3XRETURNS</Text>
+            </VStack>
+            <VStack>
+                <Image src={comp} />
+                <Text fontSize={'1.5rem'} fontWeight={'500'}>100% RISK FREE PLAN</Text>
+            </VStack>
+        </HStack>
+    </VStack>
+    {/* ADVANTAGE */}
+
+    {/* AN AFFILIATE PARTNER */}
+
+    <VStack color={'#1d193b'} px={'32'} background={'white'}>
+        <Container maxW='3xl' textAlign={'center'} pt={'20'}>
+            <Text color={'#1d193b'} fontSize={'1.5rem'} fontWeight={'600'}>What You’ll Get As</Text>
+            <h2 class="invest-subtitle">AN AFFILIATE PARTNER</h2>
+            <Text fontSize={'1.125rem'}>
+                We give you the opportunity to earn money by recommending our Plan to others. Create posts on online forums and social networks. Remember to use the referral link. Build your structure and receive a commission from ten levels whenever someone earns a profit in your downline. Earnings from the affiliate program are immediately available in the account balance. You can invest or withdraw funds at any time.
+            </Text>
+            <Button
+                borderWidth={'2px'}
+                borderColor={'#f50'}
+                borderRadius={'3xl'}
+                px={'2.188rem'}
+                py={'1.3rem'}
+                color={'white'}
+                my={'10'}
+                bgGradient='linear(to-r, #750075, #e40015)'
+            >I WANT TO JOIN</Button>
+        </Container>
+        <HStack boxShadow={'0 0.688rem 1.375rem 0 #23232314'} w={'full'} px={'3'} pb={'5'}>
+            <Image src={referralImg} />
+            <VStack alignItems={'flex-start'} w={'full'} pl={'10'}>
+                <Text color={'#f50'} fontSize={'1.5rem'}>REFERRAL COMMISSION AND</Text>
+                <Heading fontSize={'3.125rem'}>MEMBERSHIP LEVEL</Heading>
+                <Text>
+                    Refferal Commmission and Membership Levels are of 10 levels as below
+                </Text>
+                {/* <Image sc={membershipLevel} w={'full'} h={'full'} /> */}
+                <HStack justifyContent={'space-between'} w={'full'}>
+                    <VStack spacing={'0'}>
+                        <HStack border={'1px'} borderColor={'#d6d7d7'} px={'5'} py={'2'} alignItems={'center'}>
+                            <i class="fa-solid fa-user icon__"></i>
+                            <VStack>
+                                <span class="percentage">10%</span>
+                                <Text pt={'0'} mt={'0'}>DIRECT <br /> REFERRAL</Text>
+                            </VStack>
+                        </HStack>
+                        <HStack border={'1px'} borderColor={'#d6d7d7'} px={'5'} py={'2'} alignItems={'center'}>
+                            <i class="fa-solid fa-user icon__"></i>
+                            <VStack>
+                                <span class="percentage">10%</span>
+                                <Text pt={'0'} mt={'0'}>DIRECT <br /> REFERRAL</Text>
+                            </VStack>
+                        </HStack>
+                    </VStack>
+                    <VStack spacing={'0'}>
+                        <HStack border={'1px'} borderColor={'#d6d7d7'} px={'5'} py={'2'} alignItems={'center'}>
+                            <i class="fa-solid fa-user icon__"></i>
+                            <VStack>
+                                <span class="percentage">10%</span>
+                                <Text pt={'0'} mt={'0'}>DIRECT <br /> REFERRAL</Text>
+                            </VStack>
+                        </HStack>
+                        <HStack border={'1px'} borderColor={'#d6d7d7'} px={'5'} py={'2'} alignItems={'center'}>
+                            <i class="fa-solid fa-user icon__"></i>
+                            <VStack>
+                                <span class="percentage">10%</span>
+                                <Text pt={'0'} mt={'0'}>DIRECT <br /> REFERRAL</Text>
+                            </VStack>
+                        </HStack>
+                    </VStack>
+                    <VStack spacing={'0'}>
+                        <HStack border={'1px'} borderColor={'#d6d7d7'} px={'5'} py={'2'} alignItems={'center'}>
+                            <i class="fa-solid fa-user icon__"></i>
+                            <VStack>
+                                <span class="percentage">10%</span>
+                                <Text pt={'0'} mt={'0'}>DIRECT <br /> REFERRAL</Text>
+                            </VStack>
+                        </HStack>
+                        <HStack border={'1px'} borderColor={'#d6d7d7'} px={'5'} py={'2'} alignItems={'center'}>
+                            <i class="fa-solid fa-user icon__"></i>
+                            <VStack>
+                                <span class="percentage">10%</span>
+                                <Text pt={'0'} mt={'0'}>DIRECT <br /> REFERRAL</Text>
+                            </VStack>
+                        </HStack>
+                    </VStack>
+                    <VStack spacing={'0'}>
+                        <HStack border={'1px'} borderColor={'#d6d7d7'} px={'5'} py={'2'} alignItems={'center'}>
+                            <i class="fa-solid fa-user icon__"></i>
+                            <VStack>
+                                <span class="percentage">10%</span>
+                                <Text pt={'0'} mt={'0'}>DIRECT <br /> REFERRAL</Text>
+                            </VStack>
+                        </HStack>
+                        <HStack border={'1px'} borderColor={'#d6d7d7'} px={'5'} py={'2'} alignItems={'center'}>
+                            <i class="fa-solid fa-user icon__"></i>
+                            <VStack>
+                                <span class="percentage">10%</span>
+                                <Text pt={'0'} mt={'0'}>DIRECT <br /> REFERRAL</Text>
+                            </VStack>
+                        </HStack>
+                    </VStack>
+                    <VStack spacing={'0'}>
+                        <HStack border={'1px'} borderColor={'#d6d7d7'} px={'5'} py={'2'} alignItems={'center'}>
+                            <i class="fa-solid fa-user icon__"></i>
+                            <VStack>
+                                <span class="percentage">10%</span>
+                                <Text pt={'0'} mt={'0'}>DIRECT <br /> REFERRAL</Text>
+                            </VStack>
+                        </HStack>
+                        <HStack border={'1px'} borderColor={'#d6d7d7'} px={'5'} py={'2'} alignItems={'center'}>
+                            <i class="fa-solid fa-user icon__"></i>
+                            <VStack>
+                                <span class="percentage">10%</span>
+                                <Text pt={'0'} mt={'0'}>DIRECT <br /> REFERRAL</Text>
+                            </VStack>
+                        </HStack>
+                    </VStack>
+                </HStack>
+            </VStack>
+        </HStack>
+    </VStack>
+
+    {/* AN AFFILIATE PARTNER */}
+
+    {/* Convenient Money */}
+    <VStack px={'28'} bg={'white'}>
+        <Container maxW='3xl' textAlign={'center'} pt={'20'}>
+            <Text color={'#1d193b'} fontSize={'1.5rem'} fontWeight={'600'}>Convenient Money</Text>
+            <h2 class="invest-subtitle">DEPOSIT & WITHDRAWAL</h2>
+            <Text fontSize={'1.125rem'} color={'#3F3C57'}>Depositing or withdrawing money is simple. We only accept USDT payments to ensure that you pay minimum transaction fees all over the world and can withdraw cash at any time.</Text>
+        </Container>
+        <HStack color={'#1d193b'} w={'full'} justifyContent={'space-between'}>
+            <VStack flex={'1'} alignItems={'flex-start'}>
+                <Image src={Convenient} boxSize={'450px'} />
+            </VStack>
+            <VStack flex={'1'}>
+                <HStack borderColor={'#ddd'} borderWidth={'1px'} w={'full'} py={'10'} px={'5'}>
+                    <Image src={NoLimit} />
+                    <VStack textAlign={'left'} alignItems={'flex-start'}>
+                        <Text fontSize={'1.75rem'} fontWeight={'600'}>NO LIMIT</Text>
+                        <Text>Unlimited maximum withdrawal amount</Text>
+                    </VStack>
+                </HStack>
+                <HStack borderColor={'#ddd'} borderWidth={'1px'} w={'full'} py={'10'} px={'5'}>
+                    <Image src={withdrwal} />
+                    <VStack textAlign={'left'} alignItems={'flex-start'}>
+                        <Text fontSize={'1.75rem'} fontWeight={'600'}>WITHDRAWAL IN 24 /7</Text>
+                        <Text>Deposit – instantaneous</Text>
+                    </VStack>
+                </HStack>
+            </VStack>
+        </HStack>
+    </VStack>
+    {/* Convenient Money */}
+
+    {/* OUR SMART APP */}
+
+    <HStack color={'#1d193b'} w={'full'} bg={'white'}>
+        <VStack flex={'1'} alignItems={'flex-start'} pl={'32'}>
+            <Text fontSize={'1.5rem'} fontWeight={'600'}>Learn, Plan, Invest in our app </Text>
+            <h2 class="invest-subtitle">OUR SMART APP</h2>
+            <Text>Our application is a set of tools designed to facilitate making money.</Text>
+            <HStack>
+                <Image src={CalculatorsIcon} />
+                <Text fontSize={'1.25rem'}>Calculators to plan your investments</Text>
+            </HStack>
+            <HStack>
+                <Image src={CalculatorsIcon} />
+                <Text fontSize={'1.25rem'}>100% paperless process to invest in the best funds</Text>
+            </HStack>
+            <HStack>
+                <Image src={CalculatorsIcon} />
+                <Text fontSize={'1.25rem'}>Dashboard to track your progress</Text>
+            </HStack>
+            <HStack>
+                <Image src={googlePlay} />
+            </HStack>
+        </VStack>
+        <VStack alignItems={'flex-end'} flex={'1'}>
+            <Image src={SmartPhone} w={'full'} />
+        </VStack>
+    </HStack>
+
+    {/* OUR SMART APP */}
+
+    {/* Got Any Questions */}
+
+    <VStack color={'#1d193b'} w={'full'} px={'32'} bg={'white'}>
+        <Container maxW='3xl' textAlign={'center'} pt={'20'}>
+            <Text color={'#1d193b'} fontSize={'1.5rem'} fontWeight={'600'}>Got Any Questions</Text>
+            <h2 class="invest-subtitle">WE'VE GOT ANSWERS</h2>
+        </Container>
+        <Button
+            borderWidth={'2px'}
+            borderColor={'#f50'}
+            borderRadius={'3xl'}
+            px={'2.188rem'}
+            py={'1.3rem'}
+            color={'white'}
+            my={'10'}
+            bgGradient='linear(to-r, #750075, #e40015)'
+        >BASIC QUESTION
+        </Button>
+        <Accordion defaultIndex={[0]} allowMultiple w={'full'}>
+            <AccordionItem my={'5'} borderTop={'0px'} boxShadow={'0 0 1.25rem 0 rgb(72 88 238 / 20%)'}>
+                <h2>
+                    <AccordionButton borderBottom={'2px'} borderColor={'#00000020'} padding={'1.5rem 1.25rem'} fontWeight={'600'} fontSize={'1.2rem'}>
+                        <Box flex='1' textAlign='left'>
+                            What is the main advantage of opening an account in TheFirstchoice?
+                        </Box>
+                        <AccordionIcon />
+                    </AccordionButton>
+                </h2>
+                <AccordionPanel pb={4} fontSize={'1rem'}>
+                TheFirstchoice is providing you with an opportunity to earn 3-times of whatever you invest. You can speed up your earning by recommending us to your friends and family. You can work from home and can have a lifetime profit.
+                </AccordionPanel>
+            </AccordionItem>
+
+            <AccordionItem my={'5'} boxShadow={'0 0 1.25rem 0 rgb(72 88 238 / 20%)'}>
+                <h2>
+                    <AccordionButton borderBottom={'2px'} borderColor={'#00000020'} padding={'1.5rem 1.25rem'} fontWeight={'600'} fontSize={'1.2rem'}>
+                        <Box flex='1' textAlign='left'>
+                            Is it free to create an Account?
+                        </Box>
+                        <AccordionIcon />
+                    </AccordionButton>
+                </h2>
+                <AccordionPanel pb={4} fontSize={'1rem'}>
+                    No, there is only $20 life time registration fee.
+                </AccordionPanel>
+            </AccordionItem>
+        </Accordion>
+    </VStack>
+
+    {/* Got Any Questions */}
+
+
+    {/* signup-section */}
+    <VStack px={'32'} className='advantage-section' bgImage={signupBg} padding={'6.938rem 0'} bgRepeat={'no-repeat'} bgSize={'cover'} bgPosition={'center'} position={'relative'} h={'60vh'} mb={'10'}>
+        <HStack w={'full'} px={'32'}>
+            <VStack flex={'1'} alignItems={'flex-start'}>
+                <Text fontSize={'1.5rem'}>CREATE YOUR PERSONAL ACCOUNT</Text>
+                <h2 class="invest-subtitle">GET STARTED NOW</h2>
+                <Text fontSize={'1.125rem'}>
+                    Get Started Now,Create your personal account as a first step to become a sucessfull investor.Are you ready to start earning with us?
+                </Text>
+            </VStack>
+            <VStack flex={'1'} alignItems={'flex-end'}>
+                <Button
+                    className='sign_up_btn'
+                // borderColor={'#f50'}
+                // borderWidth={'2px'}
+                // bg={'linear-gradient(90deg,#e45b2d,#f07921 33%,#fc9715'}
+
+                >SIGNUP NOW <ArrowForwardIcon /> </Button>
+            </VStack>
+        </HStack>
+    </VStack>
+
+    {/* signup-section */}
+
+    {/* Contact Us */}
+
+    <VStack color={'#1d193b'} px={'32'} py={'20'} w={'full'} background={'white'}>
+        <Container maxW='3xl' textAlign={'center'}>
+            <Text fontSize={'1.5rem'}>Contact Us</Text>
+            <h2 class="invest-subtitle">GET STARTED NOW</h2>
+            <Text fontSize={'17px'}>
+                Please feel free to contact us through our support center. Simply choose the appropriate support options to send us
+                your questions, concerns and/or feedback.Our customer service team is ready to overcome any
+                issues that might occur.
+            </Text>
+        </Container>
+        <HStack justifyContent={'space-between'} h={'full'} w={'full'} pt={'10'}>
+            <VStack flex={'1'} alignItems={'flex-start'}>
+                <Image src={contactus} />
+            </VStack>
+            <VStack flex={'1'} alignItems={'center'}>
+                <VStack
+                    w={'80%'}
+                    px={'1.875rem'}
+                    py={'2.125rem'}
+                    textAlign={'left'}
+                    borderRadius={'6px'}
+                    alignItems={'flex-start'}
+                    boxShadow={'0 0.625rem 0.938rem 0 rgb(59 55 188 / 50%)'}
+                >
+                    <Text color={'#1d193b'} fontWeight={'600'} fontSize={'1.5rem'} textAlign={'left'}>Send Us a Massage</Text>
+                    <FormControl pb={'5'}>
+                        <Input placeholder='Name *' pl={'0'} borderTop={'0px'} borderRight={'0px'} borderLeft={'0px'} borderRadius={'0'} />
+                    </FormControl>
+                    <FormControl pb={'5'} mb={'5'}>
+                        <Input placeholder='Email *' pl={'0'} borderTop={'0px'} borderRight={'0px'} borderLeft={'0px'} borderRadius={'0'} />
+                    </FormControl>
+                    <FormControl>
+                        <Textarea placeholder='Message *' pl={'0'} borderTop={'0px'} borderRight={'0px'} borderLeft={'0px'} borderRadius={'0'}></Textarea>
+                    </FormControl>
+                    <Button className='contact-btn'>Submit Now</Button>
+                </VStack>
+            </VStack>
+        </HStack>
+    </VStack>
+
+    {/* Contact Us */}
+
+    <VStack className='footer-content' >
+        <Container maxW='3xl' textAlign={'center'} pb={'5'}>
+            <Text fontSize={'1.5rem'}>Subscribe to TheFirstchoice</Text>
+            <h2 class="invest-subtitle">TO GET EXCLUSIVE BENEFITS</h2>
+        </Container>
+        <HStack w={'full'} pb={'32'}>
+            <Input type='email' color={'#a680e5'} _placeholder={{ color: '#a680e5' }} placeholder='Your Name' py={'5'} borderRadius={'full'} borderColor={'#a680e5'} h={'16'} flex={'1.3'} mr={'5'} />
+            <Input type='email' color={'#a680e5'} _placeholder={{ color: '#a680e5' }} placeholder='Your Name' py={'5'} borderRadius={'full'} borderColor={'#a680e5'} h={'16'} flex={'1.5'} mr={'10'} />
+            <Button className='subscribe-btn' px={'16'} h={'16'}>SUBSCRIBE</Button>
+        </HStack>
+        <HStack justifyContent={'space-between'} pt={'5'} borderColor={'#a798ed'} borderWidth={'1px'} borderBottom={'0px'} borderRight={'0px'} borderLeft={'0'} w={'full'}>
+            <Text>2022 © All Rights Reserved</Text>
+            <HStack>
+                <Text px={'5'}>PRIVACY & POLICY</Text>
+                <Text px={'5'}>TERM OF SERVICE</Text>
+                <Text px={'5'}>AFFILATE</Text>
+            </HStack>
+        </HStack>
+    </VStack>
+</Stack>
+</>
   );
 };
 

@@ -1,0 +1,223 @@
+body{
+    /* clip-path: polygon(0 0, 79% 0, 33% 100%, 0% 100%); */
+    /* background-color: #160847 !important; */
+    color: white !important;
+    /* background: #1E1E1E; */
+    /* height: 100vh; */
+}
+
+.counter {
+    background: #880065;
+    background: linear-gradient(90deg,#880065,#d70021);
+    color: transparent;
+    -webkit-background-clip: text;
+    font-weight: 600;
+    font-size: 2.5rem;
+    /* font-family: Open Sans; */
+}
+
+.about-subtitle {
+    /* font-family: Raleway; */
+    font-weight: 700;
+    font-size: 3.125rem;
+    text-transform: uppercase;
+    line-height: 1.4;
+    background: #880065;
+    background: linear-gradient(90deg,#880065,#d70021);
+    color: transparent;
+    -webkit-background-clip: text;
+    display: inline-block;
+    margin-bottom: 0.938rem;
+}
+
+.advantage-section:after {
+    background-color: #2b108e;
+    opacity: .8;
+    position: absolute;
+    content: "";
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+
+
+
+/* .invest-section {
+    background: url(../src/assets/images/MoneyMore.jpg) 50% no-repeat;
+    background-size: cover;
+} */
+
+.invest-section .overlay {
+    padding: 6.188rem 0;
+    margin-bottom: 0rem!important;
+}
+
+.invest-subtitle {
+    /* font-family: Raleway; */
+    font-weight: 700;
+    font-size: 3.125rem;
+    text-transform: uppercase;
+    line-height: 1.4;
+    background: #880065;
+    background: linear-gradient(90deg,#880065,#d70021);
+    color: transparent;
+    -webkit-background-clip: text;
+    display: inline-block;
+    margin-bottom: 0.313rem;
+}
+
+
+
+
+.back-side {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 8.125rem;
+    height: 8.125rem;
+    border-radius: 50%;
+    text-align: center;
+    margin-bottom: 1.438rem;
+    background-color: #fff;
+    box-shadow: 0 0.313rem 0.625rem 0 rgb(150 148 148 / 50%);
+    /* -webkit-transform: rotateY(180deg); */
+    /* transform: rotateY(180deg); */
+    /* -webkit-backface-visibility: hidden; */
+    /* backface-visibility: hidden; */
+}
+
+
+
+
+.advantage-section {
+    
+    background: linear-gradient(45deg, #2b108e, transparent), url(./advantage-bg.jpg);
+    /* opacity: .8; */
+    position: absolute;
+    content: "";
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+.advantage-section:after {
+    
+    background-color: #2b108e;
+    opacity: .8;
+    position: absolute;
+    content: "";
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+
+
+.sign_up_btn{
+    position: relative;
+    /* font-family: Open Sans; */
+    font-size: 1rem !important;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #fff;
+    border-radius: 1.875rem !important;
+    padding: 25px 35px !important;
+    background-image: linear-gradient(90deg,#e45b2d,#f07921 33%,#fc9715) !important;
+    background-image: -ms-linear-gradient(90deg,#e45b2d 0,#f07921 33%,#fc9715 100%) !important;
+    box-shadow: 0 0.313rem 0.313rem 0 rgb(228 91 45 / 40%);
+    border: 0.125rem solid #f50;
+    transition: all .3s ease-in;
+}
+
+.contact-btn {
+    display: inline-block;
+    padding: 1.5rem 2.063rem !important;
+    margin-top: 1.25rem !important;
+    color: #fff !important;
+    font-weight: 700;
+    font-size: .875rem !important;
+    text-transform: uppercase;
+    border-radius: 1.563rem !important;
+    background-image: linear-gradient(4deg,#ae0ee9,#2e19a7) !important;
+    background-image: -ms-linear-gradient(4deg,#ae0ee9 0,#2e19a7 100%) !important;
+    box-shadow: 0 0.313rem 0.938rem 0 rgb(21 10 82 / 50%) !important;
+    border: 0.125rem solid #f50 !important;
+    transition: all .3s ease-in !important;
+}
+
+
+
+.footer-content {
+    background-image: linear-gradient(0deg,#7b19cb,#6f1ccf,#621fd3,#5123d7,#3b26db) !important;
+    padding: 4rem 8rem 2rem !important;
+}
+
+
+.subscribe-btn {
+    outline: none;
+    text-decoration: none;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #fff;
+    border-radius: 1.875rem !important;
+    /* padding: 1.5rem 3.5rem !important; */
+    background-image: linear-gradient(90deg,#0184ff 1%,#01abff) !important;
+    background-image: -ms-linear-gradient(90deg,#0184ff 1%,#01abff 100%) !important;
+    box-shadow: 0 0.313rem 0.313rem 0 rgb(1 132 255 / 40%) !important;
+    float: right;
+    margin: 0.5rem 0.625rem 0.5rem 4.5rem !important;
+    border: 0.125rem solid #f50 !important;
+    transition: all .3s ease-in;
+}
+
+.percentage {
+    font-size: 2.125rem;
+    line-height: 1.2;
+    background: #e40015;
+    background: linear-gradient(190deg,#e40015,#750075);
+    color: transparent;
+    -webkit-background-clip: text;
+}
+
+.icon__{
+    color: #5421d5;
+    font-size: 40px;
+}
+
+
+
+.icon-box {
+    background-image: linear-gradient(90deg,#3b26db 1%,#7b19cb);
+    box-shadow: 0 0.313rem 0.313rem 0 rgb(59 38 219 / 40%);
+}
+
+.bg-ex {
+    background-image: linear-gradient(90deg,#0184ff 1%,#01abff);
+    box-shadow: 0 0.313rem 0.313rem 0 rgb(1 132 255 / 40%);
+}
+
+.bg-security{
+    background-image: linear-gradient(90deg,#e45b2d,#f07921 33%,#fc9715);
+    box-shadow: 0 0.313rem 0.313rem 0 rgb(228 91 45 / 40%);
+}
+
+.bg-trans {
+    background-image: linear-gradient(135deg,#f5317f,#ff7c6e);
+    box-shadow: 0 0.313rem 0.938rem 0 rgb(246 59 125 / 40%);
+}
+
+.bg-simple  {
+    background-image: linear-gradient(-46deg,#7f30fe,#58a4fc);
+    box-shadow: 0 0.313rem 0.938rem 0 rgb(59 38 219 / 40%);
+}
+
+.bg-com {
+    background-image: linear-gradient(135deg,#b122e6,#ff63de);
+    box-shadow: 0 0.313rem 0.938rem 0 rgb(246 59 125 / 40%);
+}
