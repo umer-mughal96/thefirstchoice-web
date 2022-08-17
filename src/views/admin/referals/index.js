@@ -27,13 +27,6 @@ const Referals = () => {
 	const textColorSecondary = "gray.400";
 	const bg = useColorModeValue("#F4F7FE", "navy.700");
 	const {referals} = useSelector(s => s.User);
-	// const dispatch = useDispatch();
-	// const location = useLocation();
-	// const toast = useToast();
-
-	// useEffect(()=>{
-	//   dispatch(getAllReferals(toast))
-	// },[])
 	return (
 		<Stack pt={{base: "180px", md: "80px", xl: "80px"}} spacing={10}>
 			<Card
@@ -104,19 +97,32 @@ const Referals = () => {
           </HStack> */}
 				</VStack>
 			</Card>
-
+			<VStack width="100%" alignItems={'flex-start'} spacing={1}>
+				<Heading fontSize={"1.3rem"} fontWeight={"600"}>
+					Direct
+				</Heading>
+				<Text fontSize={"0.875rem"} fontWeight={"500"} color={'#A4ADC7'}>
+					Total: {referals?.referrals?.direct.length} affiliates
+				</Text>
+				<HStack width={"100%"}>
+					<ReferalsTable
+						columnsData={referalTableData}
+						tableData={referals?.referrals?.direct}
+					/>
+				</HStack>
+			</VStack>
 
 			<VStack width="100%" alignItems={'flex-start'} spacing={1}>
 				<Heading fontSize={"1.3rem"} fontWeight={"600"}>
 					Level 1
 				</Heading>
 				<Text fontSize={"0.875rem"} fontWeight={"500"} color={'#A4ADC7'}>
-					Total: 121 affiliates
+					Total: {referals?.referrals?.lv1.length} affiliates
 				</Text>
 				<HStack width={"100%"}>
 					<ReferalsTable
 						columnsData={referalTableData}
-						tableData={tableDataComplex.referalsDetails}
+						tableData={referals?.referrals?.lv1}
 					/>
 				</HStack>
 			</VStack>

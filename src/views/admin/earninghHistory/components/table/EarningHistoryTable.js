@@ -24,6 +24,7 @@ import {
   
   // Assets
   import {MdCheckCircle, MdCancel, MdOutlineError} from "react-icons/md";
+import Moment from "components/moment";
   const EarningHistoryTable
 
    = (props) => {
@@ -113,7 +114,7 @@ import {
                                       else if (cell.column.Header === "DATE") {
                                         data = (
                                             <Text color={textColor} fontSize='sm' fontWeight='700'>
-                                                {cell.value}
+                                                <Moment time={cell.value}/>
                                             </Text>
                                         );
                                     } else if (cell.column.Header === "AMOUNT") {
@@ -153,6 +154,12 @@ import {
                                                     {cell.value}
                                                 </Text>
                                             </Flex>
+                                        );
+                                    }else if (cell.column.Header === "LEVEL") {
+                                        data = (
+                                            <Text color={textColor} fontSize='sm' fontWeight='700'>
+                                                {cell.value}
+                                            </Text>
                                         );
                                     }
                                     return (

@@ -52,7 +52,8 @@ export default function UserReports(props) {
   const {loading, user} = useSelector(state => state.Auth)
   const { userAccount,referals } = useSelector(state => state.User)
   const [totalBalance , setTotalBalance] = useState(0)
-  const [remainingEarning, setRemainingEarning] = useState(0)
+  const [remainingEarning, setRemainingEarning] = useState(0);
+  console.log(remainingEarning);
 
 //new changes
   // const myearning = null;
@@ -69,11 +70,11 @@ export default function UserReports(props) {
   }, []);
   useEffect(() => {
 	if(userAccount?.account){
-		const membership = memberships.find((mem) => userAccount?.membership?.membershipId == mem.membershipId)
-        console.log("🚀 ~ file: index.jsx ~ line 67 ~ useEffect ~ membership", membership)
+		const membership = memberships.find((mem) => user?.membershipId == mem.membershipId)
 		setTotalBalance(+userAccount?.account?.referralEarning + +userAccount?.account?.myEarning)
 		const total = membership?.packageAmount * 5 ;
-		setRemainingEarning(+total - (+userAccount?.account?.referralEarning + +userAccount?.account?.myEarning));
+		const remaining = +userAccount?.account?.referralEarning + +userAccount?.account?.myEarning
+		setRemainingEarning(total - remaining);
 	}
   }, [userAccount?.account]);
 
