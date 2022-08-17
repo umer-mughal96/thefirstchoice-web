@@ -1,5 +1,7 @@
 // Chakra imports
-import {Box, Button, Heading, HStack, ListItem, Stack, Text, UnorderedList, useColorModeValue} from "@chakra-ui/react";
+import {Box, Button, Heading, HStack, ListItem, Stack, Text, UnorderedList, useColorModeValue, useToast} from "@chakra-ui/react";
+import {faCheck} from "@fortawesome/free-solid-svg-icons";
+import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {buyUserMembership} from "actions/user";
 // Custom components
 import Card from "components/card/Card.js";
@@ -15,6 +17,8 @@ export default function Information(props) {
 	const textColorSecondary = "gray.400";
 	const bg = useColorModeValue("white", "navy.700");
 	const {user} = useSelector(s => s.Auth);
+	const {isPackagePurchased} = useSelector(s => s.User);
+	const toast = useToast();
 
 	const dispatch = useDispatch()
 	const packageHandler = (obj) => {
@@ -97,22 +101,36 @@ export default function Information(props) {
 >>>>>>> f2994b58e94585211e65682b2b5ca87c40dff08e
           {value}
         </Text> */}
-				{user.membershipId == packages.membershipId ? <Button
+				{ user.membershipId == packages.membershipId? <><FontAwesomeIcon
+					size="xl"
+					color={"#4BB543"}
+					// onClick={() => setCopyIcon(faCheck)}
+					icon={faCheck}
+				/>
+					<Text>
+						Current Package
+					</Text>
+				</> : <Button
 					fontSize="sm"
 					variant="brand"
 					fontWeight="500"
 					w="100%"
 					h="50"
-				//   onClick={() =>packageHandler(packages)}
-				>
-					Purchased
-				</Button> : <Button
-					fontSize="sm"
-					variant="brand"
-					fontWeight="500"
-					w="100%"
-					h="50"
-					onClick={() => packageHandler(packages)}
+					onClick={() => {
+						if (user?.membershipId > 0 && user?.membershipId < 10 || isPackagePurchased) {
+							toast({
+								title: 'Membership',
+								description: 'You have already one membership!',
+								status: 'error',
+								duration: 6000,
+								isClosable: true,
+								position: 'top'
+							})
+						} else {
+
+							packageHandler(packages)
+						}
+					}}
 				>
 					Upgrade
 				</Button>

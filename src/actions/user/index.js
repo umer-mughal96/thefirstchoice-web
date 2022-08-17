@@ -139,14 +139,6 @@ export const getUserEarningHistory = (query, toast) => async (dispatch) => {
 
 		if(res.data.success == true){
 			dispatch({type: constants.USER_EARNING_HISTORY_SUCCESS, payload: res.data})
-			toast({
-				title: 'Earning History',
-				description: `You have got your earning History!`,
-				status: 'success',
-				duration: 6000,
-				isClosable: true,
-				position: 'top'
-			})
 		}
 
 	} catch (err) {
@@ -195,7 +187,7 @@ export const createSupportTicket = (data) => async (dispatch) => {
 };
 
 
-export const buyUserMembership = (data) => async (dispatch) => {
+export const buyUserMembership = (data , toast) => async (dispatch) => {
 	try {
 		dispatch({type: constants.BUY_MEMBERSHIP_REQUEST});
 		const res = await buyMembershipService(data)
@@ -203,13 +195,27 @@ export const buyUserMembership = (data) => async (dispatch) => {
 
 
 		if (res.data.success == true) {
-			const msg = 'Sussessfull Buy Membership'
 			dispatch({type: constants.BUY_MEMBERSHIP_SUCCESS, payload: res.data})
+			toast({
+				title: 'Membership!',
+				description: res.data.msg,
+				status: 'success',
+				duration: 6000,
+				isClosable: true,
+				position: 'top'
+			})
 		}
 
 
 	} catch (err) {
-		console.log("🚀 ~ file: auth.js ~ line 10 ~ registerUser ~ err", err)
+		toast({
+			title: 'Membership!',
+			description: err.response.data.msg,
+			status: 'error',
+			duration: 6000,
+			isClosable: true,
+			position: 'top'
+		})
 		dispatch({type: constants.BUY_MEMBERSHIP_FAILED})
 	}
 };

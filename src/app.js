@@ -20,11 +20,12 @@ import VerifyAccount from "views/auth/verifyAccount";
 import PrivateRoute from "routes/private";
 import {status} from 'actions/auth';
 import {getMe} from 'actions/auth/';
-import { getAllReferals } from "actions/user";
+import {getAllReferals} from "actions/user";
 
 
 export const App = () => {
 	const {isLoggedIn} = useSelector(s => s.Auth);
+	const {isPackagePurchased} = useSelector(s => s.User);
 	axios.defaults.withCredentials = true;
 	axios.defaults.baseURL = process.env.REACT_APP_BASE_URL;
 	const dispatch = useDispatch();
@@ -35,27 +36,38 @@ export const App = () => {
 		// skt.on("userConnected", (msg) => {
 		// 	console.log("🚀 ~ file: app.js ~ line 17 ~ skt.on ~ msg", msg);
 		// });
-		if(isLoggedIn){
+		if (isLoggedIn) {
 			dispatch(getMe(toast))
 			dispatch(status())
 			dispatch(getAllReferals())
-			setInterval(() =>{
+			setInterval(() => {
 				dispatch(status())
-			},60000)
+			}, 60000)
 		}
 	}, [isLoggedIn]);
-	
+
+	useEffect(() => {
+		// let skt = init();
+		// skt.on("userConnected", (msg) => {
+		// 	console.log("🚀 ~ file: app.js ~ line 17 ~ skt.on ~ msg", msg);
+		// });
+		if (isPackagePurchased) {
+			dispatch(getMe(toast))
+		}
+	}, [isPackagePurchased]);
+
+
 
 	return (
-		
-			<BrowserRouter>
-				<Switch>
-					<Route exact path={"/"} component={Landing} />
-					<Route path={`/auth`}  render={() => (isLoggedIn ? <Redirect to="/user/default" /> : <AuthLayout />)} />
-					<PrivateRoute path={'/user'} component={UserLayout} />
-					<Route path={`/activate`} component={VerifyAccount} />
-				</Switch>
-			</BrowserRouter>
+
+		<BrowserRouter>
+			<Switch>
+				<Route exact path={"/"} component={Landing} />
+				<Route path={`/auth`} render={() => (isLoggedIn ? <Redirect to="/user/default" /> : <AuthLayout />)} />
+				<PrivateRoute path={'/user'} component={UserLayout} />
+				<Route path={`/activate`} component={VerifyAccount} />
+			</Switch>
+		</BrowserRouter>
 
 	);
 };
