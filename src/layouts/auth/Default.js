@@ -26,7 +26,7 @@ function AuthIllustration(props) {
         w='100%'
         maxW={{ md: "66%", lg: "1313px" }}
         mx='auto'
-        pt={{ sm: "50px", md: "0px" }}
+        pt={{ sm: "0", md: "0px" }}
         px={{ lg: "30px", xl: "0px" }}
         ps={{ xl: "70px" }}
         justifyContent='start'
@@ -43,11 +43,9 @@ function AuthIllustration(props) {
           })}>
           <Flex
             align='center'
-            ps={{ base: "25px", lg: "0px" }}
-            pt={{ lg: "0px", xl: "0px" }}
             w='140px'
             >
-            <Image src={Logo} p={1}/>
+            <Image src={Logo} />
           </Flex>
         </NavLink>
         {children}
