@@ -11,8 +11,10 @@ import {
 } from "@chakra-ui/react";
 import bannerImg from "../../../../assets/img/landing/logo.png";
 import { BarIcon, CrossIcon, FacebookIcon, InstagramIcon, SearchIcon, TwitterIcon, YoutubeIcon } from "../Icons/index";
+import { useHistory } from "react-router-dom";
 
 const MobileHeader = () => {
+  const history = useHistory();
   const { isOpen, onOpen, onClose } = useDisclosure();
   return (
     <Stack
@@ -140,10 +142,10 @@ const MobileHeader = () => {
                 
                 <Stack direction={{base: 'column', md: 'row'}} >
 
-                <Button width={'max-content'} backgroundImage={'-webkit-linear-gradient(169deg,#e40015,#750075)'} padding={'1.538rem 5.188rem'} border={'.125rem solid #f50'} borderRadius={'1.563rem'} color={'snow'}>
+                <Button width={'max-content'} backgroundImage={'-webkit-linear-gradient(169deg,#e40015,#750075)'} padding={'1.538rem 5.188rem'} border={'.125rem solid #f50'} borderRadius={'1.563rem'} color={'snow'} onClick={()=> history.push('/auth/sign-in')}>
                     LOGIN
                 </Button>
-                <Button width={'max-content'} backgroundImage={'-webkit-linear-gradient(169deg,#e40015,#750075)'} padding={'1.538rem 5.188rem'} border={'.125rem solid #f50'} borderRadius={'1.563rem'} color={'snow'}>
+                <Button width={'max-content'} backgroundImage={'-webkit-linear-gradient(169deg,#e40015,#750075)'} padding={'1.538rem 5.188rem'} border={'.125rem solid #f50'} borderRadius={'1.563rem'} color={'snow'} onClick={()=> history.push('/auth/sign-up')}>
                     JOIN US
                 </Button>
                 </Stack>
