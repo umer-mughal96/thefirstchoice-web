@@ -18,9 +18,9 @@ export default function Information(props) {
   const dispatch = useDispatch()
   const packageHandler = (obj) =>{
     const buyPackage = {
-      membershipId: obj.membershipId,
-      packageAmount: obj.packageAmount,
-      unlockLevels: obj.unlockLevels
+      membershipId: obj?.membershipId,
+      packageAmount: obj?.packageAmount,
+      unlockLevels: obj?.unlockLevels
     }
 
     dispatch(buyUserMembership(buyPackage))
@@ -28,7 +28,7 @@ export default function Information(props) {
   return (
     <Card bg={bg} {...rest}>
       <Stack display={'flex'} flexDirection={'column'} alignItems={'center'} spacing={4}>
-      <Heading color={textColorPrimary} fontWeight={'500'} fontSize={'1.5rem'}>{packages.title}</Heading>
+      <Heading color={textColorPrimary} fontWeight={'500'} fontSize={'1.5rem'}>{packages?.title}</Heading>
         
         <HStack height={'30px'} alignItems={'flex-end'} spacing={1}>
         
@@ -36,20 +36,20 @@ export default function Information(props) {
           $
         </Text>
         <Text fontWeight='600' color={textColorSecondary} fontSize='md'>
-          {packages.packageAmount} 
+          {packages?.packageAmount} 
         </Text>
 
         </HStack>
         <Stack width={'100%'}>
         <UnorderedList width={'100%'} flexDirection={'column'} spacing={2}>
           <ListItem color={textColorPrimary} fontWeight='500' fontSize='md' ml='0px'>
-          Daily Income : ${packages.dailyIncome}
+          Daily Income : ${packages?.dailyIncome}
           </ListItem>
           <ListItem color={textColorPrimary} fontWeight='500' fontSize='md' ml='0px'>
           Validity : 365 Days
           </ListItem>
           <ListItem color={textColorPrimary} fontWeight='500' fontSize='md' ml='0px'>
-          Unlock Level : Level {packages.unlockLevels}
+          Unlock Level : Level {packages?.unlockLevels}
           </ListItem>
         </UnorderedList>
         </Stack>
