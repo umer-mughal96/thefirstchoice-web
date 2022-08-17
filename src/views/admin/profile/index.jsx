@@ -76,7 +76,6 @@ export default function Overview() {
                 General
               </Text>
             </ListItem>
-            //CHECK
             <ListItem
               borderRadius={"16px"}
               listStyleType={"none"}

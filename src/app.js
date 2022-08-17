@@ -38,7 +38,7 @@ export const App = () => {
 		if(isLoggedIn){
 			dispatch(getMe(toast))
 			dispatch(status())
-			dispatch(getAllReferals(toast))
+			dispatch(getAllReferals())
 			setInterval(() =>{
 				dispatch(status())
 			},60000)

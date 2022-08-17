@@ -50,7 +50,7 @@ export const addUserFund = (data, toast) => async (dispatch) => {
 				isClosable: true,
 				position: 'top'
 			})
-			dispatch({type: constants.ADD_USER_FUND_SUCCESS, payload: res.data})
+			dispatch({type: constants.ADD_USER_FUND_SUCCESS, payload: res.data.fund})
 		}
 
 
@@ -185,7 +185,7 @@ export const createSupportTicket = (data) => async (dispatch) => {
 		console.log('create support ticket', res.data)     
 
 		if(res.data.success == true){
-			dispatch({type: constants.CREATE_SUPPORT_TICKET_SUCCESS})
+			dispatch({type: constants.CREATE_SUPPORT_TICKET_SUCCESS , payload : res.data.ticket})
 		}
 
 	} catch (err) {
@@ -241,7 +241,7 @@ export const createWithdraw = (data, toast) => async(dispatch) =>{
 
 
 		if (res.data.success == true) {
-			dispatch({type: constants.WITHDRAW_FUND_SUCCESS, payload: res.data})
+			dispatch({type: constants.WITHDRAW_FUND_SUCCESS, payload: res.data.withdraw})
 			toast({
 				title: 'Withdrawl Created',
 				description: `You requested $${data.amount} for withdrawl .`,
@@ -301,7 +301,7 @@ export const getAllWithdraws = (query, toast) => async(dispatch) =>{
 }
 
 
-export const getAllReferals = (toast) => async(dispatch) =>{
+export const getAllReferals = () => async(dispatch) =>{
 	try {
 		dispatch({type: constants.GET_ALL_REFERALS_REQUEST});
 		const res = await getAllReferalsService();
@@ -310,25 +310,9 @@ export const getAllReferals = (toast) => async(dispatch) =>{
 
 		if (res.data.success == true) {
 			dispatch({type: constants.GET_ALL_REFERALS_SUCCESS, payload: res.data})
-			toast({
-				title: 'Referals Fetched',
-				description: 'You have got your Referal list!',
-				status: 'success',
-				duration: 6000,
-				isClosable: true,
-				position: 'top'
-			})
 		}
 		
 	} catch (err) {
-		toast({
-			title: 'Referals Denied',
-			description: err,
-			status: 'error',
-			duration: 6000,
-			isClosable: true,
-			position: 'top'
-		})
 		dispatch({type: constants.GET_ALL_REFERALS_FAILED})
 		
 	}

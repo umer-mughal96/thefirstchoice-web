@@ -39,6 +39,7 @@ import {
 } from "react-icons/md";
 import { RiLuggageDepositLine, RiNodeTree } from "react-icons/ri";
 import { useDispatch, useSelector } from "react-redux";
+import {memberships} from "constants/membership";
 
 
 
@@ -49,7 +50,9 @@ export default function UserReports(props) {
   const boxBg = useColorModeValue("secondaryGray.300", "whiteAlpha.100");
 
   const {loading, user} = useSelector(state => state.Auth)
-  const { userAccount } = useSelector(state => state.User)
+  const { userAccount,referals } = useSelector(state => state.User)
+  const [totalBalance , setTotalBalance] = useState(0)
+  const [remainingEarning, setRemainingEarning] = useState(0)
 
   
 
@@ -57,6 +60,16 @@ export default function UserReports(props) {
   useEffect(() => {
     dispatch(getUserAccount());
   }, []);
+  useEffect(() => {
+	if(userAccount?.account){
+		const membership = memberships.find((mem) => userAccount?.membership?.membershipId == mem.membershipId)
+        console.log("🚀 ~ file: index.jsx ~ line 67 ~ useEffect ~ membership", membership)
+		setTotalBalance(+userAccount?.account?.referralEarning + +userAccount?.account?.myEarning)
+		const total = membership.packageAmount * 5 ;
+		setRemainingEarning(+total - (+userAccount?.account?.referralEarning + +userAccount?.account?.myEarning));
+	}
+  }, [userAccount?.account]);
+
   return (
     <Box pt={{ base: "130px", md: "80px", xl: "80px" }}>
       <Stack direction={{base: 'column', lg: "row"}} spacing="20px" mb="20px">
@@ -90,7 +103,7 @@ export default function UserReports(props) {
             />
           }
           name="Referal Link"
-          referalLink={`http://thefirstchoice.org/?ref=${user?.username}`}
+          referalLink={`https://thefirstchoice.org/auth/sign-up?ref=${user?.username}`}
         />
       </Stack>
       <SimpleGrid
@@ -110,7 +123,7 @@ export default function UserReports(props) {
             />
           }
           name="TOTAL BALANCE"
-          value={userAccount?.account?.totalBalance}
+          value={totalBalance}
         />
         <MiniStatistics
           startContent={
@@ -153,7 +166,7 @@ export default function UserReports(props) {
             />
           }
           name="AVAILABLE DEPOSITS"
-          value={userAccount?.account?.availableDeposit}
+          value={userAccount?.account?.totalDeposit}
         />
 
 <MiniStatistics
@@ -198,7 +211,7 @@ export default function UserReports(props) {
             />
           }
           name="DIRECT REFERAL"
-          value={userAccount?.account?.directReferral}
+          value={referals?.directReferrals}
         />
 
 <MiniStatistics
@@ -213,7 +226,7 @@ export default function UserReports(props) {
             />
           }
           name="INDIRECT REFERAL"
-          value={2}
+		  value={referals?.indirectReferrals}
         />
 
 <MiniStatistics
@@ -228,7 +241,7 @@ export default function UserReports(props) {
             />
           }
           name="REMAINING EARNING"
-          value={100}
+          value={remainingEarning}
         />
       </SimpleGrid>
 
