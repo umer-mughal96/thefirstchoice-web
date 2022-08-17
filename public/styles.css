@@ -171,7 +171,7 @@ body{
     background-image: -ms-linear-gradient(90deg,#0184ff 1%,#01abff 100%) !important;
     box-shadow: 0 0.313rem 0.313rem 0 rgb(1 132 255 / 40%) !important;
     float: right;
-    margin: 0.5rem 0.625rem 0.5rem 4.5rem !important;
+    /* margin: 0.5rem 0.625rem 0.5rem 4.5rem !important; */
     border: 0.125rem solid #f50 !important;
     transition: all .3s ease-in;
 }
