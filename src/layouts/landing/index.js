@@ -126,7 +126,7 @@ const Index = () => {
         </HStack>
     </Stack>
     {/* 2nd section End */}
-    <HStack color={'#000000'} spacing={'0'} pl={'32'} py={'10'} background={'white'} alignItems={'flex-start'}>
+    <Stack color={'#000000'} direction={{base: 'column', lg: 'row'}} spacing={{base: '10',lg: '0'}} pl={{base: '',lg: '32'}} py={'10'} px={{base: '6', md: '8'}} background={'white'} alignItems={'flex-start'}>
         <VStack flex={'1'} alignItems={'flex-start'}>
             <HStack>
                 <Text color={'#1d193b'} fontSize={'1.5rem'} fontWeight={'600'}>WELCOME TO </Text>
@@ -186,7 +186,7 @@ const Index = () => {
                             <i className="fa-solid fa-chart-line"></i>
                         </Circle>
                     </Box>
-                    <Text color={'#323639'} fontSize={'1.25rem'} fontWeight={'600'}>EXPERT TRADERS</Text>
+                    <Text color={'#323639'} fontSize={'1.25rem'} fontWeight={'600'}>REFERRAL INCOME</Text>
                 </VStack>
                 <VStack flex={'1'}>
                     <Box className='' borderColor={'#dcd5f7'} borderWidth={'1.5px'} p={'2'} borderRadius={'full'}>
@@ -195,7 +195,7 @@ const Index = () => {
                             <i className="fa-solid fa-chart-line"></i>
                         </Circle>
                     </Box>
-                    <Text color={'#323639'} fontSize={'1.25rem'} fontWeight={'600'}>24/7 WITHDRAWALS</Text>
+                    <Text color={'#323639'} fontSize={'1.25rem'} fontWeight={'600'}>RISK FREE STRATEGY</Text>
                 </VStack>
                 <VStack flex={'1'}>
                     <Box className='' borderColor={'#dcd5f7'} borderWidth={'1.5px'} p={'2'} borderRadius={'full'}>
@@ -204,14 +204,14 @@ const Index = () => {
                             <i className="fa-solid fa-chart-line"></i>
                         </Circle>
                     </Box>
-                    <Text color={'#323639'} fontSize={'1.25rem'} fontWeight={'600'}>3XRETURNS</Text>
+                    <Text color={'#323639'} fontSize={'1.25rem'} fontWeight={'600'}>TRANSPARENT PROCESS</Text>
                 </VStack>
             </Flex>
         </VStack>
         <VStack flex={'1'}>
-            <Image src={METAVEST} w={'full'} h={'auto'} />
+            <Image src={METAVEST} w={'full'} h={'684px'} />
         </VStack>
-    </HStack>
+    </Stack>
     {/* advantage-section  */}
     <VStack className="advantage-section" h={'150vh'} bgRepeat={'no-repeat'} bgSize={'cover'} position={'relative'} alignItems={'flex-start'} py={'10'} px={'32'}>
         <Heading color={'#fb9516'} fontSize={'30px'}>MATURITY OF ACCOUNT</Heading>
@@ -227,36 +227,36 @@ const Index = () => {
     {/* advantage-section  */}
 
     {/* Money More Smartly */}
-    <VStack bgImage={MoneyMore} bgRepeat={'no-repeat'} bgSize={'cover'} position={'relative'} h={'120vh'} color={'#1d193b'}>
-        <VStack h={'full'} className='overlay' position={'relative'}>
-            <Container maxW='3xl' textAlign={'center'} pt={'20'}>
+    <VStack bgImage={MoneyMore}  bgSize={'cover'} h={'687px'} color={'#1d193b'}>
+        <VStack w={'full'} px={20}>
+            <Container w='100%' textAlign={'center'} pt={'20'} px={'8'}>
                 <Text color={'#1d193b'} fontSize={'1.5rem'} fontWeight={'600'}>How You Can Invest Your</Text>
                 <h2 className="invest-subtitle">Money More Smartly</h2>
                 <Text fontSize={'1.125rem'}>It’s a simple way to start invest.You don’t need a deep wallet to start behoof. Pick an amount you can afford, and build your behoof over time.</Text>
             </Container>
-            <HStack w={'full'}>
-                <VStack position={'absolute'} className="mony_box" bottom={'28'} left={'-14'}>
+            <Stack direction={{base: 'column', md: 'row'}} h={'full'} w={'100%'} justifyContent={'space-between'} alignItems={'center'}>
+                <VStack >
                     <Box className='back-side'>
                         <Image src={FIRSTSTEP} boxSizing={'130px'} />
                     </Box>
                     <Text color={'#1d193b'} fontWeight={'300'} fontSize={'.875rem'}>FIRST STEP <ArrowForwardIcon /> </Text>
                     <Text fontSize={'1.25rem'} color={'#e15218'} fontWeight={'600'}>SIGN UP</Text>
                 </VStack>
-                <VStack position={'absolute'} className="mony_box" bottom={'40'} left={'80'}>
+                <VStack >
                     <Box className='back-side'>
                         <Image src={FIRSTSTEP} boxSizing={'130px'} />
                     </Box>
                     <Text color={'#1d193b'} fontWeight={'300'} fontSize={'.875rem'}>FIRST STEP <ArrowForwardIcon /> </Text>
                     <Text fontSize={'1.25rem'} color={'#e15218'} fontWeight={'600'}>SIGN UP</Text>
                 </VStack>
-                <VStack position={'absolute'} className="mony_box" bottom={'20'} right={'-14'}>
+                <VStack >
                     <Box className='back-side'>
                         <Image src={FIRSTSTEP} boxSizing={'130px'} />
                     </Box>
                     <Text color={'#1d193b'} fontWeight={'300'} fontSize={'.875rem'}>FIRST STEP <ArrowForwardIcon /> </Text>
                     <Text fontSize={'1.25rem'} color={'#e15218'} fontWeight={'600'}>SIGN UP</Text>
                 </VStack>
-            </HStack>
+            </Stack>
         </VStack>
     </VStack>
     {/* Money More Smartly */}
