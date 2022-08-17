@@ -547,7 +547,7 @@ const Index = () => {
           h={"687px"}
           color={"#1d193b"}
         >
-          <VStack w={"full"} px={20} spacing={10}>
+          <VStack w={"full"} px={{base: 20,md: 16, lg: '230px'}} spacing={'100px'}>
             <Container w="100%" textAlign={"center"} pt={"20"} px={"8"}>
               <Text color={"#1d193b"} fontSize={"1.5rem"} fontWeight={"600"}>
                 How You Can Invest Your
@@ -561,12 +561,10 @@ const Index = () => {
             </Container>
             <Stack
               direction={{ base: "column", md: "row" }}
-              h={"full"}
               w={"100%"}
               justifyContent={"space-between"}
-              alignItems={"center"}
             >
-              <VStack>
+              <VStack pt={{md: '0',lg: '50px'}}>
                 <Box className="back-side">
                   <Image src={FIRSTSTEP} boxSizing={"130px"} />
                 </Box>
@@ -577,26 +575,26 @@ const Index = () => {
                   SIGN UP
                 </Text>
               </VStack>
-              <VStack>
+              <VStack pt={{md: '60px', lg: '0'}}>
                 <Box className="back-side">
                   <Image src={FIRSTSTEP} boxSizing={"130px"} />
                 </Box>
                 <Text color={"#1d193b"} fontWeight={"300"} fontSize={".875rem"}>
-                  FIRST STEP <ArrowForwardIcon />{" "}
+                  SECOND STEP <ArrowForwardIcon />{" "}
                 </Text>
                 <Text fontSize={"1.25rem"} color={"#e15218"} fontWeight={"600"}>
-                  SIGN UP
+                  MAKE A DEPOSIT
                 </Text>
               </VStack>
-              <VStack>
+              <VStack pt={{md: '0',lg: '80px'}}>
                 <Box className="back-side">
                   <Image src={FIRSTSTEP} boxSizing={"130px"} />
                 </Box>
                 <Text color={"#1d193b"} fontWeight={"300"} fontSize={".875rem"}>
-                  FIRST STEP <ArrowForwardIcon />{" "}
+                  THIRD STEP <ArrowForwardIcon />{" "}
                 </Text>
                 <Text fontSize={"1.25rem"} color={"#e15218"} fontWeight={"600"}>
-                  SIGN UP
+                  WITHDRAW
                 </Text>
               </VStack>
             </Stack>
@@ -606,16 +604,16 @@ const Index = () => {
 
         {/* ADVANTAGE */}
         <VStack
-          px={"32"}
+          px={"20px"}
           className="advantage-section"
           bgImage={advantageBg}
-          padding={"6.938rem 0 6.938rem"}
+          py={'20px'}
           bgRepeat={"no-repeat"}
           bgSize={"cover"}
           position={"relative"}
           h={"70vh"}
         >
-          <Heading>Our Biggest</Heading>
+          <Heading fontSize={'1.5rem'} fontWeight={'600'}>Our Biggest</Heading>
           <h2 className="invest-subtitle">ADVANTAGE</h2>
           <HStack px={"32"} w={"full"} justifyContent={"space-between"}>
             <VStack>
