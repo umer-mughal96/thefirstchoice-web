@@ -613,7 +613,7 @@ const Index = () => {
           position={"relative"}
           h={"70vh"}
         >
-          <Heading fontSize={'1.5rem'} fontWeight={'600'}>Our Biggest</Heading>
+          {/* <Heading fontSize={'1.5rem'} fontWeight={'600'}>Our Biggest</Heading> */}
           <h2 className="invest-subtitle">ADVANTAGE</h2>
           <HStack px={"32"} w={"full"} justifyContent={"space-between"}>
             <VStack>
