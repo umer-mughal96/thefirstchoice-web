@@ -85,7 +85,7 @@ const Index = () => {
         <VStack
           width={"100%"}
           pt={"16"}
-          px={{ md: "20", lg: "32" }}
+          px={{base: '2', md: "20", lg: "32" }}
           bgColor={"#160847"}
           spacing={"0"}
           color={"white"}
@@ -197,6 +197,7 @@ const Index = () => {
             fontWeight={"400"}
             fontSize={{ base: "1.65rem" }}
             color={"#e4e2e2"}
+            textAlign={'center'}
           >
             A Profitable platform for high-margin investment
           </Heading>
@@ -211,21 +212,22 @@ const Index = () => {
             GET STARTED NOW!
           </Button>
           <Stack
-            direction={["row", "row"]}
+            direction={{base: 'column', md: 'row'}}
             pt={"24"}
             pb={"10"}
             justifyContent={"space-between"}
             w={"full"}
+            spacing={{base: 10, md: 0}}
           >
             <Stack
               direction={{ base: "column", lg: "row" }}
-              justifyContent={"space-between"}
-              alignItems={{ base: "flex-end", lg: "normal" }}
-              spacing={10}
-              paddingRight={{ base: "80px", lg: 0 }}
-              width={{ base: "50%", lg: "45%" }}
+              justifyContent={{base: 'center', md: "space-between"}}
+              alignItems={{ base: 'center',md: "flex-end", lg: "normal" }}
+              spacing={{base: 10,md:10}}
+              paddingRight={{ base: '0', md: "80px", lg: 0 }}
+              width={{ base: '100%',md: "50%", lg: "45%" }}
             >
-              <VStack>
+              <VStack >
                 <Image src={deposites} />
                 {/* <i className="ren-reguser"></i> */}
                 <Heading fontSize={"2.5rem"}>500900</Heading>
@@ -258,11 +260,11 @@ const Index = () => {
 
             <Stack
               direction={{ base: "column", lg: "row" }}
-              justifyContent={"space-between"}
-              paddingLeft={{ base: "80px", lg: 0 }}
+              justifyContent={{base: 'center', md: "space-between"}}
+              paddingLeft={{ base: '0', md: "80px", lg: 0 }}
               spacing={10}
-              alignItems={{ base: "flex-start", lg: "normal" }}
-              width={{ base: "50%", lg: "45%" }}
+              alignItems={{ base: 'center',md: "flex-start", lg: "normal" }}
+              width={{ base: '100%',md: "50%", lg: "45%" }}
             >
               <VStack>
                 <Image src={withdraw} />
@@ -293,16 +295,16 @@ const Index = () => {
           direction={{ base: "column", lg: "row" }}
           w={"full"}
           py={"10"}
-          px={{ md: "28", lg: "32" }}
+          px={{base: "4", md: "28", lg: "32" }}
           bgColor={"#313a87"}
           spacing={{ md: "10", lg: "0" }}
           color={"white"}
         >
           <Stack direction={{ base: "row" }} width={"100%"}>
             {/* <Box > */}
-            <Image src={calclogo} width={"100px"} height={"70px"} pr={"10"} />
+            <Image src={calclogo} width={"100px"} height={"70px"} pr={"10"} display={{base: 'none', md: 'flex'}} />
             {/* </Box> */}
-            <VStack alignItems={"flex-start"} width={"100%"}>
+            <VStack alignItems={{base: 'center',md:"flex-start"}} width={"100%"}>
               <Text>Enter Investment Amount</Text>
               <Input
                 placeholder={"$500"}
@@ -315,11 +317,13 @@ const Index = () => {
             </VStack>
           </Stack>
 
-          <HStack
+          <Stack
+            direction={{base : 'column',md: 'row'}}
             width={"100%"}
             alignItems={"center"}
             justifyContent={"space-between"}
             pl={{ md: "0", lg: "20" }}
+            py={{base: '6', md: '0'}}
           >
             <VStack textAlign={"center"}>
               <span className="counter calculator-result-daily daily">0</span>
@@ -339,7 +343,7 @@ const Index = () => {
                 MONTHLY PROFIT
               </Text>
             </VStack>
-          </HStack>
+          </Stack>
         </Stack>
         {/* 2nd section End */}
         <Stack
@@ -604,33 +608,34 @@ const Index = () => {
 
         {/* ADVANTAGE */}
         <VStack
-          px={"20px"}
+          px={{base: '20px',lg: "40px"}}
           className="advantage-section"
           bgImage={advantageBg}
-          py={'20px'}
+          py={'50px'}
           bgRepeat={"no-repeat"}
           bgSize={"cover"}
           position={"relative"}
           h={"70vh"}
+          spacing={4}
         >
-          {/* <Heading fontSize={'1.5rem'} fontWeight={'600'}>Our Biggest</Heading> */}
+          <Heading fontSize={'1.5rem'} fontWeight={'600'}>Our Biggest</Heading>
           <h2 className="invest-subtitle">ADVANTAGE</h2>
-          <HStack px={"32"} w={"full"} justifyContent={"space-between"}>
+          <HStack px={{base: '0',lg:"32"}} w={"full"} justifyContent={"space-between"} pt={6} mb={'10'}>
             <VStack>
               <Image src={TEAM} />
-              <Text fontSize={"1.5rem"} fontWeight={"500"}>
+              <Text fontSize={{md: '1.3rem',lg:"1.5rem"}} fontWeight={"500"}>
                 PROFESSIONAL TEAM
               </Text>
             </VStack>
             <VStack>
               <Image src={XRETURNS} />
-              <Text fontSize={"1.5rem"} fontWeight={"500"}>
+              <Text fontSize={{md: '1.3rem',lg:"1.5rem"}} fontWeight={"500"}>
                 3XRETURNS
               </Text>
             </VStack>
             <VStack>
               <Image src={comp} />
-              <Text fontSize={"1.5rem"} fontWeight={"500"}>
+              <Text fontSize={{md: '1.3rem',lg:"1.5rem"}} fontWeight={"500"}>
                 100% RISK FREE PLAN
               </Text>
             </VStack>
@@ -640,8 +645,8 @@ const Index = () => {
 
         {/* AN AFFILIATE PARTNER */}
 
-        <VStack color={"#1d193b"} px={"32"} background={"white"}>
-          <Container maxW="3xl" textAlign={"center"} pt={"20"}>
+        <VStack color={"#1d193b"} px={{base: '0', md: '0',lg:"32"}} background={"white"}>
+          <Container width="100%" textAlign={"center"} pt={"20"}>
             <Text color={"#1d193b"} fontSize={"1.5rem"} fontWeight={"600"}>
               What You’ll Get As
             </Text>
@@ -676,17 +681,17 @@ const Index = () => {
           >
             <Image src={referralImg} />
             <VStack alignItems={"flex-start"} w={"full"} pl={"10"}>
-              <Text color={"#f50"} fontSize={"1.5rem"}>
+              <Text color={"#f50"} fontSize={{md: '1.25rem',lg:"1.5rem"}}>
                 REFERRAL COMMISSION AND
               </Text>
-              <Heading fontSize={"3.125rem"}>MEMBERSHIP LEVEL</Heading>
+              <Heading fontSize={{md: '2.5rem',lg:"3.125rem"}}>MEMBERSHIP LEVEL</Heading>
               <Text>
                 Refferal Commmission and Membership Levels are of 10 levels as
                 below
               </Text>
               {/* <Image sc={membershipLevel} w={'full'} h={'full'} /> */}
-              <HStack justifyContent={"space-between"} w={"full"}>
-                <VStack spacing={"0"}>
+              <Stack direction={{base: 'column', lg: 'row'}} justifyContent={"space-between"} w={"full"}>
+                <Stack direction={{base: 'row', lg: 'column'}} spacing={"0"}>
                   <HStack
                     border={"1px"}
                     borderColor={"#d6d7d7"}
@@ -717,8 +722,8 @@ const Index = () => {
                       </Text>
                     </VStack>
                   </HStack>
-                </VStack>
-                <VStack spacing={"0"}>
+                </Stack>
+                <Stack direction={{base: 'row', lg: 'column'}} spacing={"0"}>
                   <HStack
                     border={"1px"}
                     borderColor={"#d6d7d7"}
@@ -749,8 +754,8 @@ const Index = () => {
                       </Text>
                     </VStack>
                   </HStack>
-                </VStack>
-                <VStack spacing={"0"}>
+                </Stack>
+                <Stack direction={{base: 'row', lg: 'column'}} spacing={"0"}>
                   <HStack
                     border={"1px"}
                     borderColor={"#d6d7d7"}
@@ -781,8 +786,8 @@ const Index = () => {
                       </Text>
                     </VStack>
                   </HStack>
-                </VStack>
-                <VStack spacing={"0"}>
+                </Stack>
+                <Stack direction={{base: 'row', lg: 'column'}} spacing={"0"}>
                   <HStack
                     border={"1px"}
                     borderColor={"#d6d7d7"}
@@ -813,8 +818,8 @@ const Index = () => {
                       </Text>
                     </VStack>
                   </HStack>
-                </VStack>
-                <VStack spacing={"0"}>
+                </Stack>
+                <Stack direction={{base: 'row', lg: 'column'}} spacing={"0"}>
                   <HStack
                     border={"1px"}
                     borderColor={"#d6d7d7"}
@@ -845,8 +850,8 @@ const Index = () => {
                       </Text>
                     </VStack>
                   </HStack>
-                </VStack>
-              </HStack>
+                </Stack>
+              </Stack>
             </VStack>
           </HStack>
         </VStack>
@@ -854,13 +859,14 @@ const Index = () => {
         {/* AN AFFILIATE PARTNER */}
 
         {/* Convenient Money */}
-        <VStack px={"28"} bg={"white"}>
+        <VStack px={{md: '10',lg:"28"}} bg={"white"} spacing={{md: 10, lg: 0}}>
           <Container maxW="3xl" textAlign={"center"} pt={"20"}>
-            <Text color={"#1d193b"} fontSize={"1.5rem"} fontWeight={"600"}>
+            <Text color={"#1d193b"} fontSize={{md: '1.25rem',lg:"1.5rem"}} fontWeight={"600"}>
               Convenient Money
             </Text>
-            <h2 className="invest-subtitle">DEPOSIT & WITHDRAWAL</h2>
-            <Text fontSize={"1.125rem"} color={"#3F3C57"}>
+            {/* <h2 className="invest-subtitle">DEPOSIT & WITHDRAWAL</h2> */}
+            <Heading className="invest-subtitle" fontSize={{md: '2.25rem'}} fontWeight={{md: '700'}}>DEPOSIT & WITHDRAWAL</Heading>
+            <Text fontSize={{md: '1rem',lg:"1.125rem"}} color={"#3F3C57"}>
               Depositing or withdrawing money is simple. We only accept USDT
               payments to ensure that you pay minimum transaction fees all over
               the world and can withdraw cash at any time.
@@ -880,10 +886,10 @@ const Index = () => {
               >
                 <Image src={NoLimit} />
                 <VStack textAlign={"left"} alignItems={"flex-start"}>
-                  <Text fontSize={"1.75rem"} fontWeight={"600"}>
+                  <Text fontSize={{md: '1.1rem',lg:"1.75rem"}} fontWeight={"600"}>
                     NO LIMIT
                   </Text>
-                  <Text>Unlimited maximum withdrawal amount</Text>
+                  <Text fontSize={{md: '0.875rem', lg: ''}}>Unlimited maximum withdrawal amount</Text>
                 </VStack>
               </HStack>
               <HStack
@@ -895,10 +901,10 @@ const Index = () => {
               >
                 <Image src={withdrwal} />
                 <VStack textAlign={"left"} alignItems={"flex-start"}>
-                  <Text fontSize={"1.75rem"} fontWeight={"600"}>
+                  <Text fontSize={{md: '1.1rem',lg:"1.75rem"}} fontWeight={"600"}>
                     WITHDRAWAL IN 24 /7
                   </Text>
-                  <Text>Deposit – instantaneous</Text>
+                  <Text fontSize={{md: '0.875rem', lg: ''}}>Deposit – instantaneous</Text>
                 </VStack>
               </HStack>
             </VStack>
@@ -908,31 +914,32 @@ const Index = () => {
 
         {/* OUR SMART APP */}
 
-        <HStack color={"#1d193b"} w={"full"} bg={"white"}>
-          <VStack flex={"1"} alignItems={"flex-start"} pl={"32"}>
-            <Text fontSize={"1.5rem"} fontWeight={"600"}>
+        <HStack color={"#1d193b"} w={"full"} bg={"white"} pt={{md: '10', lg: 0}}>
+          <VStack flex={"1"} alignItems={"flex-start"} pl={{md: '16',lg:"32"}}>
+            <Text fontSize={{md: '1rem',lg:"1.5rem"}} fontWeight={"600"}>
               Learn, Plan, Invest in our app{" "}
             </Text>
-            <h2 className="invest-subtitle">OUR SMART APP</h2>
-            <Text>
+            {/* <h2 className="invest-subtitle">OUR SMART APP</h2> */}
+            <Heading className="invest-subtitle" fontSize={{md: '2.25rem'}}>OUR SMART APP</Heading>
+            <Text fontSize={{md:'0.875rem', lg: ''}}>
               Our application is a set of tools designed to facilitate making
               money.
             </Text>
             <HStack>
               <Image src={CalculatorsIcon} />
-              <Text fontSize={"1.25rem"}>
+              <Text fontSize={{md: '1rem',lg:"1.25rem"}}>
                 Calculators to plan your investments
               </Text>
             </HStack>
             <HStack>
               <Image src={CalculatorsIcon} />
-              <Text fontSize={"1.25rem"}>
+              <Text fontSize={{md: '1rem',lg:"1.25rem"}}>
                 100% paperless process to invest in the best funds
               </Text>
             </HStack>
             <HStack>
               <Image src={CalculatorsIcon} />
-              <Text fontSize={"1.25rem"}>Dashboard to track your progress</Text>
+              <Text fontSize={{md: '1rem',lg:"1.25rem"}}>Dashboard to track your progress</Text>
             </HStack>
             <HStack>
               <Image src={googlePlay} />
@@ -947,7 +954,7 @@ const Index = () => {
 
         {/* Got Any Questions */}
 
-        <VStack color={"#1d193b"} w={"full"} px={"32"} bg={"white"}>
+        <VStack color={"#1d193b"} w={"full"} px={{base: "16",lg:"32"}} bg={"white"}>
           <Container maxW="3xl" textAlign={"center"} pt={"20"}>
             <Text color={"#1d193b"} fontSize={"1.5rem"} fontWeight={"600"}>
               Got Any Questions
@@ -966,7 +973,7 @@ const Index = () => {
           >
             BASIC QUESTION
           </Button>
-          <Accordion defaultIndex={[0]} allowMultiple w={"full"}>
+          <Accordion defaultIndex={[0]} allowMultiple w={"full"} color={'#143250'}>
             <AccordionItem
               my={"5"}
               borderTop={"0px"}
@@ -978,9 +985,10 @@ const Index = () => {
                   borderColor={"#00000020"}
                   padding={"1.5rem 1.25rem"}
                   fontWeight={"600"}
-                  fontSize={"1.2rem"}
+                  fontSize={{base: '1rem',lg:"1.2rem"}}
+                  boxShadow={'0 0 1.25rem 0 rgb(72 88 238 / 20%)'}
                 >
-                  <Box flex="1" textAlign="left">
+                  <Box flex="1" textAlign="left" >
                     What is the main advantage of opening an account in
                     TheFirstchoice?
                   </Box>
@@ -1003,9 +1011,10 @@ const Index = () => {
                 <AccordionButton
                   borderBottom={"2px"}
                   borderColor={"#00000020"}
-                  padding={"1.5rem 1.25rem"}
+                  padding={"1.25rem 1.25rem"}
                   fontWeight={"600"}
-                  fontSize={"1.2rem"}
+                  fontSize={{base: '1rem',lg:"1.2rem"}}
+                  boxShadow={'0 0 1.25rem 0 rgb(72 88 238 / 20%)'}
                 >
                   <Box flex="1" textAlign="left">
                     Is it free to create an Account?
@@ -1024,10 +1033,10 @@ const Index = () => {
 
         {/* signup-section */}
         <VStack
-          px={"32"}
+          px={{base: '16',lg:"32"}}
           className="advantage-section"
           bgImage={signupBg}
-          padding={"6.938rem 0"}
+          py={{base: '16', lg: '32'}}
           bgRepeat={"no-repeat"}
           bgSize={"cover"}
           bgPosition={"center"}
@@ -1035,17 +1044,19 @@ const Index = () => {
           h={"60vh"}
           mb={"10"}
         >
-          <HStack w={"full"} px={"32"}>
-            <VStack flex={"1"} alignItems={"flex-start"}>
-              <Text fontSize={"1.5rem"}>CREATE YOUR PERSONAL ACCOUNT</Text>
-              <h2 className="invest-subtitle">GET STARTED NOW</h2>
+          <HStack w={"full"} px={{md: 0,lg:"32"}} justifyContent={'space-between'}>
+            <VStack alignItems={"flex-start"}>
+              <Text fontSize={{md: '1.25rem',lg:"1.5rem"}}>CREATE YOUR PERSONAL ACCOUNT</Text>
+              {/* <h2 className="invest-subtitle">GET STARTED NOW</h2> */}
+              <Heading className="invest-subtitle" fontSize={{md: '2.5rem'}}>GET STARTED NOW</Heading>
+              
               <Text fontSize={"1.125rem"}>
                 Get Started Now,Create your personal account as a first step to
                 become a sucessfull investor.Are you ready to start earning with
                 us?
               </Text>
             </VStack>
-            <VStack flex={"1"} alignItems={"flex-end"}>
+            <VStack alignItems={"flex-end"}>
               <Button
                 className="sign_up_btn"
                 // borderColor={'#f50'}
@@ -1064,14 +1075,14 @@ const Index = () => {
 
         <VStack
           color={"#1d193b"}
-          px={"32"}
+          px={{md: '16',lg: "32"}}
           py={"20"}
           w={"full"}
           background={"white"}
         >
           <Container maxW="3xl" textAlign={"center"}>
             <Text fontSize={"1.5rem"}>Contact Us</Text>
-            <h2 className="invest-subtitle">GET STARTED NOW</h2>
+            <h2 className="invest-subtitle">GET IN TOUCH</h2>
             <Text fontSize={"17px"}>
               Please feel free to contact us through our support center. Simply
               choose the appropriate support options to send us your questions,
@@ -1079,11 +1090,12 @@ const Index = () => {
               overcome any issues that might occur.
             </Text>
           </Container>
-          <HStack
-            justifyContent={"space-between"}
+          <Stack
             h={"full"}
             w={"full"}
             pt={"10"}
+            direction={{base: 'column', lg: 'row'}}
+            justifyContent={"space-between"}
           >
             <VStack flex={"1"} alignItems={"flex-start"}>
               <Image src={contactus} />
@@ -1091,7 +1103,7 @@ const Index = () => {
             <VStack flex={"1"} alignItems={"center"}>
               <VStack
                 w={"80%"}
-                px={"1.875rem"}
+                px={"0.875rem"}
                 py={"2.125rem"}
                 textAlign={"left"}
                 borderRadius={"6px"}
@@ -1139,7 +1151,7 @@ const Index = () => {
                 <Button className="contact-btn">Submit Now</Button>
               </VStack>
             </VStack>
-          </HStack>
+          </Stack>
         </VStack>
 
         {/* Contact Us */}
@@ -1147,9 +1159,10 @@ const Index = () => {
         <VStack className="footer-content">
           <Container maxW="3xl" textAlign={"center"} pb={"5"}>
             <Text fontSize={"1.5rem"}>Subscribe to TheFirstchoice</Text>
-            <h2 className="invest-subtitle">TO GET EXCLUSIVE BENEFITS</h2>
+            {/* <h2 className="invest-subtitle">TO GET EXCLUSIVE BENEFITS</h2> */}
+            <Heading className="invest-subtitle" fontSize={{md: '2.25rem'}}>TO GET EXCLUSIVE BENEFITS</Heading>
           </Container>
-          <HStack w={"full"} pb={"32"}>
+          <Stack direction={{base: 'column', lg: 'row'}} w={"full"} pb={"32"} spacing={{base: 10, lg: 2}}>
             <Input
               type="email"
               color={"#a680e5"}
@@ -1174,10 +1187,10 @@ const Index = () => {
               flex={"1.5"}
               mr={"10"}
             />
-            <Button className="subscribe-btn" px={"16"} h={"16"}>
+            <Button className="subscribe-btn" width={{base: '100%', lg: 'max-content'}} px={"16"} h={"16"}>
               SUBSCRIBE
             </Button>
-          </HStack>
+          </Stack>
           <HStack
             justifyContent={"space-between"}
             pt={"5"}
