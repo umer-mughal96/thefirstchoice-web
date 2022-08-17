@@ -1,5 +1,6 @@
+
 import { Accordion, AccordionButton, AccordionItem,AccordionIcon, Textarea, AccordionPanel, Box, Button, Circle, Container, Divider, Flex, FormControl, Heading, HStack, Image, Input, Stack,Text, VStack } from "@chakra-ui/react";
-import React from "react";
+import React,{useCallback} from "react";
 // import AboutUs from "./components/AboutUs";
 
 
@@ -31,11 +32,22 @@ import MATURITYbg from '../../assets/img/landing/MATURITYbg.png';
 import metaRoadmap from '../../assets/img/landing/metaRoadmap.png';
 import Header from "./components/header/Header";
 import MobileHeader from "./components/mobileHeader";
+import {loadFull} from "tsparticles";
+import Particles from "react-particles";
 
 
 
 const Index = () => {
-  
+	const particlesInit = useCallback(async (engine) => {
+		console.log(engine);
+		// you can initiate the tsParticles instance (engine) here, adding custom shapes or presets
+		// this loads the tsparticles package bundle, it's the easiest method for getting everything ready
+		// starting from v2 you can add only the features you need reducing the bundle size
+		await loadFull(engine);
+	}, []);
+	const particlesLoaded = useCallback(async (container) => {
+		await console.log(container);
+	}, []);
   return (
 
     <>
@@ -48,6 +60,84 @@ const Index = () => {
     <Stack spacing={0} mt={'0px !important'}>
     {/* Hero Section */}
     <VStack width={'100%'}  pt={'16'} px={{md: '20',lg:'32'}} bgColor={'#160847'} spacing={'0'} color={'white'}>
+	<Particles
+							id="tsparticles"
+							init={particlesInit}
+							loaded={particlesLoaded}
+							options={{
+								background: {
+									color: {
+										value: "none",
+									},
+									
+								},
+								fpsLimit: 120,
+								interactivity: {
+									events: {
+										onClick: {
+											enable: true,
+											mode: "push",
+										},
+										onHover: {
+											enable: true,
+											mode: "repulse",
+										},
+										resize: true,
+									},
+									modes: {
+										push: {
+											quantity: 4,
+										},
+										repulse: {
+											distance: 200,
+											duration: 0.4,
+										},
+									},
+								},
+								particles: {
+									color: {
+										value: "#ffffff",
+									},
+									links: {
+										color: "#ffffff",
+										distance: 150,
+										enable: true,
+										opacity: 0.5,
+										width: 1,
+									},
+									collisions: {
+										enable: true,
+									},
+									move: {
+										directions: "none",
+										enable: true,
+										outModes: {
+											default: "bounce",
+										},
+										random: false,
+										speed: 2,
+										straight: false,
+									},
+									number: {
+										density: {
+											enable: true,
+											area: 800,
+										},
+										value: 80,
+									},
+									opacity: {
+										value: 0.5,
+									},
+									shape: {
+										type: "circle",
+									},
+									size: {
+										value: {min: 1, max: 5},
+									},
+								},
+								detectRetina: true,
+							}}
+						/>
         <Heading fontSize={{base: '1.8rem',md: '3.375rem' ,lg:'5.625rem'}} fontWeight={'light'} fontFamily={'system-ui'}>TAKE YOUR</Heading>
         <Heading color={'#f50'} py={'5'} fontSize={{base: '1.8rem',md: '3.375rem' ,lg:'5.625rem'}} fontWeight={'700'} fontFamily={'system-ui'}>INVEST STARTEGY</Heading>
         <Heading fontSize={{base: '1.8rem',md: '3.375rem' ,lg:'5.625rem'}} fontWeight={'400'} fontFamily={'system-ui'}>TO THE NEXT LEVEL</Heading>

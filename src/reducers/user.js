@@ -51,6 +51,7 @@ export const User = (state = iniitialState, action) => {
 			return {
 				...state,
 				loading: false,
+				funds : {...state.funds , funds : [...state.funds.funds, payload]}
 			}
 		case userContstants.ADD_USER_FUND_FAILED:
 			return {
@@ -103,6 +104,7 @@ export const User = (state = iniitialState, action) => {
 				return {
 					...state,
 					loading: false,
+					withdrawls : {...state.withdrawls , withdraws : [...state.withdrawls.withdraws, payload]}
 				}
 			case userContstants.WITHDRAW_FUND_FAILED:
 				return {
@@ -141,7 +143,8 @@ export const User = (state = iniitialState, action) => {
 					case userContstants.CREATE_SUPPORT_TICKET_SUCCESS:
 					return {
 						...state,
-						loading: false
+						loading: false,
+						supportTickets : {...state.supportTickets , tickets : [...state.supportTickets.tickets, payload]}
 					}
 				case userContstants.CREATE_SUPPORT_TICKET_FAILED:
 					return {
