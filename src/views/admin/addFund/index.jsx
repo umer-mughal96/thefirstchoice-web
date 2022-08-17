@@ -426,7 +426,7 @@ export default function AddFund() {
               </Stack>
 
               <Stack>
-                <OrderedList color={"#A0AEC0"}>
+                <OrderedList color={textColor}>
                   <ListItem>Login to your binance account</ListItem>
                   <ListItem>
                     After login click withdraw, set coin, add atleast one
@@ -434,7 +434,7 @@ export default function AddFund() {
                     <UnorderedList py={4} pl={4}>
                       <ListItem>
                         <VStack alignItems={"flex-start"}>
-                          <Heading color={"white"} fontSize={"20px"}>
+                          <Heading color={textColor} fontSize={"20px"}>
                             USDT WALLET ADDRESS:
                           </Heading>
                           <Text>TEtzirXFHgSPmgjWBupMi5wbaETexsHkFR</Text>
@@ -462,7 +462,7 @@ export default function AddFund() {
                 >
                   Valid Formats of Transaction Ids
                 </Heading>
-                <OrderedList pl={4} color={"#A0AEC0"}>
+                <OrderedList pl={4} color={textColor}>
                   <ListItem>67503401416</ListItem>
                 </OrderedList>
               </Stack>

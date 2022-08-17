@@ -37,6 +37,7 @@ import PaymentAccounts from "./components/PaymentAccounts";
 
 export default function Overview() {
   const textColorPrimary = useColorModeValue("secondaryGray.900", "white");
+  const btnText = useColorModeValue("#1B254B", '#ffffff')
   const [openedTabName, setOpenedTabName] = useState("General");
   console.log(
     "🚀 ~ file: index.jsx ~ line 41 ~ Overview ~ openedTabName",
@@ -66,7 +67,7 @@ export default function Overview() {
               display={"flex"}
               flexDirection={"row"}
               backgroundColor={openedTabName == "General" ? "#422AFB" : ""}
-              color={openedTabName == "General" ? "white" : "black"}
+              color={openedTabName == "General" ? "white" : btnText}
               cursor={"pointer"}
               onClick={() => getTabName("General")}
             >
@@ -85,7 +86,7 @@ export default function Overview() {
               mt="12px"
               flexDirection={"row"}
               onClick={() => getTabName("Change Password")}
-              color={openedTabName == "Change Password" ? "white" : "black"}
+              color={openedTabName == "Change Password" ? "white" : btnText}
               backgroundColor={
                 openedTabName == "Change Password" ? "#422AFB" : ""
               }
@@ -106,7 +107,7 @@ export default function Overview() {
               mt="12px"
               display={"flex"}
               flexDirection={"row"}
-              color={openedTabName == "Payment Accounts" ? "white" : "black"}
+              color={openedTabName == "Payment Accounts" ? "white" : btnText}
               backgroundColor={
                 openedTabName == "Payment Accounts" ? "#422AFB" : ""
               }
