@@ -23,7 +23,6 @@ export default function Information(props) {
 			packageAmount: obj.packageAmount,
 			unlockLevels: obj.unlockLevels
 		}
-
 		dispatch(buyUserMembership(buyPackage))
 	}
 	return (
@@ -55,6 +54,47 @@ export default function Information(props) {
 					</UnorderedList>
 				</Stack>
 				{/* <Text color={textColorPrimary} fontWeight='500' fontSize='md'>
+=======
+  const dispatch = useDispatch()
+  const packageHandler = (obj) =>{
+    const buyPackage = {
+      membershipId: obj?.membershipId,
+      packageAmount: obj?.packageAmount,
+      unlockLevels: obj?.unlockLevels
+    }
+
+    dispatch(buyUserMembership(buyPackage))
+  }
+  return (
+    <Card bg={bg} {...rest}>
+      <Stack display={'flex'} flexDirection={'column'} alignItems={'center'} spacing={4}>
+      <Heading color={textColorPrimary} fontWeight={'500'} fontSize={'1.5rem'}>{packages?.title}</Heading>
+        
+        <HStack height={'30px'} alignItems={'flex-end'} spacing={1}>
+        
+        <Text fontWeight='500' color={textColorSecondary} fontSize='md' pb={'4px'}>
+          $
+        </Text>
+        <Text fontWeight='600' color={textColorSecondary} fontSize='md'>
+          {packages?.packageAmount} 
+        </Text>
+
+        </HStack>
+        <Stack width={'100%'}>
+        <UnorderedList width={'100%'} flexDirection={'column'} spacing={2}>
+          <ListItem color={textColorPrimary} fontWeight='500' fontSize='md' ml='0px'>
+          Daily Income : ${packages?.dailyIncome}
+          </ListItem>
+          <ListItem color={textColorPrimary} fontWeight='500' fontSize='md' ml='0px'>
+          Validity : 365 Days
+          </ListItem>
+          <ListItem color={textColorPrimary} fontWeight='500' fontSize='md' ml='0px'>
+          Unlock Level : Level {packages?.unlockLevels}
+          </ListItem>
+        </UnorderedList>
+        </Stack>
+        {/* <Text color={textColorPrimary} fontWeight='500' fontSize='md'>
+>>>>>>> f2994b58e94585211e65682b2b5ca87c40dff08e
           {value}
         </Text> */}
 				{user.membershipId == packages.membershipId ? <Button

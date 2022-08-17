@@ -72,7 +72,7 @@ export default function UserReports(props) {
 		const membership = memberships.find((mem) => userAccount?.membership?.membershipId == mem.membershipId)
         console.log("🚀 ~ file: index.jsx ~ line 67 ~ useEffect ~ membership", membership)
 		setTotalBalance(+userAccount?.account?.referralEarning + +userAccount?.account?.myEarning)
-		const total = membership.packageAmount * 5 ;
+		const total = membership?.packageAmount * 5 ;
 		setRemainingEarning(+total - (+userAccount?.account?.referralEarning + +userAccount?.account?.myEarning));
 	}
   }, [userAccount?.account]);
