@@ -75,7 +75,7 @@ export default function Overview() {
                 General
               </Text>
             </ListItem>
-
+            //CHECK
             <ListItem
               borderRadius={"16px"}
               listStyleType={"none"}
@@ -97,7 +97,6 @@ export default function Overview() {
                 Change Password
               </Text>
             </ListItem>
-
             <ListItem
               borderRadius={"16px"}
               listStyleType={"none"}
