@@ -67,6 +67,7 @@ export const addUserFund = (data, toast) => async (dispatch) => {
 	}
 };
 
+
 export const uploadUserProfileImage = (data) => async (dispatch) => {
 	try {
 		dispatch({type: constants.UPLOAD_PROPFILE_REQUEST});

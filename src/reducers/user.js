@@ -77,7 +77,8 @@ export const User = (state = iniitialState, action) => {
 		case userContstants.BUY_MEMBERSHIP_SUCCESS:
 			return {
 				...state,
-				loading: false
+				loading: false,
+				
 			}
 		case userContstants.BUY_MEMBERSHIP_FAILED:
 			return {
