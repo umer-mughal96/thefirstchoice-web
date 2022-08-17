@@ -10,7 +10,8 @@ const iniitialState = {
 	earningHistory: null,
 	supportTickets: null,
 	referals: null,
-	error: null
+	error: null,
+	isPackagePurchased : false
 };
 
 
@@ -78,7 +79,7 @@ export const User = (state = iniitialState, action) => {
 			return {
 				...state,
 				loading: false,
-				
+				isPackagePurchased : true
 			}
 		case userContstants.BUY_MEMBERSHIP_FAILED:
 			return {
@@ -86,8 +87,6 @@ export const User = (state = iniitialState, action) => {
 				loading: false,
 				error: payload
 			}
-
-
 		case userContstants.GET_ALL_MEMBERSHIPS_SUCCESS:
 			return {
 				...state,
