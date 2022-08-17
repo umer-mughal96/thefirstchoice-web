@@ -38,7 +38,7 @@ const Index = () => {
   
   return (
 
-    <VStack width={'100%'} >
+    <>
     <Stack width={'100%'} marginTop={'0px !important'} display={{base: 'none', lg: 'flex'}}>
     <Header/>
     </Stack>
@@ -64,58 +64,67 @@ const Index = () => {
             GET STARTED NOW!
         </Button>
         <Stack direction={['row', 'row']} pt={'24'} pb={'10'} justifyContent={'space-between'} w={'full'}>
+            
+            <Stack direction={{base: 'column', lg: 'row'}} justifyContent={'space-between'} alignItems={{base: 'flex-end', lg: 'normal'}} spacing={10} paddingRight={{base: '80px', lg: 0}} width={{base: '50%', lg: '45%'}}>
             <VStack>
                 <Image src={deposites} />
                 {/* <i className="ren-reguser"></i> */}
-                <Heading>500900</Heading>
+                <Heading fontSize={'2.5rem'}>500900</Heading>
                 <Text color={'#e15218'} fontSize={'1.125rem'}>TOTAL $ DEPOSITS</Text>
             </VStack>
-            <Divider className='Divider_vertical' borderColor={'white'} h={'24'} orientation='vertical' />
+            <Divider className='Divider_vertical' borderColor={'white'} h={'24'} orientation='vertical' display={{base: 'none', lg: 'flex'}}/>
             <VStack>
                 <Image src={world} />
-                {/* <i className="ren-web"></i> */}
-                <Heading>178</Heading>
-                <Text color={'#e15218'} fontSize={'1.125rem'}>Countries  supported</Text>
+                <Heading fontSize={'2.5rem'}>178</Heading>
+                <Text color={'#e15218'} fontSize={'1.125rem'}>COUNTRIES SUPPORTED</Text>
             </VStack>
-            <Divider className='Divider_vertical' borderColor={'white'} h={'24'} orientation='vertical' />
+            </Stack>
+            <Divider className='Divider_vertical' borderColor={'white'} h={'24'} orientation='vertical' display={{base: 'none', lg: 'flex'}}/>
+            
+            <Stack direction={{base: 'column', lg: 'row'}} justifyContent={'space-between'} paddingLeft={{base: '80px', lg: 0}} spacing={10} alignItems={{base: 'flex-start', lg: 'normal'}} width={{base: '50%', lg: '45%'}}>
             <VStack>
                 <Image src={withdraw} />
-                {/* <i className="ren-withdraw"></i> */}
-                <Heading>47093</Heading>
-                <Text color={'#e15218'} fontSize={'1.125rem'}>Total $ Withdraw</Text>
+                <Heading fontSize={'2.5rem'}>47093</Heading>
+                <Text color={'#e15218'} fontSize={'1.125rem'}>TOTAL $ WITHDRAW</Text>
             </VStack>
-            <Divider className='Divider_vertical' borderColor={'white'} h={'24'} orientation='vertical' />
+            <Divider className='Divider_vertical' borderColor={'white'} h={'24'} orientation='vertical' display={{base: 'none', lg: 'flex'}}/>
             <VStack>
                 <Image src={investors} />
-                {/* <i className="ren-people"></i> */}
-                <Heading>3135</Heading>
-                <Text color={'#e15218'} fontSize={'1.125rem'}>Active investors daily</Text>
+                <Heading fontSize={'2.5rem'}>3135</Heading>
+                <Text color={'#e15218'} fontSize={'1.125rem'}>ACTIVE INVESTORS DAILY</Text>
             </VStack>
+            </Stack>
         </Stack>
     </VStack>
     {/* Hero Section */}
-    <HStack w={'full'} py={'10'} px={'32'} bgColor={'#313a87'} spacing={'0'} color={'white'}>
-        {/* <i className="ren-calculator"></i> */}
-        <Image src={calclogo} pr={'10'} />
-        <VStack flex={'1'} alignItems={'flex-start'}>
+    <Stack direction={{base: 'column', lg: 'row'}} w={'full'} py={'10'} px={{md:'28', lg: '32'}} bgColor={'#313a87'} spacing={{md: '10',lg:'0'}} color={'white'}>
+        
+        <Stack direction={{base: 'row'}} width={'100%'}>
+            {/* <Box > */}
+        <Image src={calclogo} width={'100px'} height={'70px'} pr={'10'} />
+        {/* </Box> */}
+        <VStack alignItems={'flex-start'} width={'100%'}>
             <Text>Enter Investment Amount</Text>
             <Input placeholder={'$500'} bgColor={'#272e71'} borderColor={'#8389b7'} borderWidth={'1px'} borderRadius={'full'} py={'7'} />
         </VStack>
-        <HStack flex={'1'} alignItems={'center'} justifyContent={'space-between'} pl={'20'}>
+        </Stack>
+
+        
+        <HStack width={'100%'} alignItems={'center'} justifyContent={'space-between'} pl={{md: '0',lg:'20'}}>
             <VStack textAlign={'center'}>
                 <span className="counter calculator-result-daily daily">0</span>
                 <Text mt={'0'} pt={'0'}>DAILY PROFIT</Text>
             </VStack>
             <VStack>
                 <span className="counter calculator-result-daily daily">0</span>
-                <Text mt={'0'} pt={'0'}>DAILY PROFIT</Text>
+                <Text mt={'0'} pt={'0'}>WEEKLY PROFIT</Text>
             </VStack>
             <VStack>
                 <span className="counter calculator-result-daily daily">0</span>
-                <Text mt={'0'} pt={'0'}>DAILY PROFIT</Text>
+                <Text mt={'0'} pt={'0'}>MONTHLY PROFIT</Text>
             </VStack>
         </HStack>
-    </HStack>
+    </Stack>
     {/* 2nd section End */}
     <HStack color={'#000000'} spacing={'0'} pl={'32'} py={'10'} background={'white'} alignItems={'flex-start'}>
         <VStack flex={'1'} alignItems={'flex-start'}>
@@ -591,7 +600,7 @@ const Index = () => {
         </HStack>
     </VStack>
 </Stack>
-</VStack>
+</>
 
   );
 };

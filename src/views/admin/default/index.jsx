@@ -51,6 +51,13 @@ export default function UserReports(props) {
   const {loading, user} = useSelector(state => state.Auth)
   const { userAccount } = useSelector(state => state.User)
 
+//new changes
+  // const myearning = null;
+  // const referalEarning = null;
+  // const totalEarning = null;
+
+  // totalEarning = myearning + referalEarning
+
   
 
   const dispatch = useDispatch();
