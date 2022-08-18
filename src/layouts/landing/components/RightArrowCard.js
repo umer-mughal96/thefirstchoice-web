@@ -8,7 +8,7 @@ const RightArrowCard = ({cardBg, cardDate}) => {
         width={"max-content"}
         height={"80px"}
         borderTop={"40px solid transparent"}
-        borderLeft={"30px solid #220e78"}
+        borderLeft={"30px solid #331993"}
         borderBottom={"40px solid transparent"}
         background={cardBg}
         borderRight={`50px solid ${cardBg}`}

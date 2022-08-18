@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Button, Heading, HStack, Image, Stack, Text } from "@chakra-ui/react";
 import logo from "../../../../assets/img/landing/logo.png";
 import { useHistory } from "react-router-dom";
@@ -6,38 +6,46 @@ import { useHistory } from "react-router-dom";
 const Header = () => {
   const history = useHistory();
 
+  useEffect(() => {
+    window.addEventListener("scroll", isSticky);
+    return () => {
+      window.removeEventListener("scroll", isSticky);
+    };
+  });
+
+  /* Method that will fix header after a specific scrollable */
+  const isSticky = (e) => {
+    const header = document.querySelector(".header-section");
+    const scrollTop = window.scrollY;
+    scrollTop >= 60
+      ? header.classList.add("is-sticky")
+      : header.classList.remove("is-sticky");
+  };
+
   return (
-    <Stack
-      bgColor={"#160847"}
-      color={"white"}
-      position={"relative"}
-    >
+    <Stack bgColor={"#160847"} color={"white"}>
       <HStack
         borderBottom={"1px"}
         borderColor={"#635895"}
-        
         pb={"2"}
-        marginTop={'0px !important'}
         justifyContent={"center"}
       >
-        <Heading fontSize={"1.5rem"} fontWeight={"bold"}>
+        <Heading fontSize={"1.5rem"} fontWeight={"bold"} pt={5}>
           TheFirstchoice - Growth that give you the Confidence
         </Heading>
       </HStack>
       <Stack
         width={"100%"}
-        id={'myHeader'}
-        className={'header'}
         direction={"row"}
         justifyContent={"space-between"}
         px={{ lg: 10, xl: 24 }}
-        height={"140px"}
+        marginTop={"0px !important"}
+        className={'header-section d-none d-xl-block'}
         py={2}
-        marginTop={'0'}
       >
         <Image
           src={logo}
-          width={"150px"}
+          width={"120px"}
           height={"auto"}
           objectFit={"contain"}
         />

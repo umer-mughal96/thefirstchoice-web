@@ -21,7 +21,9 @@ import {
   VStack,
   Link,
   UnorderedList,
-  ListItem
+  ListItem,
+  Grid,
+  
 } from "@chakra-ui/react";
 import React, { useCallback, useState } from "react";
 // import AboutUs from "./components/AboutUs";
@@ -59,22 +61,28 @@ import MaturityCross from "../../assets/img/landing/cross.png";
 import RightArrowCard from "./components/RightArrowCard";
 
 const Index = () => {
-
   let amount = 0;
   // const [dailyProfit, setDailyProfit] = useState(0);
   // const [weeklyProfit, setWeeklyProfit] = useState(0);
   // const [monthlyProfit, setMonthlyProfit] = useState(0);
 
-  let dailyProfit = 0;
-  let weeklyProfit = 0;
-  let monthlyProfit = 0; 
+  const [calObj, setCalObj] = useState({
+    dailyProfit: 0,
+    weeklyProfit: 0,
+    monthlyProfit: 0,
+  });
 
-  const changeHandler = (e) =>{
-     if(e.target.value){
-      dailyProfit = amount * 0.55;
-      
-     }
-  }
+  const changeHandler = (e) => {
+    console.log("calculator", e.target.value);
+    if (e.target.value) {
+      setCalObj({
+        ...calObj,
+        dailyProfit: e.target.value * 0.55,
+        weeklyProfit: e.target.value * 0.55 * 7,
+        monthlyProfit: e.target.value * 0.55 * 30,
+      });
+    }
+  };
 
   const particlesInit = useCallback(async (engine) => {
     console.log(engine);
@@ -88,11 +96,7 @@ const Index = () => {
   }, []);
   return (
     <>
-      <Stack
-        width={"100%"}
-        marginTop={"0px !important"}
-        display={{ base: "none", lg: "flex" }}
-      >
+      <Stack width={"100%"} display={{ base: "none", lg: "flex" }}>
         <Header />
       </Stack>
       <Stack
@@ -344,8 +348,8 @@ const Index = () => {
                 borderWidth={"1px"}
                 borderRadius={"full"}
                 py={"7"}
-                color={'white'}
-                type={'number'}
+                color={"white"}
+                type={"number"}
                 onChange={changeHandler}
               />
             </VStack>
@@ -360,19 +364,25 @@ const Index = () => {
             py={{ base: "6", md: "0" }}
           >
             <VStack textAlign={"center"}>
-              <span className="counter calculator-result-daily daily">${dailyProfit}</span>
+              <span className="counter calculator-result-daily daily">
+                ${calObj.dailyProfit}
+              </span>
               <Text mt={"0"} pt={"0"}>
                 DAILY PROFIT
               </Text>
             </VStack>
             <VStack>
-              <span className="counter calculator-result-daily daily">${weeklyProfit}</span>
+              <span className="counter calculator-result-daily daily">
+                ${calObj.weeklyProfit}
+              </span>
               <Text mt={"0"} pt={"0"}>
                 WEEKLY PROFIT
               </Text>
             </VStack>
             <VStack>
-              <span className="counter calculator-result-daily daily">${monthlyProfit}</span>
+              <span className="counter calculator-result-daily daily">
+                ${calObj.monthlyProfit}
+              </span>
               <Text mt={"0"} pt={"0"}>
                 MONTHLY PROFIT
               </Text>
@@ -392,7 +402,7 @@ const Index = () => {
         >
           <VStack
             display={{ base: "none", md: "flex" }}
-            width={{ base: "", md: "100%", lg: "55%" }}
+            width={{ base: "", md: "100%", lg: "52%" }}
             alignItems={"flex-start"}
           >
             <HStack>
@@ -690,7 +700,7 @@ const Index = () => {
                   fontWeight={"600"}
                   textAlign={"center"}
                 >
-                  24/7 WITHDRAWLS
+                  2/30 WITHDRAWLS
                 </Text>
               </VStack>
             </Stack>
@@ -799,7 +809,7 @@ const Index = () => {
             </Stack>
           </VStack>
 
-          <VStack width={{ base: "100%", md: "100%", lg: "45%" }}>
+          <VStack width={{ base: "100%", md: "100%", lg: "48%" }}>
             <Image src={METAVEST} w={"full"} h={"684px"} />
           </VStack>
         </Stack>
@@ -812,7 +822,8 @@ const Index = () => {
           position={"relative"}
           alignItems={"flex-start"}
           py={"10"}
-          px={{md: '10',lg:"32"}}
+          px={{ base: '2',md: "10", lg: "32" }}
+          overFlow={"hidden"}
         >
           <Heading color={"#fb9516"} fontSize={"30px"}>
             MATURITY OF ACCOUNT
@@ -874,51 +885,66 @@ const Index = () => {
             Note: at maturity, the account will be inactive for income only,
             TheFirstchoice ecosystem transaction will remain active
           </Text>
-          <VStack pt={"20"} alignItems={"flex-starts"}>
+          <VStack pt={"20"} alignItems={"flex-starts"} width={"100%"} px={2}>
             <Heading color={"#fb9516"} fontSize={"30px"}>
               THE FIRSTCHOICE ROADMAP OF SUCCESS
             </Heading>
             <Text>Success start with proper plan</Text>
 
-
-            <Stack direction={'row'} width={'100%'} py={10} justifyContent={'space-between'}>
-              <Stack direction={'column'} width={'20%'}>
-                <RightArrowCard cardBg={'#FB9516'} cardDate={'May 2022'}/>
-                <UnorderedList display={'flex'} flexDirection={'column'} pl={'6'} width={'min-content'}>
-              <ListItem>ROI in Investment</ListItem>
-              <ListItem>Referral Program</ListItem>
-            </UnorderedList>
+            <Grid templateColumns={{base: 'repeat(1, 1fr)', md:'repeat(3, 1fr)',lg:'repeat(3, 1fr)', xl:'repeat(4, 1fr)' }}  gap={'40px'} pl={{base: '20', md: '0'}} py={4}>
+              <Stack direction={"column"} >
+                <RightArrowCard cardBg={"#FB9516"} cardDate={"May 2022"} />
+                <UnorderedList
+                  display={"flex"}
+                  flexDirection={"column"}
+                >
+                  <ListItem>ROI in Investment</ListItem>
+                  <ListItem>Referral Program</ListItem>
+                </UnorderedList>
               </Stack>
-              <Stack direction={'column'} width={'20%'}>
-                <RightArrowCard cardBg={'#E01A50'} cardDate={'April 2023'}/>
-                <UnorderedList display={'flex'} flexDirection={'column'} pl={'6'} width={'min-content'}>
-              <ListItem>Launch TRC20 Token</ListItem>
-              <ListItem>Member get 1 TRC20 against $1 of incom</ListItem>
-            </UnorderedList>
+              <Stack direction={"column"}>
+                <RightArrowCard cardBg={"#E01A50"} cardDate={"April 2023"} />
+                <UnorderedList
+                  display={"flex"}
+                  flexDirection={"column"}
+                >
+                  <ListItem>Launch TRC20 Token</ListItem>
+                  <ListItem>Member get 1 TRC20 against $1 of incom</ListItem>
+                </UnorderedList>
               </Stack>
-              <Stack direction={'column'} width={'20%'}>
-                <RightArrowCard cardBg={'#FFC107'} cardDate={'Oct 2023'}/>
-                <UnorderedList display={'flex'} flexDirection={'column'} pl={'6'} width={'min-content'}>
-              <ListItem>List TRC20 In Multiple exchanges</ListItem>
-              <ListItem>Buy ,Sell and Trade TRC20 in digital exchanges</ListItem>
-            </UnorderedList>
+              <Stack direction={"column"}>
+                <RightArrowCard cardBg={"#FFC107"} cardDate={"Oct 2023"} />
+                <UnorderedList
+                  display={"flex"}
+                  flexDirection={"column"}
+                >
+                  <ListItem>List TRC20 In Multiple exchanges</ListItem>
+                  <ListItem>
+                    Buy ,Sell and Trade TRC20 in digital exchanges
+                  </ListItem>
+                </UnorderedList>
               </Stack>
-              <Stack direction={'column'} width={'20%'}>
-                <RightArrowCard cardBg={'#28A745'} cardDate={'Jan 2024'}/>
-                <UnorderedList display={'flex'} flexDirection={'column'} pl={'6'} width={'min-content'}>
-              <ListItem>Launch TRC20 ecosystem</ListItem>
-              <ListItem>Ecommerce Platform</ListItem>
-            </UnorderedList>
+              <Stack direction={"column"}>
+                <RightArrowCard cardBg={"#28A745"} cardDate={"Jan 2024"} />
+                <UnorderedList
+                  display={"flex"}
+                  flexDirection={"column"}
+                >
+                  <ListItem>Launch TRC20 ecosystem</ListItem>
+                  <ListItem>Ecommerce Platform</ListItem>
+                </UnorderedList>
               </Stack>
-              <Stack direction={'column'} width={'20%'}>
-                <RightArrowCard cardBg={'#FD7E14'} cardDate={'July 2024'}/>
-                <UnorderedList display={'flex'} flexDirection={'column'} pl={'6'} width={'min-content'}>
-              <ListItem>Gaming</ListItem>
-              <ListItem>Ecommerce Platform</ListItem>
-            </UnorderedList>
+              <Stack direction={"column"}>
+                <RightArrowCard cardBg={"#FD7E14"} cardDate={"July 2024"} />
+                <UnorderedList
+                  display={"flex"}
+                  flexDirection={"column"}
+                >
+                  <ListItem>Gaming</ListItem>
+                  <ListItem>Ecommerce Platform</ListItem>
+                </UnorderedList>
               </Stack>
-            </Stack>
-            
+            </Grid>
           </VStack>
         </VStack>
         {/* advantage-section  */}
@@ -1135,7 +1161,7 @@ const Index = () => {
                     <VStack>
                       <span className="percentage">5%</span>
                       <Text pt={"0"} mt={"0"}>
-                         LEVEL 1
+                        LEVEL 1
                       </Text>
                     </VStack>
                   </HStack>
@@ -1369,10 +1395,7 @@ const Index = () => {
           px={4}
           py={10}
         >
-          <VStack
-            alignItems={"flex-start"}
-            pl={{ md: "16", lg: "32" }}
-          >
+          <VStack alignItems={"flex-start"} pl={{ md: "16", lg: "32" }}>
             <Text
               fontSize={{ base: "1.25rem", md: "1rem", lg: "1.5rem" }}
               fontWeight={"600"}
@@ -1416,7 +1439,7 @@ const Index = () => {
               </Text>
             </HStack>
           </VStack>
-          <VStack alignItems={"flex-end"} >
+          <VStack alignItems={"flex-end"}>
             <Image src={SmartPhone} w={"full"} />
           </VStack>
         </Stack>
