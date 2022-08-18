@@ -12,7 +12,6 @@ import {
 import MainDashboard from "views/admin/default";
 import AddFunds from "views/admin/addFund";
 import Profile from "views/admin/profile";
-import DataTables from "views/admin/dataTables";
 import Membership from "views/admin/membership";
 import EarningHistory from "views/admin/earninghHistory";
 
@@ -129,13 +128,6 @@ const routes = [
     secondary: true,
   }
   ,
-  // {
-  //   name: "Data Tables",
-  //   layout: "/user",
-  //   icon: <Icon as={MdBarChart} width='20px' height='20px' color='inherit' />,
-  //   path: "/data-tables",
-  //   component: DataTables,
-  // },
   {
     name: "Personal Details",
     layout: "/user",
