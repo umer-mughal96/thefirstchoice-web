@@ -184,8 +184,8 @@ export const buyUserMembership = (data , toast) => async (dispatch) => {
 	try {
 		dispatch({type: constants.BUY_MEMBERSHIP_REQUEST});
 		const res = await buyMembershipService(data)
+		
 		console.log("🚀 ~ file: admin.js ~ line 10 ~ Addfund ~ res", res)
-
 
 		if (res.data.success == true) {
 			dispatch({type: constants.BUY_MEMBERSHIP_SUCCESS, payload: res.data})
@@ -201,6 +201,7 @@ export const buyUserMembership = (data , toast) => async (dispatch) => {
 
 
 	} catch (err) {
+        console.log("🚀 ~ file: index.js ~ line 204 ~ buyUserMembership ~ err", err)
 		toast({
 			title: 'Membership!',
 			description: err.response.data.msg,
