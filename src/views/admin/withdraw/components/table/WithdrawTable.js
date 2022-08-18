@@ -101,13 +101,6 @@ import {
                                             </Text>
                                         );
                                     }
-                                    else if (cell.column.Header === "USERNAME") {
-                                        data = (
-                                            <Text color={textColor} fontSize='sm' fontWeight='700'>
-                                                {cell.value}
-                                            </Text>
-                                        );
-                                    }
                                       else if (cell.column.Header === "DATE") {
                                         data = (
                                             <Text color={textColor} fontSize='sm' fontWeight='700'>
@@ -117,28 +110,30 @@ import {
                                     } else if (cell.column.Header === "AMOUNT") {
                                         data = (
                                             <Text color={textColor} fontSize='sm' fontWeight='700'>
-                                                {cell.value}
+                                                $ {cell.value}
                                             </Text>
                                         );
                                     }
                                     else if (cell.column.Header === "WITHDRAWL FEE") {
-                                        let withdrawlFee = 2;
+                                        const withdrawlFee = 2;
                                         data = (
                                             <Text color={textColor} fontSize='sm' fontWeight='700'>
-                                                {withdrawlFee}
+                                                $ {withdrawlFee}
                                             </Text>
                                         );
                                     }
                                     else if (cell.column.Header === "TRX ID") {
                                         let trxId = '';
-                                        if(cell.value == null){
+                                        if(!cell.value){
                                             trxId = <span style={{color: 'orange'}}>waiting...</span>;
-                                        }
-                                        data = (
-                                            <Text color={textColor} fontSize='sm' fontWeight='700'>
-                                                {trxId}
-                                            </Text>
-                                        );
+                                        }else{
+											data = (
+												<Text color={textColor} fontSize='sm' fontWeight='700'>
+													{cell.value}
+												</Text>
+											);
+										}
+                                        
                                     }else if (cell.column.Header === "REASON") {
                                         data = (
                                             <Text color={textColor} fontSize='sm' fontWeight='700'>

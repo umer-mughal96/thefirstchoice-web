@@ -43,7 +43,7 @@ const UserSupport = () => {
 
 
   useEffect(()=>{
-    dispatch(getAllSupportTickets(location.search ? location.search : `?limit=${limit}&skip=0`, toast))
+    dispatch(getAllSupportTickets(location.search ? location.search : `?limit=${limit}&skip=0`))
   },[location.search])
 
 

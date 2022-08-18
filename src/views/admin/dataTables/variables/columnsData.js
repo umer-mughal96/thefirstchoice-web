@@ -170,9 +170,6 @@ export const withdrawTableData = [
   {
     Header: "SN",
     accessor: "_id",
-  },{
-    Header: 'USERNAME',
-    accessor: 'username'
   },
   {
     Header: "DATE",

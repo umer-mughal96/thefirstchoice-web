@@ -104,8 +104,7 @@ const Withdraw = () => {
 	useEffect(() => {
 		dispatch(
 			getAllWithdraws(
-				location.search ? location.search : `?limit=${limit}&skip=0`,
-				toast
+				location.search ? location.search : `?limit=${limit}&skip=0`
 			)
 		);
 	}, [location.search]);
