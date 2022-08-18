@@ -23,7 +23,7 @@ import {
   UnorderedList,
   ListItem
 } from "@chakra-ui/react";
-import React, { useCallback } from "react";
+import React, { useCallback, useState } from "react";
 // import AboutUs from "./components/AboutUs";
 
 // new Imports to check! not cleared
@@ -43,14 +43,11 @@ import NoLimit from "../../assets/img/landing/icons/NoLimit.png";
 import withdrwal from "../../assets/img/landing/icons/withdrwal.png";
 import SmartPhone from "../../assets/img/landing/download-smart-phone.png";
 import CalculatorsIcon from "../../assets/img/landing/icons/CalculatorsIcon.png";
-import googlePlay from "../../assets/img/landing/icons/googlePlay.png";
 import contactus from "../../assets/img/landing/contact-us.jpg";
 import deposites from "../../assets/img/landing/icons/deposites.png";
 import world from "../../assets/img/landing/icons/world.png";
 import withdraw from "../../assets/img/landing/icons/withdraw.png";
 import investors from "../../assets/img/landing/icons/investors.png";
-import MATURITYbg from "../../assets/img/landing/MATURITYbg.png";
-import metaRoadmap from "../../assets/img/landing/metaRoadmap.png";
 import Header from "./components/header/Header";
 import MobileHeader from "./components/mobileHeader";
 import { loadFull } from "tsparticles";
@@ -62,6 +59,23 @@ import MaturityCross from "../../assets/img/landing/cross.png";
 import RightArrowCard from "./components/RightArrowCard";
 
 const Index = () => {
+
+  let amount = 0;
+  // const [dailyProfit, setDailyProfit] = useState(0);
+  // const [weeklyProfit, setWeeklyProfit] = useState(0);
+  // const [monthlyProfit, setMonthlyProfit] = useState(0);
+
+  let dailyProfit = 0;
+  let weeklyProfit = 0;
+  let monthlyProfit = 0; 
+
+  const changeHandler = (e) =>{
+     if(e.target.value){
+      dailyProfit = amount * 0.55;
+      
+     }
+  }
+
   const particlesInit = useCallback(async (engine) => {
     console.log(engine);
     // you can initiate the tsParticles instance (engine) here, adding custom shapes or presets
@@ -238,7 +252,7 @@ const Index = () => {
               <VStack>
                 <Image src={deposites} />
                 {/* <i className="ren-reguser"></i> */}
-                <Heading fontSize={"2.5rem"}>500900</Heading>
+                <Heading fontSize={"2.5rem"}>0</Heading>
                 <Text color={"#e15218"} fontSize={"1.125rem"}>
                   TOTAL $ DEPOSITS
                 </Text>
@@ -252,7 +266,7 @@ const Index = () => {
               />
               <VStack>
                 <Image src={world} />
-                <Heading fontSize={"2.5rem"}>178</Heading>
+                <Heading fontSize={"2.5rem"}>0</Heading>
                 <Text color={"#e15218"} fontSize={"1.125rem"}>
                   COUNTRIES SUPPORTED
                 </Text>
@@ -276,7 +290,7 @@ const Index = () => {
             >
               <VStack>
                 <Image src={withdraw} />
-                <Heading fontSize={"2.5rem"}>47093</Heading>
+                <Heading fontSize={"2.5rem"}>0</Heading>
                 <Text color={"#e15218"} fontSize={"1.125rem"}>
                   TOTAL $ WITHDRAW
                 </Text>
@@ -290,7 +304,7 @@ const Index = () => {
               />
               <VStack>
                 <Image src={investors} />
-                <Heading fontSize={"2.5rem"}>3135</Heading>
+                <Heading fontSize={"2.5rem"}>0</Heading>
                 <Text color={"#e15218"} fontSize={"1.125rem"}>
                   ACTIVE INVESTORS DAILY
                 </Text>
@@ -330,6 +344,9 @@ const Index = () => {
                 borderWidth={"1px"}
                 borderRadius={"full"}
                 py={"7"}
+                color={'white'}
+                type={'number'}
+                onChange={changeHandler}
               />
             </VStack>
           </Stack>
@@ -343,19 +360,19 @@ const Index = () => {
             py={{ base: "6", md: "0" }}
           >
             <VStack textAlign={"center"}>
-              <span className="counter calculator-result-daily daily">0</span>
+              <span className="counter calculator-result-daily daily">${dailyProfit}</span>
               <Text mt={"0"} pt={"0"}>
                 DAILY PROFIT
               </Text>
             </VStack>
             <VStack>
-              <span className="counter calculator-result-daily daily">0</span>
+              <span className="counter calculator-result-daily daily">${weeklyProfit}</span>
               <Text mt={"0"} pt={"0"}>
                 WEEKLY PROFIT
               </Text>
             </VStack>
             <VStack>
-              <span className="counter calculator-result-daily daily">0</span>
+              <span className="counter calculator-result-daily daily">${monthlyProfit}</span>
               <Text mt={"0"} pt={"0"}>
                 MONTHLY PROFIT
               </Text>
@@ -673,7 +690,7 @@ const Index = () => {
                   fontWeight={"600"}
                   textAlign={"center"}
                 >
-                  24/7 WITHDRAWALS
+                  24/7 WITHDRAWLS
                 </Text>
               </VStack>
             </Stack>
@@ -855,7 +872,7 @@ const Index = () => {
 
           <Text>
             Note: at maturity, the account will be inactive for income only,
-            MetaVest ecosystem transaction will remain active
+            TheFirstchoice ecosystem transaction will remain active
           </Text>
           <VStack pt={"20"} alignItems={"flex-starts"}>
             <Heading color={"#fb9516"} fontSize={"30px"}>
@@ -875,21 +892,21 @@ const Index = () => {
               <Stack direction={'column'} width={'20%'}>
                 <RightArrowCard cardBg={'#E01A50'} cardDate={'April 2023'}/>
                 <UnorderedList display={'flex'} flexDirection={'column'} pl={'6'} width={'min-content'}>
-              <ListItem>Launch MV3T Token</ListItem>
-              <ListItem>Member get 1 MV3T against $1 of incom</ListItem>
+              <ListItem>Launch TRC20 Token</ListItem>
+              <ListItem>Member get 1 TRC20 against $1 of incom</ListItem>
             </UnorderedList>
               </Stack>
               <Stack direction={'column'} width={'20%'}>
                 <RightArrowCard cardBg={'#FFC107'} cardDate={'Oct 2023'}/>
                 <UnorderedList display={'flex'} flexDirection={'column'} pl={'6'} width={'min-content'}>
-              <ListItem>List MV3T In Multiple exchanges</ListItem>
-              <ListItem>Buy ,Sell and Trade MV3T in digital exchanges</ListItem>
+              <ListItem>List TRC20 In Multiple exchanges</ListItem>
+              <ListItem>Buy ,Sell and Trade TRC20 in digital exchanges</ListItem>
             </UnorderedList>
               </Stack>
               <Stack direction={'column'} width={'20%'}>
                 <RightArrowCard cardBg={'#28A745'} cardDate={'Jan 2024'}/>
                 <UnorderedList display={'flex'} flexDirection={'column'} pl={'6'} width={'min-content'}>
-              <ListItem>Launch MV3T ecosystem</ListItem>
+              <ListItem>Launch TRC20 ecosystem</ListItem>
               <ListItem>Ecommerce Platform</ListItem>
             </UnorderedList>
               </Stack>
@@ -1116,9 +1133,9 @@ const Index = () => {
                   >
                     <i className="fa-solid fa-user icon__"></i>
                     <VStack>
-                      <span className="percentage">10%</span>
+                      <span className="percentage">5%</span>
                       <Text pt={"0"} mt={"0"}>
-                        DIRECT <br /> REFERRAL
+                         LEVEL 1
                       </Text>
                     </VStack>
                   </HStack>
@@ -1133,9 +1150,9 @@ const Index = () => {
                   >
                     <i className="fa-solid fa-user icon__"></i>
                     <VStack>
-                      <span className="percentage">10%</span>
+                      <span className="percentage">4%</span>
                       <Text pt={"0"} mt={"0"}>
-                        DIRECT <br /> REFERRAL
+                        LEVEL 2
                       </Text>
                     </VStack>
                   </HStack>
@@ -1148,41 +1165,9 @@ const Index = () => {
                   >
                     <i className="fa-solid fa-user icon__"></i>
                     <VStack>
-                      <span className="percentage">10%</span>
+                      <span className="percentage">3%</span>
                       <Text pt={"0"} mt={"0"}>
-                        DIRECT <br /> REFERRAL
-                      </Text>
-                    </VStack>
-                  </HStack>
-                </Stack>
-                <Stack direction={{ base: "row", lg: "column" }} spacing={"0"}>
-                  <HStack
-                    border={"1px"}
-                    borderColor={"#d6d7d7"}
-                    px={"5"}
-                    py={"2"}
-                    alignItems={"center"}
-                  >
-                    <i className="fa-solid fa-user icon__"></i>
-                    <VStack>
-                      <span className="percentage">10%</span>
-                      <Text pt={"0"} mt={"0"}>
-                        DIRECT <br /> REFERRAL
-                      </Text>
-                    </VStack>
-                  </HStack>
-                  <HStack
-                    border={"1px"}
-                    borderColor={"#d6d7d7"}
-                    px={"5"}
-                    py={"2"}
-                    alignItems={"center"}
-                  >
-                    <i className="fa-solid fa-user icon__"></i>
-                    <VStack>
-                      <span className="percentage">10%</span>
-                      <Text pt={"0"} mt={"0"}>
-                        DIRECT <br /> REFERRAL
+                        LEVEL 3
                       </Text>
                     </VStack>
                   </HStack>
@@ -1197,9 +1182,9 @@ const Index = () => {
                   >
                     <i className="fa-solid fa-user icon__"></i>
                     <VStack>
-                      <span className="percentage">10%</span>
+                      <span className="percentage">2%</span>
                       <Text pt={"0"} mt={"0"}>
-                        DIRECT <br /> REFERRAL
+                        LEVEL 4
                       </Text>
                     </VStack>
                   </HStack>
@@ -1212,9 +1197,9 @@ const Index = () => {
                   >
                     <i className="fa-solid fa-user icon__"></i>
                     <VStack>
-                      <span className="percentage">10%</span>
+                      <span className="percentage">1%</span>
                       <Text pt={"0"} mt={"0"}>
-                        DIRECT <br /> REFERRAL
+                        LEVEL 5
                       </Text>
                     </VStack>
                   </HStack>
@@ -1229,9 +1214,9 @@ const Index = () => {
                   >
                     <i className="fa-solid fa-user icon__"></i>
                     <VStack>
-                      <span className="percentage">10%</span>
+                      <span className="percentage">1%</span>
                       <Text pt={"0"} mt={"0"}>
-                        DIRECT <br /> REFERRAL
+                        LEVEL 6
                       </Text>
                     </VStack>
                   </HStack>
@@ -1244,9 +1229,41 @@ const Index = () => {
                   >
                     <i className="fa-solid fa-user icon__"></i>
                     <VStack>
-                      <span className="percentage">10%</span>
+                      <span className="percentage">1%</span>
                       <Text pt={"0"} mt={"0"}>
-                        DIRECT <br /> REFERRAL
+                        LEVEL 7
+                      </Text>
+                    </VStack>
+                  </HStack>
+                </Stack>
+                <Stack direction={{ base: "row", lg: "column" }} spacing={"0"}>
+                  <HStack
+                    border={"1px"}
+                    borderColor={"#d6d7d7"}
+                    px={"5"}
+                    py={"2"}
+                    alignItems={"center"}
+                  >
+                    <i className="fa-solid fa-user icon__"></i>
+                    <VStack>
+                      <span className="percentage">1%</span>
+                      <Text pt={"0"} mt={"0"}>
+                        LEVEL 8
+                      </Text>
+                    </VStack>
+                  </HStack>
+                  <HStack
+                    border={"1px"}
+                    borderColor={"#d6d7d7"}
+                    px={"5"}
+                    py={"2"}
+                    alignItems={"center"}
+                  >
+                    <i className="fa-solid fa-user icon__"></i>
+                    <VStack>
+                      <span className="percentage">1%</span>
+                      <Text pt={"0"} mt={"0"}>
+                        LEVEL 9
                       </Text>
                     </VStack>
                   </HStack>
@@ -1309,10 +1326,10 @@ const Index = () => {
                     fontSize={{ md: "1.1rem", lg: "1.75rem" }}
                     fontWeight={"600"}
                   >
-                    NO LIMIT
+                    WITHDRAWL LIMIT
                   </Text>
                   <Text fontSize={{ md: "0.875rem", lg: "" }}>
-                    Unlimited maximum withdrawal amount
+                    Unlimited maximum withdrawl amount
                   </Text>
                 </VStack>
               </HStack>
@@ -1329,7 +1346,7 @@ const Index = () => {
                     fontSize={{ md: "1.1rem", lg: "1.75rem" }}
                     fontWeight={"600"}
                   >
-                    WITHDRAWAL IN 24 /7
+                    WITHDRAWL IN TWICE A MONTH
                   </Text>
                   <Text fontSize={{ md: "0.875rem", lg: "" }}>
                     Deposit – instantaneous
@@ -1344,7 +1361,7 @@ const Index = () => {
         {/* OUR SMART APP */}
 
         <Stack
-          display={{ base: "column", md: "row" }}
+          display={{ base: "column", md: "row",lg: 'row' }}
           color={"#1d193b"}
           w={"full"}
           bg={"white"}
@@ -1353,7 +1370,6 @@ const Index = () => {
           py={10}
         >
           <VStack
-            flex={"1"}
             alignItems={"flex-start"}
             pl={{ md: "16", lg: "32" }}
           >
@@ -1399,11 +1415,8 @@ const Index = () => {
                 Dashboard to track your progress
               </Text>
             </HStack>
-            {/* <HStack>
-              <Image src={googlePlay} />
-            </HStack> */}
           </VStack>
-          <VStack alignItems={"flex-end"} flex={"1"}>
+          <VStack alignItems={"flex-end"} >
             <Image src={SmartPhone} w={"full"} />
           </VStack>
         </Stack>
@@ -1669,7 +1682,7 @@ const Index = () => {
               type="email"
               color={"#a680e5"}
               _placeholder={{ color: "#a680e5" }}
-              placeholder="Your Name"
+              placeholder="Your Email"
               py={"5"}
               borderRadius={"full"}
               borderColor={"#a680e5"}
