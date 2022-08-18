@@ -17,7 +17,7 @@ export default function Information(props) {
 	const textColorSecondary = "gray.400";
 	const bg = useColorModeValue("white", "navy.700");
 	const {user} = useSelector(s => s.Auth);
-	const {isPackagePurchased} = useSelector(s => s.User);
+	const {isPackagePurchased, loading} = useSelector(s => s.User);
 	const toast = useToast();
 
 	const dispatch = useDispatch()
@@ -101,7 +101,7 @@ export default function Information(props) {
 >>>>>>> f2994b58e94585211e65682b2b5ca87c40dff08e
           {value}
         </Text> */}
-				{ user.membershipId == packages.membershipId? <><FontAwesomeIcon
+				{user.membershipId == packages.membershipId ? <><FontAwesomeIcon
 					size="xl"
 					color={"#4BB543"}
 					// onClick={() => setCopyIcon(faCheck)}
@@ -127,10 +127,12 @@ export default function Information(props) {
 								position: 'top'
 							})
 						} else {
-
 							packageHandler(packages)
 						}
 					}}
+					isLoading={loading}
+					loadingText="Purchasing ..."
+					colorScheme="teal"
 				>
 					Upgrade
 				</Button>

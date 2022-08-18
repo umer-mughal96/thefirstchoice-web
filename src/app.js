@@ -21,6 +21,7 @@ import PrivateRoute from "routes/private";
 import {status} from 'actions/auth';
 import {getMe} from 'actions/auth/';
 import {getAllReferals} from "actions/user";
+import {getUserAccount} from "actions/user";
 
 
 export const App = () => {
@@ -37,8 +38,9 @@ export const App = () => {
 		// 	console.log("🚀 ~ file: app.js ~ line 17 ~ skt.on ~ msg", msg);
 		// });
 		if (isLoggedIn) {
-			dispatch(getMe(toast))
+			dispatch(getMe())
 			dispatch(status())
+			dispatch(getUserAccount());
 			dispatch(getAllReferals())
 			setInterval(() => {
 				dispatch(status())
@@ -47,10 +49,6 @@ export const App = () => {
 	}, [isLoggedIn]);
 
 	useEffect(() => {
-		// let skt = init();
-		// skt.on("userConnected", (msg) => {
-		// 	console.log("🚀 ~ file: app.js ~ line 17 ~ skt.on ~ msg", msg);
-		// });
 		if (isPackagePurchased) {
 			dispatch(getMe(toast))
 		}
