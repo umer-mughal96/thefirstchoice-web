@@ -1,5 +1,3 @@
-
-
 // Chakra imports
 import {
   Avatar,
@@ -39,52 +37,56 @@ import {
 } from "react-icons/md";
 import { RiLuggageDepositLine, RiNodeTree } from "react-icons/ri";
 import { useDispatch, useSelector } from "react-redux";
-import {memberships} from "constants/membership";
-
-
-
+import { memberships } from "constants/membership";
 
 export default function UserReports(props) {
   // Chakra Color Mode
   const brandColor = useColorModeValue("brand.500", "white");
   const boxBg = useColorModeValue("secondaryGray.300", "whiteAlpha.100");
 
-  const {loading, user} = useSelector(state => state.Auth)
-  const { userAccount,referals } = useSelector(state => state.User)
-  const [totalBalance , setTotalBalance] = useState(0)
+  const { loading, user } = useSelector((state) => state.Auth);
+  const { userAccount, referals } = useSelector((state) => state.User);
+  const [totalBalance, setTotalBalance] = useState(0);
   const [remainingEarning, setRemainingEarning] = useState(0);
   const dispatch = useDispatch();
   useEffect(() => {
-	if(userAccount?.account){
-		const membership = memberships.find((mem) => user?.membershipId == mem.membershipId)
-		const AddRefEarningMyEarning = +userAccount?.account?.referralEarning + +userAccount?.account?.myEarning;
-		setTotalBalance((AddRefEarningMyEarning - +userAccount?.account?.pendingWithdraw - (userAccount?.totalWithdraws * 2)) - +userAccount?.account?.totalWithdraw)
-		const total = membership?.packageAmount * 5 ;
-		const remaining = +userAccount?.account?.referralEarning + +userAccount?.account?.myEarning
-		setRemainingEarning(total - remaining);
-	}
+    if (userAccount?.account) {
+      const membership = memberships.find(
+        (mem) => user?.membershipId == mem.membershipId
+      );
+      const AddRefEarningMyEarning =
+        +userAccount?.account?.referralEarning +
+        +userAccount?.account?.myEarning;
+      setTotalBalance(
+        AddRefEarningMyEarning -
+          +userAccount?.account?.pendingWithdraw -
+          userAccount?.totalWithdraws * 2 -
+          +userAccount?.account?.totalWithdraw
+      );
+      const total = membership?.packageAmount * 5;
+      const remaining =
+        +userAccount?.account?.referralEarning +
+        +userAccount?.account?.myEarning;
+      setRemainingEarning(total - remaining);
+    }
   }, [userAccount?.account]);
 
   return (
     <Box pt={{ base: "130px", md: "80px", xl: "80px" }}>
-      <Stack direction={{base: 'column', lg: "row"}} spacing="20px" mb="20px">
+      <Stack direction={{ base: "column", lg: "row" }} spacing="20px" mb="20px">
         <MiniStatistics
           startContent={
             <IconBox
               w="60px"
               h="60px"
               bg={boxBg}
-              icon={
-                <Icon w="48px" h="48px" as={MdPerson} color={brandColor} />
-              }
+              icon={<Icon w="48px" h="48px" as={MdPerson} color={brandColor} />}
             />
           }
           name={user?.fullName}
-          memberSince={user?.createdAt}
-          memberExpire="0000-00-00"
-          rank="Level 1"
+          memberSince={new Date(user?.createdAt).toLocaleDateString()}
+          memberExpire={new Date(user?.activeMembershipRef?.expiry).toLocaleDateString()}
         />
-        
 
         <MiniStatistics
           startContent={
@@ -93,7 +95,13 @@ export default function UserReports(props) {
               h="60px"
               bg={boxBg}
               icon={
-                <Icon w="48px" h="48px" pr={1} as={AiOutlineNodeExpand} color={brandColor} />
+                <Icon
+                  w="48px"
+                  h="48px"
+                  pr={1}
+                  as={AiOutlineNodeExpand}
+                  color={brandColor}
+                />
               }
             />
           }
@@ -127,7 +135,12 @@ export default function UserReports(props) {
               h="60px"
               bg={boxBg}
               icon={
-                <Icon w="48px" h="48px" as={AiOutlineDollarCircle} color={brandColor} />
+                <Icon
+                  w="48px"
+                  h="48px"
+                  as={AiOutlineDollarCircle}
+                  color={brandColor}
+                />
               }
             />
           }
@@ -141,14 +154,19 @@ export default function UserReports(props) {
               h="60px"
               bg={boxBg}
               icon={
-                <Icon w="48px" h="48px" as={MdOutlineSupervisedUserCircle} color={brandColor} />
+                <Icon
+                  w="48px"
+                  h="48px"
+                  as={MdOutlineSupervisedUserCircle}
+                  color={brandColor}
+                />
               }
             />
           }
           name="REFERAL EARNING"
           value={userAccount?.account?.referralEarning}
         />
-        
+
         <MiniStatistics
           startContent={
             <IconBox
@@ -156,7 +174,12 @@ export default function UserReports(props) {
               h="60px"
               bg={boxBg}
               icon={
-                <Icon w="42px" h="432px" as={RiLuggageDepositLine} color={brandColor} />
+                <Icon
+                  w="42px"
+                  h="432px"
+                  as={RiLuggageDepositLine}
+                  color={brandColor}
+                />
               }
             />
           }
@@ -164,7 +187,7 @@ export default function UserReports(props) {
           value={userAccount?.account?.totalDeposit}
         />
 
-<MiniStatistics
+        <MiniStatistics
           startContent={
             <IconBox
               w="60px"
@@ -179,14 +202,19 @@ export default function UserReports(props) {
           value={userAccount?.account?.totalWithdraw}
         />
 
-<MiniStatistics
+        <MiniStatistics
           startContent={
             <IconBox
               w="60px"
               h="60px"
               bg={boxBg}
               icon={
-                <Icon w="48px" h="48px" as={MdPendingActions} color={brandColor} />
+                <Icon
+                  w="48px"
+                  h="48px"
+                  as={MdPendingActions}
+                  color={brandColor}
+                />
               }
             />
           }
@@ -194,22 +222,20 @@ export default function UserReports(props) {
           value={userAccount?.account?.pendingWithdraw}
         />
 
-<MiniStatistics
+        <MiniStatistics
           startContent={
             <IconBox
               w="60px"
               h="60px"
               bg={boxBg}
-              icon={
-                <Icon w="46px" h="46px" as={FaUsers} color={brandColor} />
-              }
+              icon={<Icon w="46px" h="46px" as={FaUsers} color={brandColor} />}
             />
           }
           name="DIRECT REFERAL"
           value={referals?.directReferrals}
         />
 
-<MiniStatistics
+        <MiniStatistics
           startContent={
             <IconBox
               w="60px"
@@ -221,10 +247,10 @@ export default function UserReports(props) {
             />
           }
           name="INDIRECT REFERAL"
-		  value={referals?.indirectReferrals}
+          value={referals?.indirectReferrals}
         />
 
-<MiniStatistics
+        <MiniStatistics
           startContent={
             <IconBox
               w="60px"
@@ -239,7 +265,6 @@ export default function UserReports(props) {
           value={remainingEarning}
         />
       </SimpleGrid>
-
     </Box>
   );
 }

@@ -120,7 +120,7 @@ import Moment from "components/moment";
                                     } else if (cell.column.Header === "AMOUNT") {
                                         data = (
                                             <Text color={textColor} fontSize='sm' fontWeight='700'>
-                                                {cell.value}
+                                                $ {cell.value}
                                             </Text>
                                         );
                                     }
@@ -158,7 +158,7 @@ import Moment from "components/moment";
                                     }else if (cell.column.Header === "LEVEL") {
                                         data = (
                                             <Text color={textColor} fontSize='sm' fontWeight='700'>
-                                                {cell.value}
+                                                {cell.value ? cell.value : '- - -'}
                                             </Text>
                                         );
                                     }

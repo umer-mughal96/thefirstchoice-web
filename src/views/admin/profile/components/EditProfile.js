@@ -63,12 +63,12 @@ const EditProfile = () => {
 				<HStack spacing={6}>
 					<WrapItem>
 						<Avatar size='xl' name={user?.fullName} src={showImage ? showImage : user?.profileImage} />
-						{/* <Image
+						<Image
 							boxSize='100px'
 							objectFit='cover'
 							src={user?.profileImage}
 							alt='img'
-						/> */}
+						/>
 					</WrapItem>
 					<VStack alignItems={'flex-start'}>
 						<input
@@ -147,17 +147,17 @@ const EditProfile = () => {
 								alignItems={"center"}
 							>
 								<Input
-									isRequired={true}
 									variant="auth"
 									fontSize="sm"
 									ms={{base: "0px", md: "0px"}}
-									type="number"
-									name="amount"
+									type="email"
+									name="email"
 									placeholder={user?.email}
 									mb="24px"
 									fontWeight="500"
 									size="lg"
 									bg={bgField}
+									disabled={true}
 								/>
 							</InputGroup>
 						</VStack>

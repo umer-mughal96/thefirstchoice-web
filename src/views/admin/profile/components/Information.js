@@ -19,16 +19,20 @@ export default function Information(props) {
 	const {user} = useSelector(s => s.Auth);
 	const {isPackagePurchased, loading} = useSelector(s => s.User);
 	const toast = useToast();
-	const [selectedPackage , setSelectedPackage] = useState(0)
+	const [selectedPackage, setSelectedPackage] = useState(0)
 	const dispatch = useDispatch()
+	const cb= () => {
+		setSelectedPackage(0)
+	}
 	const packageHandler = (obj) => {
 		const buyPackage = {
 			membershipId: obj.membershipId,
 			packageAmount: obj.packageAmount,
 			unlockLevels: obj.unlockLevels
 		}
-		dispatch(buyUserMembership(buyPackage,toast))
+		dispatch(buyUserMembership(buyPackage, toast , cb))
 	}
+
 	return (
 		<Card bg={bg} {...rest}>
 			<Stack display={'flex'} flexDirection={'column'} alignItems={'center'} spacing={4}>
@@ -118,21 +122,15 @@ export default function Information(props) {
 					h="50"
 					onClick={() => {
 						if (user?.membershipId > 0 && user?.membershipId < 10 || isPackagePurchased) {
-							toast({
-								title: 'Membership',
-								description: 'You have already one membership!',
-								status: 'error',
-								duration: 6000,
-								isClosable: true,
-								position: 'top'
-							})
+							setSelectedPackage(packages.membershipId)
+							packageHandler(packages)
 						} else {
 							setSelectedPackage(packages.membershipId)
 							packageHandler(packages)
 
 						}
 					}}
-					isLoading={selectedPackage== packages.membershipId ? loading : false}
+					isLoading={selectedPackage == packages.membershipId ? loading : false}
 					loadingText="Purchasing ..."
 					colorScheme="teal"
 				>

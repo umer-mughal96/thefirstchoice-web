@@ -107,14 +107,6 @@ export const getAllUserFunds = (query, toast) => async (dispatch) => {
 
 		if(res.data.success == true){
 			dispatch({type: constants.GET_ALL_USER_FUND_SUCCESS, payload: res.data})
-			toast({
-				title: 'Funds Fetched',
-				description: `You have got your funds list!`,
-				status: 'success',
-				duration: 6000,
-				isClosable: true,
-				position: 'top'
-			})
 		}
 
 	} catch (err) {
@@ -143,19 +135,9 @@ export const getUserEarningHistory = (query, toast) => async (dispatch) => {
 export const getAllSupportTickets = (query, toast) => async (dispatch) => {
 	try {
 		dispatch({type: constants.GET_ALL_TICKET_REQUEST});
-		const res = await getAllSupportTicketService(query)   
-		console.log('get all support tickets', res.data)     
-
+		const res = await getAllSupportTicketService(query)     
 		if(res.data.success == true){
 			dispatch({type: constants.GET_ALL_TICKET_SUCCESS, payload: res.data})
-			toast({
-				title: 'Tickets Fetched',
-				description: `You have got your support tickets!`,
-				status: 'success',
-				duration: 6000,
-				isClosable: true,
-				position: 'top'
-			})
 		}
 
 	} catch (err) {
@@ -180,7 +162,7 @@ export const createSupportTicket = (data) => async (dispatch) => {
 };
 
 
-export const buyUserMembership = (data , toast) => async (dispatch) => {
+export const buyUserMembership = (data , toast,cb) => async (dispatch) => {
 	try {
 		dispatch({type: constants.BUY_MEMBERSHIP_REQUEST});
 		const res = await buyMembershipService(data)
@@ -188,6 +170,7 @@ export const buyUserMembership = (data , toast) => async (dispatch) => {
 		console.log("🚀 ~ file: admin.js ~ line 10 ~ Addfund ~ res", res)
 
 		if (res.data.success == true) {
+			cb();
 			dispatch({type: constants.BUY_MEMBERSHIP_SUCCESS, payload: res.data})
 			toast({
 				title: 'Membership!',
@@ -202,6 +185,7 @@ export const buyUserMembership = (data , toast) => async (dispatch) => {
 
 	} catch (err) {
         console.log("🚀 ~ file: index.js ~ line 204 ~ buyUserMembership ~ err", err)
+		cb();
 		toast({
 			title: 'Membership!',
 			description: err.response.data.msg,
@@ -274,32 +258,13 @@ export const createWithdraw = (data, toast) => async(dispatch) =>{
 
 export const getAllWithdraws = (query, toast) => async(dispatch) =>{
 	try {
-		dispatch({type: constants.GET_ALL_WITHDRAWS_REQUEST});
 		const res = await getAllWithdrawService(query);
-		console.log('get all withdraw service', res)
-
-
 		if (res.data.success == true) {
 			dispatch({type: constants.GET_ALL_WITHDRAWS_SUCCESS, payload: res.data})
-			toast({
-				title: 'Withdrawls Fetched',
-				description: 'You have got your withdrawl list!',
-				status: 'success',
-				duration: 6000,
-				isClosable: true,
-				position: 'top'
-			})
 		}
 		
 	} catch (err) {
-		toast({
-			title: 'Withdrawl Denied',
-			description: err,
-			status: 'error',
-			duration: 6000,
-			isClosable: true,
-			position: 'top'
-		})
+		console.log(err.response.data.msg);
 		dispatch({type: constants.GET_ALL_WITHDRAWS_FAILED})
 		
 	}

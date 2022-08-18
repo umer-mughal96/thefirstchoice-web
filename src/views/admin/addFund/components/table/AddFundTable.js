@@ -23,6 +23,7 @@ import {
   import Menu from "../../../../../components/menu/MainMenu";
   // Assets
   import {MdCheckCircle, MdCancel, MdOutlineError} from "react-icons/md";
+import Moment from "components/moment";
   const AddFundTable
    = (props) => {
     const {columnsData, tableData} = props;
@@ -128,13 +129,13 @@ import {
                                     } else if (cell.column.Header === "DATE") {
                                         data = (
                                             <Text color={textColor} fontSize='sm' fontWeight='700'>
-                                                {cell.value}
+												<Moment time={cell.value} />
                                             </Text>
                                         );
                                     } else if (cell.column.Header === "AMOUNT") {
                                         data = (
                                             <Text color={textColor} fontSize='sm' fontWeight='700'>
-                                                {cell.value}
+                                                $ {cell.value}
                                             </Text>
                                         );
                                     }

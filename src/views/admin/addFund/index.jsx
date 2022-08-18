@@ -142,7 +142,7 @@ export default function AddFund() {
   };
 
   useEffect(() => {
-    dispatch(getAllUserFunds(location.search ? location.search : `?limit=${limit}&skip=0`, toast));
+    dispatch(getAllUserFunds(location.search ? location.search : `?limit=${limit}&skip=0`));
   }, [location.search]);
 
   const handlePageClick = (offset, pageCount) => {
