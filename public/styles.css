@@ -155,7 +155,7 @@ body{
 
 .footer-content {
     background-image: linear-gradient(0deg,#7b19cb,#6f1ccf,#621fd3,#5123d7,#3b26db) !important;
-    padding: 4rem 8rem 2rem !important;
+    padding: 4rem 8rem 2rem;
 }
 
 
