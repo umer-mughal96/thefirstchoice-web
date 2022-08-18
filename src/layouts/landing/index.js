@@ -499,7 +499,7 @@ const Index = () => {
                   fontWeight={"600"}
                   textAlign={"center"}
                 >
-                  24/7 WITHDRAWALS
+                  2/30 WITHDRAWALS
                 </Text>
               </VStack>
               <VStack width={"185px"}>
