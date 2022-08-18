@@ -20,6 +20,8 @@ import {
   Text,
   VStack,
   Link,
+  UnorderedList,
+  ListItem
 } from "@chakra-ui/react";
 import React, { useCallback } from "react";
 // import AboutUs from "./components/AboutUs";
@@ -53,6 +55,11 @@ import Header from "./components/header/Header";
 import MobileHeader from "./components/mobileHeader";
 import { loadFull } from "tsparticles";
 import Particles from "react-particles";
+
+import Maturity1 from "../../assets/img/landing/maturity1.png";
+import Maturity2 from "../../assets/img/landing/maturity2.png";
+import MaturityCross from "../../assets/img/landing/cross.png";
+import RightArrowCard from "./components/RightArrowCard";
 
 const Index = () => {
   const particlesInit = useCallback(async (engine) => {
@@ -783,13 +790,12 @@ const Index = () => {
         {/* advantage-section  */}
         <VStack
           className="advantage-section"
-          h={"150vh"}
           bgRepeat={"no-repeat"}
           bgSize={"cover"}
           position={"relative"}
           alignItems={"flex-start"}
           py={"10"}
-          px={"32"}
+          px={{md: '10',lg:"32"}}
         >
           <Heading color={"#fb9516"} fontSize={"30px"}>
             MATURITY OF ACCOUNT
@@ -797,7 +803,56 @@ const Index = () => {
           <Text>
             Account Matures when inome received is 3-times of capital investment
           </Text>
-          <Image src={MATURITYbg} />
+
+          <Stack
+            direction={"row"}
+            width={"100%"}
+            px={4}
+            py={10}
+            justifyContent={"space-evenly"}
+            alignItems={"center"}
+          >
+            <VStack>
+              <Image src={Maturity1} width={"70px"} />
+              <Heading color={"#fb9516"} fontSize={"24px"} fontWeight={"600"}>
+                X
+              </Heading>
+            </VStack>
+
+            <Text fontSize={"3rem"} fontWeight={"light"}>
+              +
+            </Text>
+
+            <VStack>
+              <Image src={Maturity2} width={"120px"} />
+              <Heading color={"#fb9516"} fontSize={"24px"} fontWeight={"600"}>
+                ALL TYPE OF INCOME
+              </Heading>
+            </VStack>
+
+            <Text fontSize={"3rem"}>=</Text>
+
+            <VStack>
+              <Image src={Maturity1} width={"120px"} />
+              <Heading color={"#fb9516"} fontSize={"24px"} fontWeight={"600"}>
+                2X
+              </Heading>
+              <Text color={"#fb9516"}>(Including capital amount)</Text>
+            </VStack>
+
+            <Text fontSize={"3rem"}>if</Text>
+
+            <VStack>
+              <Image src={MaturityCross} width={"60px"} />
+              <Heading color={"#fb9516"} fontSize={"24px"} fontWeight={"600"}>
+                INACTIVE
+              </Heading>
+              <Text color={"#fb9516"}>
+                (No More Income) Activate By Adding Funds
+              </Text>
+            </VStack>
+          </Stack>
+
           <Text>
             Note: at maturity, the account will be inactive for income only,
             MetaVest ecosystem transaction will remain active
@@ -807,7 +862,46 @@ const Index = () => {
               THE FIRSTCHOICE ROADMAP OF SUCCESS
             </Heading>
             <Text>Success start with proper plan</Text>
-            <Image src={metaRoadmap} w={"full"} h={"full"} />
+
+
+            <Stack direction={'row'} width={'100%'} py={10} justifyContent={'space-between'}>
+              <Stack direction={'column'} width={'20%'}>
+                <RightArrowCard cardBg={'#FB9516'} cardDate={'May 2022'}/>
+                <UnorderedList display={'flex'} flexDirection={'column'} pl={'6'} width={'min-content'}>
+              <ListItem>ROI in Investment</ListItem>
+              <ListItem>Referral Program</ListItem>
+            </UnorderedList>
+              </Stack>
+              <Stack direction={'column'} width={'20%'}>
+                <RightArrowCard cardBg={'#E01A50'} cardDate={'April 2023'}/>
+                <UnorderedList display={'flex'} flexDirection={'column'} pl={'6'} width={'min-content'}>
+              <ListItem>Launch MV3T Token</ListItem>
+              <ListItem>Member get 1 MV3T against $1 of incom</ListItem>
+            </UnorderedList>
+              </Stack>
+              <Stack direction={'column'} width={'20%'}>
+                <RightArrowCard cardBg={'#FFC107'} cardDate={'Oct 2023'}/>
+                <UnorderedList display={'flex'} flexDirection={'column'} pl={'6'} width={'min-content'}>
+              <ListItem>List MV3T In Multiple exchanges</ListItem>
+              <ListItem>Buy ,Sell and Trade MV3T in digital exchanges</ListItem>
+            </UnorderedList>
+              </Stack>
+              <Stack direction={'column'} width={'20%'}>
+                <RightArrowCard cardBg={'#28A745'} cardDate={'Jan 2024'}/>
+                <UnorderedList display={'flex'} flexDirection={'column'} pl={'6'} width={'min-content'}>
+              <ListItem>Launch MV3T ecosystem</ListItem>
+              <ListItem>Ecommerce Platform</ListItem>
+            </UnorderedList>
+              </Stack>
+              <Stack direction={'column'} width={'20%'}>
+                <RightArrowCard cardBg={'#FD7E14'} cardDate={'July 2024'}/>
+                <UnorderedList display={'flex'} flexDirection={'column'} pl={'6'} width={'min-content'}>
+              <ListItem>Gaming</ListItem>
+              <ListItem>Ecommerce Platform</ListItem>
+            </UnorderedList>
+              </Stack>
+            </Stack>
+            
           </VStack>
         </VStack>
         {/* advantage-section  */}
@@ -816,7 +910,7 @@ const Index = () => {
         <VStack
           bgImage={MoneyMore}
           bgSize={"cover"}
-        //   h={"687px"}
+          //   h={"687px"}
           color={"#1d193b"}
         >
           <VStack
@@ -824,7 +918,12 @@ const Index = () => {
             px={{ base: 4, md: 16, lg: "230px" }}
             spacing={"100px"}
           >
-            <Container w="100%" textAlign={"center"} pt={"20"} px={{base: '0',md:"8"}}>
+            <Container
+              w="100%"
+              textAlign={"center"}
+              pt={"20"}
+              px={{ base: "0", md: "8" }}
+            >
               <Text color={"#1d193b"} fontSize={"1.5rem"} fontWeight={"600"}>
                 How You Can Invest Your
               </Text>
@@ -894,7 +993,7 @@ const Index = () => {
           </Heading>
           <h2 className="invest-subtitle">ADVANTAGE</h2>
           <Stack
-          direction={{base: 'column', md: 'row'}}
+            direction={{ base: "column", md: "row" }}
             px={{ base: "0", lg: "32" }}
             w={"full"}
             justifyContent={"space-between"}
@@ -968,13 +1067,13 @@ const Index = () => {
             </Button>
           </Container>
           <Stack
-          direction={{base: 'column', md: 'row'}}
+            direction={{ base: "column", md: "row" }}
             boxShadow={"0 0.688rem 1.375rem 0 #23232314"}
             w={"full"}
             px={"3"}
             pb={"5"}
           >
-            <Image src={referralImg} display={{base: 'none', md: 'block'}}/>
+            <Image src={referralImg} display={{ base: "none", md: "block" }} />
             <VStack alignItems={"flex-start"} w={"full"} pl={"10"}>
               <Text color={"#f50"} fontSize={{ md: "1.25rem", lg: "1.5rem" }}>
                 REFERRAL COMMISSION AND
@@ -1161,7 +1260,7 @@ const Index = () => {
 
         {/* Convenient Money */}
         <VStack
-          px={{ base: "4",md: "10", lg: "28" }}
+          px={{ base: "4", md: "10", lg: "28" }}
           bg={"white"}
           spacing={{ md: 10, lg: 0 }}
         >
@@ -1201,8 +1300,8 @@ const Index = () => {
                 borderColor={"#ddd"}
                 borderWidth={"1px"}
                 w={"full"}
-                py={{base: '6', md: "10"}}
-                px={{base: '2', md:"5"}}
+                py={{ base: "6", md: "10" }}
+                px={{ base: "2", md: "5" }}
               >
                 <Image src={NoLimit} />
                 <VStack textAlign={"left"} alignItems={"flex-start"}>
@@ -1221,8 +1320,8 @@ const Index = () => {
                 borderColor={"#ddd"}
                 borderWidth={"1px"}
                 w={"full"}
-                py={{base: '6', md: "10"}}
-                px={{base: '2', md:"5"}}
+                py={{ base: "6", md: "10" }}
+                px={{ base: "2", md: "5" }}
               >
                 <Image src={withdrwal} />
                 <VStack textAlign={"left"} alignItems={"flex-start"}>
@@ -1258,32 +1357,45 @@ const Index = () => {
             alignItems={"flex-start"}
             pl={{ md: "16", lg: "32" }}
           >
-            <Text fontSize={{ base: '1.25rem',md: "1rem", lg: "1.5rem" }} fontWeight={"600"} color={'#1d193b'}>
+            <Text
+              fontSize={{ base: "1.25rem", md: "1rem", lg: "1.5rem" }}
+              fontWeight={"600"}
+              color={"#1d193b"}
+            >
               Learn, Plan, Invest in our app{" "}
             </Text>
             {/* <h2 className="invest-subtitle">OUR SMART APP</h2> */}
             <Heading className="invest-subtitle" fontSize={{ md: "2.25rem" }}>
               OUR SMART APP
             </Heading>
-            <Text fontSize={{base: '1rem' ,md: "0.875rem", lg: "" }}>
+            <Text fontSize={{ base: "1rem", md: "1.125rem" }}>
               Our application is a set of tools designed to facilitate making
               money.
             </Text>
             <HStack>
               <Image src={CalculatorsIcon} />
-              <Text fontSize={{ base: "1rem", lg: "1.25rem" }} fontWeight={'600'}>
+              <Text
+                fontSize={{ base: "1rem", lg: "1.25rem" }}
+                fontWeight={"600"}
+              >
                 Calculators to plan your investments
               </Text>
             </HStack>
             <HStack>
               <Image src={CalculatorsIcon} />
-              <Text fontSize={{ base: "1rem", lg: "1.25rem" }} fontWeight={'600'}>
+              <Text
+                fontSize={{ base: "1rem", lg: "1.25rem" }}
+                fontWeight={"600"}
+              >
                 100% paperless process to invest in the best funds
               </Text>
             </HStack>
             <HStack>
               <Image src={CalculatorsIcon} />
-              <Text fontSize={{ base: "1rem", lg: "1.25rem" }} fontWeight={'600'}>
+              <Text
+                fontSize={{ base: "1rem", lg: "1.25rem" }}
+                fontWeight={"600"}
+              >
                 Dashboard to track your progress
               </Text>
             </HStack>
@@ -1303,7 +1415,7 @@ const Index = () => {
         <VStack
           color={"#1d193b"}
           w={"full"}
-          px={{ base: "4" ,md: "16", lg: "32" }}
+          px={{ base: "4", md: "16", lg: "32" }}
           bg={"white"}
         >
           <Container maxW="3xl" textAlign={"center"} pt={"20"}>
@@ -1389,7 +1501,7 @@ const Index = () => {
 
         {/* signup-section */}
         <VStack
-          px={{ base: "4",md: "16", lg: "32" }}
+          px={{ base: "4", md: "16", lg: "32" }}
           className="advantage-section"
           bgImage={signupBg}
           py={{ base: "16", lg: "32" }}
@@ -1527,7 +1639,7 @@ const Index = () => {
 
         {/* Contact Us */}
 
-        <VStack className="footer-content" px={{base: '4',}}>
+        <VStack className="footer-content" px={{ base: "4", lg: "32" }}>
           <Container maxW="3xl" textAlign={"center"} pb={"5"}>
             <Text fontSize={"1.5rem"}>Subscribe to TheFirstchoice</Text>
             {/* <h2 className="invest-subtitle">TO GET EXCLUSIVE BENEFITS</h2> */}
@@ -1587,7 +1699,7 @@ const Index = () => {
               COPYRIGHT © 2020
               <Link
                 mx="3px"
-                color={'white'}
+                color={"white"}
                 href="https://www.simmmple.com"
                 target="_blank"
                 fontWeight="700"

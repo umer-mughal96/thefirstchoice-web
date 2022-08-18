@@ -45,7 +45,7 @@ const MobileHeader = () => {
           </Stack>
         </Link>
       </Stack>
-      <Stack width={'max-content'} padding={2} border={'2px solid orange'} borderRadius={'14px'}>
+      <Stack width={'max-content'} padding={2} border={'1px solid rgba(0,0,0,.1)'} borderRadius={'14px'}>
         <BarIcon onClick={onOpen} />
         </Stack>
       {/* <Stack>
