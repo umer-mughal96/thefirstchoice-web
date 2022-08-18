@@ -511,7 +511,7 @@ const Index = () => {
                   fontWeight={"600"}
                   textAlign={"center"}
                 >
-                  3XRETURNS
+                  2XRETURNS
                 </Text>
               </VStack>
             </Stack>
@@ -719,7 +719,7 @@ const Index = () => {
                   fontWeight={"600"}
                   textAlign={"center"}
                 >
-                  3XRETURNS
+                  2XRETURNS
                 </Text>
               </VStack>
               <VStack width={"185px"}>
@@ -1033,7 +1033,7 @@ const Index = () => {
                 fontSize={{ md: "1.3rem", lg: "1.5rem" }}
                 fontWeight={"500"}
               >
-                3XRETURNS
+                2XRETURNS
               </Text>
             </VStack>
             <VStack>
