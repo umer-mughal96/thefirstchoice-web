@@ -98,7 +98,7 @@ export const supportTableData = [
 export const fundTableData = [
   {
     Header: "SN",
-    accessor: "_id",
+    accessor: "serialNumber",
   },
   {
     Header: "STATUS",
@@ -121,10 +121,10 @@ export const fundTableData = [
 export const earningTableData = [
   {
     Header: "SN",
-    accessor: "sn",
+    accessor: "serialNumber",
   },{
     Header: 'USERNAME',
-    accessor: 'username'
+    accessor: 'from.username'
   },
   {
     Header: "DATE",
@@ -136,18 +136,18 @@ export const earningTableData = [
   },
   {
     Header: "TYPE",
-    accessor: "type",
+    accessor: "receiptType",
   },
   {
-    Header: "STATUS",
-    accessor: "activated",
+    Header: "LEVEL",
+    accessor: "level",
   },
 ];
 
 export const referalTableData = [
   {
     Header: "NAME",
-    accessor: "name",
+    accessor: "fullName",
   },{
     Header: 'USERNAME',
     accessor: 'username'
@@ -158,15 +158,11 @@ export const referalTableData = [
   },
   {
     Header: "PHONE",
-    accessor: "phone",
+    accessor: "phoneNumber",
   },
   {
     Header: "PLANS",
-    accessor: "plans",
-  },
-  {
-    Header: "STATUS",
-    accessor: "activated",
+    accessor: "activeMembershipRef.membershipId",
   },
 ];
 
