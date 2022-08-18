@@ -1361,7 +1361,7 @@ const Index = () => {
         {/* OUR SMART APP */}
 
         <Stack
-          display={{ base: "column", md: "row",lg: 'row' }}
+          direction={{ base: "column", md: "row" }}
           color={"#1d193b"}
           w={"full"}
           bg={"white"}
