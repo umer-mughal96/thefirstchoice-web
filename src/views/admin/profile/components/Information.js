@@ -7,19 +7,19 @@ import {buyUserMembership} from "actions/user";
 import Card from "components/card/Card.js";
 import {memberships} from "constants/membership";
 import React from "react";
+import {useState} from "react";
 import {useDispatch, useSelector} from "react-redux";
 
 export default function Information(props) {
 	const {packages, title, value, ...rest} = props;
-	console.log("🚀 ~ file: Information.js ~ line 9 ~ Information ~ packages", packages)
 	// Chakra Color Mode
 	const textColorPrimary = useColorModeValue("secondaryGray.900", "white");
 	const textColorSecondary = "gray.400";
 	const bg = useColorModeValue("white", "navy.700");
 	const {user} = useSelector(s => s.Auth);
-	const {isPackagePurchased} = useSelector(s => s.User);
+	const {isPackagePurchased, loading} = useSelector(s => s.User);
 	const toast = useToast();
-
+	const [selectedPackage , setSelectedPackage] = useState(0)
 	const dispatch = useDispatch()
 	const packageHandler = (obj) => {
 		const buyPackage = {
@@ -27,7 +27,7 @@ export default function Information(props) {
 			packageAmount: obj.packageAmount,
 			unlockLevels: obj.unlockLevels
 		}
-		dispatch(buyUserMembership(buyPackage))
+		dispatch(buyUserMembership(buyPackage,toast))
 	}
 	return (
 		<Card bg={bg} {...rest}>
@@ -101,7 +101,7 @@ export default function Information(props) {
 >>>>>>> f2994b58e94585211e65682b2b5ca87c40dff08e
           {value}
         </Text> */}
-				{ user.membershipId == packages.membershipId? <><FontAwesomeIcon
+				{user.membershipId == packages.membershipId ? <><FontAwesomeIcon
 					size="xl"
 					color={"#4BB543"}
 					// onClick={() => setCopyIcon(faCheck)}
@@ -127,10 +127,14 @@ export default function Information(props) {
 								position: 'top'
 							})
 						} else {
-
+							setSelectedPackage(packages.membershipId)
 							packageHandler(packages)
+
 						}
 					}}
+					isLoading={selectedPackage== packages.membershipId ? loading : false}
+					loadingText="Purchasing ..."
+					colorScheme="teal"
 				>
 					Upgrade
 				</Button>

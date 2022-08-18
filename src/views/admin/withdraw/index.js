@@ -1,302 +1,319 @@
 import {
-  Heading,
-  HStack,
-  Stack,
-  Text,
-  useColorModeValue,
-  VStack,
-  FormControl,
-  FormLabel,
-  InputLeftElement,
-  Input,
-  InputGroup,
-  Button,
-  useToast,
+	Heading,
+	HStack,
+	Stack,
+	Text,
+	useColorModeValue,
+	VStack,
+	FormControl,
+	FormLabel,
+	InputLeftElement,
+	Input,
+	InputGroup,
+	Button,
+	useToast,
 } from "@chakra-ui/react";
-import { getAllWithdraws } from "actions/user";
-import { createWithdraw } from "actions/user";
-import React, { useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { useHistory, useLocation } from "react-router-dom";
+import {getAllWithdraws} from "actions/user";
+import {createWithdraw} from "actions/user";
+import React, {useEffect, useState} from "react";
+import {useDispatch, useSelector} from "react-redux";
+import {useHistory, useLocation} from "react-router-dom";
 
 import {
-  withdrawTableData,
+	withdrawTableData,
 } from "../dataTables/variables/columnsData";
 import tableDataComplex from "../dataTables/variables/tableDataComplex.json";
 import WithdrawTable from "./components/table/WithdrawTable";
 import PaginatedItems from "../../../components/pagination/index";
+import {memberships} from "constants/membership";
 
 
 const Withdraw = () => {
-  const textColorPrimary = useColorModeValue("secondaryGray.900", "white");
-  const textColor = useColorModeValue("navy.700", "white");
-  const bgColor = useColorModeValue("white", "navy.700");
-  const brandStars = useColorModeValue("brand.500", "brand.400");
-  const textColorSecondary = "gray.400";
-  const bg = useColorModeValue("white", "navy.800");
-  const bgSecondary = useColorModeValue("#FCEAEA", "navy.700");
+	const textColorPrimary = useColorModeValue("secondaryGray.900", "white");
+	const textColor = useColorModeValue("navy.700", "white");
+	const bgColor = useColorModeValue("white", "navy.700");
+	const brandStars = useColorModeValue("brand.500", "brand.400");
+	const textColorSecondary = "gray.400";
+	const bg = useColorModeValue("white", "navy.800");
+	const bgSecondary = useColorModeValue("#FCEAEA", "navy.700");
 
-  const { loading, withdrawls } = useSelector((state) => state.User);
-  const location = useLocation();
+	const {loading, withdrawls} = useSelector((state) => state.User);
+	const location = useLocation();
 
-  const [withdrawObj, setWithdrawObj] = useState({
-    amount: null,
-  });
+	const [withdrawObj, setWithdrawObj] = useState({
+		amount: null,
+	});
 
-  const defaultWithdrawlFee = 2;
-  console.log("Withdraw fund", withdrawObj);
+	const defaultWithdrawlFee = 2;
 
-  const changeHandler = (e) => {
-    setWithdrawObj({ ...withdrawObj, [e.target.name]: e.target.value });
-  };
+	const changeHandler = (e) => {
+		if(+e.target.value <= totalBalance && +e.target.value !== 0){
 
-  const dispatch = useDispatch();
-  const history = useHistory();
-  const toast = useToast();
+			setWithdrawObj({...withdrawObj, [e.target.name]: +e.target.value});
+		}
+		if(+e.target.value == 0){
+			setWithdrawObj({...withdrawObj, amount: null});
+		}
+		// setTotalBalance(+totalBalance - +e.target.value)
+	};
 
-  const [firstVariation, setFirstVariation] = useState(true);
-  const [variationShow, setVariationShow] = useState(false);
+	const dispatch = useDispatch();
+	const history = useHistory();
+	const toast = useToast();
 
-  const submitHandler = () => {
-    if (!withdrawObj.amount) {
-      toast({
-        title: "Amount Required",
-        description: "Please enter amount for withdraw!",
-        status: "error",
-        duration: 6000,
-        isClosable: true,
-        position: "top",
-      });
-    } else {
-      dispatch(createWithdraw(withdrawObj, toast));
-    }
-  };
+	const [firstVariation, setFirstVariation] = useState(true);
+	const [variationShow, setVariationShow] = useState(false);
 
-  const [limit, pageLimit] = useState(5);
+	const submitHandler = () => {
+		if (!withdrawObj.amount) {
+			toast({
+				title: "Amount Required",
+				description: "Please enter amount for withdraw!",
+				status: "error",
+				duration: 6000,
+				isClosable: true,
+				position: "top",
+			});
+		} else {
+			dispatch(createWithdraw(withdrawObj, toast));
+		}
+	};
 
-  const addQuery = (key, value) => {
-    let pathname = location.pathname;
-    let searchParams = new URLSearchParams(location.search);
-    searchParams.set(key, value);
-    history.push({
-      pathname: pathname,
-      search: searchParams.toString(),
-    });
-  };
+	const [limit, pageLimit] = useState(5);
 
-  const removeQuery = (key) => {
-    let pathname = location.pathname;
-    let searchParams = new URLSearchParams(location.search);
-    searchParams.delete(key);
-    history.push({
-      pathname: pathname,
-      search: searchParams.toString(),
-    });
-  };
+	const addQuery = (key, value) => {
+		let pathname = location.pathname;
+		let searchParams = new URLSearchParams(location.search);
+		searchParams.set(key, value);
+		history.push({
+			pathname: pathname,
+			search: searchParams.toString(),
+		});
+	};
 
-  useEffect(() => {
-    dispatch(
-      getAllWithdraws(
-        location.search ? location.search : `?limit=${limit}&skip=0`,
-        toast
-      )
-    );
-  }, [location.search]);
+	const removeQuery = (key) => {
+		let pathname = location.pathname;
+		let searchParams = new URLSearchParams(location.search);
+		searchParams.delete(key);
+		history.push({
+			pathname: pathname,
+			search: searchParams.toString(),
+		});
+	};
 
-  const handlePageClick = (offset, pageCount) => {
-    addQuery("skip", offset);
-  };
+	useEffect(() => {
+		dispatch(
+			getAllWithdraws(
+				location.search ? location.search : `?limit=${limit}&skip=0`,
+				toast
+			)
+		);
+	}, [location.search]);
 
-  return (
-    <Stack
-      width={"100%"}
-      direction={"column"}
-      alignItems={"center"}
-      spacing={10}
-      pt={{ base: "180px", md: "80px", xl: "80px" }}
-    >
-      {false && (
-        <VStack width={"100%"} alignItems={"center"} spacing={10}>
-          <VStack
-            width={"70%"}
-            py={"24px"}
-            px={"26px"}
-            background={bg}
-            borderRadius={"20px"}
-            spacing={4}
-          >
-            <HStack width={"100%"} justifyContent={"space-between"}>
-              <Heading
-                fontSize={"1.5rem"}
-                fontWeight={"500"}
-                color={textColorPrimary}
-              >
-                Withdraw Funds
-              </Heading>
-              <Text
-                fontSize={"0.875rem"}
-                fontWeight={"600"}
-                color={textColorPrimary}
-              >
-                My Balance: $0.00
-              </Text>
-            </HStack>
+	const handlePageClick = (offset, pageCount) => {
+		addQuery("skip", offset);
+	};
+	const {userAccount} = useSelector(state => state.User)
+	const [totalBalance, setTotalBalance] = useState(0)
+	useEffect(() => {
+		if (userAccount?.account) {
+			setTotalBalance(+userAccount?.account?.referralEarning + +userAccount?.account?.myEarning)
+		}
+	}, [userAccount?.account]);
 
-            <HStack
-              width={"100%"}
-              background={bgSecondary}
-              color={"#EB5F60"}
-              p={"10px"}
-              borderRadius={"0.358rem"}
-              mb={"16px !important"}
-            >
-              <Text>
-                You do not have enough funds in your account to complete this
-                operation.
-              </Text>
-            </HStack>
-          </VStack>
 
-          <Text color={"#EB5F60"}>
-            <b>Note:</b> Payouts Requested on Wednesday will be paid on Sunday
-            and withdraw requested on Sunday will be paid on Wednesday.
-          </Text>
-        </VStack>
-      )}
 
-      <Stack
-        direction="column"
-        w={{ base: "100%",md: "60%", lg: '50%' }}
-        background={bgColor}
-        borderRadius="20px"
-        mx={{ base: "auto", lg: "unset" }}
-        p={"20px"}
-        alignItems={"flex-start"}
-      >
-        <HStack width={"100%"} justifyContent={"space-between"}>
-          <Heading
-            fontSize={"1.5rem"}
-            fontWeight={"500"}
-            color={textColorPrimary}
-          >
-            Withdraw Funds
-          </Heading>
-          <Text
-            fontSize={"0.875rem"}
-            fontWeight={"600"}
-            color={textColorPrimary}
-          >
-            My Balance: $0.00
-          </Text>
-        </HStack>
-        <FormControl flexDirection={"column"} pt={4}>
-          <FormLabel
-            display="flex"
-            ms="4px"
-            fontSize="sm"
-            fontWeight="500"
-            color={textColor}
-            mb="8px"
-          >
-            Withdrawl Amount<Text color={brandStars}>*</Text>
-          </FormLabel>
+	return (
+		<Stack
+			width={"100%"}
+			direction={"column"}
+			alignItems={"center"}
+			spacing={10}
+			pt={{base: "180px", md: "80px", xl: "80px"}}
+		>
+			{false && (
+				<VStack width={"100%"} alignItems={"center"} spacing={10}>
+					<VStack
+						width={"70%"}
+						py={"24px"}
+						px={"26px"}
+						background={bg}
+						borderRadius={"20px"}
+						spacing={4}
+					>
+						<HStack width={"100%"} justifyContent={"space-between"}>
+							<Heading
+								fontSize={"1.5rem"}
+								fontWeight={"500"}
+								color={textColorPrimary}
+							>
+								Withdraw Funds
+							</Heading>
+							<Text
+								fontSize={"0.875rem"}
+								fontWeight={"600"}
+								color={textColorPrimary}
+							>
+								My Balance: ${totalBalance}
+							</Text>
+						</HStack>
 
-          <InputGroup
-            display={"flex"}
-            flexDirection={"row"}
-            alignItems={"center"}
-          >
-            <InputLeftElement
-              pointerEvents="none"
-              color="gray.300"
-              fontSize="1.2em"
-              children="$"
-              height={"100%"}
-            />
-            <Input
-              variant="auth"
-              fontSize="sm"
-              ms={{ base: "0px", md: "0px" }}
-              type="number"
-              name="amount"
-              placeholder="Enter Amount..."
-              fontWeight="500"
-              size="lg"
-              onChange={changeHandler}
-            />
-          </InputGroup>
+						<HStack
+							width={"100%"}
+							background={bgSecondary}
+							color={"#EB5F60"}
+							p={"10px"}
+							borderRadius={"0.358rem"}
+							mb={"16px !important"}
+						>
+							<Text>
+								You do not have enough funds in your account to complete this
+								operation.
+							</Text>
+						</HStack>
+					</VStack>
 
-          <FormLabel
-            display="flex"
-            ms="4px"
-            fontSize="sm"
-            fontWeight="500"
-            color={textColor}
-            mt="16px"
-            name="withdrawlFee"
-          >
-            Withdrawl Fee<Text color={brandStars}>*</Text>
-          </FormLabel>
-          <InputGroup
-            display={"flex"}
-            flexDirection={"row"}
-            alignItems={"center"}
-          >
-            <InputLeftElement
-              pointerEvents="none"
-              color="gray.300"
-              fontSize="1.2em"
-              children="$"
-              height="70%"
-            />
-            <Input
-              isDisabled
-              variant="auth"
-              fontSize="sm"
-              ms={{ base: "0px", md: "0px" }}
-              type="number"
-              name="amount"
-              mb="24px"
-              fontWeight="500"
-              size="lg"
-              value={defaultWithdrawlFee}
-            />
-          </InputGroup>
+					<Text color={"#EB5F60"}>
+						<b>Note:</b> Payouts Requested on Wednesday will be paid on Sunday
+						and withdraw requested on Sunday will be paid on Wednesday.
+					</Text>
+				</VStack>
+			)}
 
-          <Button
-            isLoading={loading}
-            fontSize="sm"
-            variant="brand"
-            fontWeight="500"
-            w="100%"
-            h="50"
-            mb="24px"
-            onClick={submitHandler}
-          >
-            Withdraw
-          </Button>
-        </FormControl>
-      </Stack>
+			<Stack
+				direction="column"
+				w={{base: "100%", md: "60%", lg: '50%'}}
+				background={bgColor}
+				borderRadius="20px"
+				mx={{base: "auto", lg: "unset"}}
+				p={"20px"}
+				alignItems={"flex-start"}
+			>
+				<HStack width={"100%"} justifyContent={"space-between"}>
+					<Heading
+						fontSize={"1.5rem"}
+						fontWeight={"500"}
+						color={textColorPrimary}
+					>
+						Withdraw Funds
+					</Heading>
+					<Text
+						fontSize={"0.875rem"}
+						fontWeight={"600"}
+						color={textColorPrimary}
+					>
+						My Balance: ${totalBalance}
+					</Text>
+				</HStack>
+				<FormControl flexDirection={"column"} pt={4}>
+					<FormLabel
+						display="flex"
+						ms="4px"
+						fontSize="sm"
+						fontWeight="500"
+						color={textColor}
+						mb="8px"
+					>
+						Withdrawl Amount<Text color={brandStars}>*</Text>
+					</FormLabel>
 
-      {withdrawls?.withdraws?.length > 0 ?
-    <VStack width={'100%'}>
-      <WithdrawTable
-        columnsData={withdrawTableData}
-        tableData={withdrawls?.withdraws}
-        addQuery={addQuery}
-        removeQuery={removeQuery}
-      />
-      <PaginatedItems
-        itemsPerPage={limit}
-        handlePageClickForApi={handlePageClick}
-        itemsCount={withdrawls?.pagination?.total}
-      />
-      </VStack>
-      :
-      ''
-    }
-    </Stack>
-  );
+					<InputGroup
+						display={"flex"}
+						flexDirection={"row"}
+						alignItems={"center"}
+					>
+						<InputLeftElement
+							pointerEvents="none"
+							color="gray.300"
+							fontSize="1.2em"
+							children="$"
+							height={"100%"}
+						/>
+						<Input
+							variant="auth"
+							fontSize="sm"
+							ms={{base: "0px", md: "0px"}}
+							type="number"
+							name="amount"
+							placeholder="Enter Amount..."
+							fontWeight="500"
+							size="lg"
+							value={withdrawObj.amount}
+							onChange={changeHandler}
+						/>
+					</InputGroup>
+
+					<FormLabel
+						display="flex"
+						ms="4px"
+						fontSize="sm"
+						fontWeight="500"
+						color={textColor}
+						mt="16px"
+						name="withdrawlFee"
+					>
+						Withdrawl Fee<Text color={brandStars}>*</Text>
+					</FormLabel>
+					<InputGroup
+						display={"flex"}
+						flexDirection={"row"}
+						alignItems={"center"}
+					>
+						<InputLeftElement
+							pointerEvents="none"
+							color="gray.300"
+							fontSize="1.2em"
+							children="$"
+							height="70%"
+						/>
+						<Input
+							isDisabled
+							variant="auth"
+							fontSize="sm"
+							ms={{base: "0px", md: "0px"}}
+							type="number"
+							name="amount"
+							mb="24px"
+							fontWeight="500"
+							size="lg"
+							value={defaultWithdrawlFee}
+						/>
+					</InputGroup>
+
+					<Button
+						isLoading={loading}
+						fontSize="sm"
+						variant="brand"
+						fontWeight="500"
+						w="100%"
+						h="50"
+						mb="24px"
+						onClick={submitHandler}
+					>
+						Withdraw
+					</Button>
+				</FormControl>
+			</Stack>
+
+			{withdrawls?.withdraws?.length > 0 ?
+				<VStack width={'100%'}>
+					<WithdrawTable
+						columnsData={withdrawTableData}
+						tableData={withdrawls?.withdraws}
+						addQuery={addQuery}
+						removeQuery={removeQuery}
+					/>
+					<PaginatedItems
+						itemsPerPage={limit}
+						handlePageClickForApi={handlePageClick}
+						itemsCount={withdrawls?.pagination?.total}
+					/>
+				</VStack>
+				:
+				''
+			}
+		</Stack>
+	);
 };
 
 export default Withdraw;

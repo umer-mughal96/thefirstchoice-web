@@ -53,25 +53,12 @@ export default function UserReports(props) {
   const { userAccount,referals } = useSelector(state => state.User)
   const [totalBalance , setTotalBalance] = useState(0)
   const [remainingEarning, setRemainingEarning] = useState(0);
-  console.log(remainingEarning);
-
-//new changes
-  // const myearning = null;
-  // const referalEarning = null;
-  // const totalEarning = null;
-
-  // totalEarning = myearning + referalEarning
-
-  
-
   const dispatch = useDispatch();
-  useEffect(() => {
-    dispatch(getUserAccount());
-  }, []);
   useEffect(() => {
 	if(userAccount?.account){
 		const membership = memberships.find((mem) => user?.membershipId == mem.membershipId)
-		setTotalBalance(+userAccount?.account?.referralEarning + +userAccount?.account?.myEarning)
+		const AddRefEarningMyEarning = +userAccount?.account?.referralEarning + +userAccount?.account?.myEarning;
+		setTotalBalance((AddRefEarningMyEarning - +userAccount?.account?.pendingWithdraw - (userAccount?.totalWithdraws * 2)) - +userAccount?.account?.totalWithdraw)
 		const total = membership?.packageAmount * 5 ;
 		const remaining = +userAccount?.account?.referralEarning + +userAccount?.account?.myEarning
 		setRemainingEarning(total - remaining);

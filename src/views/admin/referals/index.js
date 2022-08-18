@@ -29,75 +29,8 @@ const Referals = () => {
 	const {referals} = useSelector(s => s.User);
 	return (
 		<Stack pt={{base: "180px", md: "80px", xl: "80px"}} spacing={10}>
-			<Card
-				direction="column"
-				w="100%"
-				p="20px"
-				overflowX={{sm: "scroll", lg: "hidden"}}
-			>
-				<VStack width={"100%"} spacing={4} alignItems={"flex-start"}>
-					<HStack>
-						<Heading fontSize={"1.5rem"} fontWeight={"600"}>
-							Multilevel referals view{" "}
-							<span
-								style={{
-									fontWeight: "500",
-									fontSize: "0.875rem",
-									color: "#A4ADC7",
-								}}
-							>
-								until 10th level
-							</span>
-						</Heading>
-					</HStack>
-					<HStack
-						width={"100%"}
-						background={bg}
-						color={textColorPrimary}
-						p={"10px"}
-						borderRadius={"0.358rem"}
-					>
-						<Text>
-							You have 1 direct referral(s) and 0 total referral(s) until 9th
-							level.
-						</Text>
-					</HStack>
-					{/* <HStack width={'100%'} justifyContent={'flex-end'}>
-          <Button
-              fontSize='sm'
-              variant='brand'
-              fontWeight='500'
-              h='8'
-              >
-              View Sale
-            </Button>
-            <Button
-              fontSize='sm'
-              variant='brand'
-              fontWeight='500'
-              h='8'
-              >
-              Close all
-            </Button>
-            <Button
-              fontSize='sm'
-              variant='brand'
-              fontWeight='500'
-              h='8'
-              >
-              Expand all
-            </Button>
-          </HStack>
-          <HStack width={'100$'} justifyContent={'flex-start'}>
-            <UnorderedList width={'100%'} spacing={2}>
-             <ListItem color={textColorPrimary} fontWeight='500' fontSize='md' ml='0px'>
-              Ali12345
-             </ListItem>
-            </UnorderedList>
-          </HStack> */}
-				</VStack>
-			</Card>
-			<VStack width="100%" alignItems={'flex-start'} spacing={1}>
+
+			{referals?.referrals?.direct?.length > 0 && <VStack width="100%" alignItems={'flex-start'} spacing={1}>
 				<Heading fontSize={"1.3rem"} fontWeight={"600"}>
 					Direct
 				</Heading>
@@ -110,9 +43,9 @@ const Referals = () => {
 						tableData={referals?.referrals?.direct}
 					/>
 				</HStack>
-			</VStack>
+			</VStack>}
 
-			<VStack width="100%" alignItems={'flex-start'} spacing={1}>
+			{referals?.referrals?.lv1?.length > 0 && <VStack width="100%" alignItems={'flex-start'} spacing={1}>
 				<Heading fontSize={"1.3rem"} fontWeight={"600"}>
 					Level 1
 				</Heading>
@@ -125,7 +58,143 @@ const Referals = () => {
 						tableData={referals?.referrals?.lv1}
 					/>
 				</HStack>
-			</VStack>
+			</VStack>}
+
+
+			{referals?.referrals?.lv2?.length > 0 && <VStack width="100%" alignItems={'flex-start'} spacing={1}>
+				<Heading fontSize={"1.3rem"} fontWeight={"600"}>
+					Level 2
+				</Heading>
+				<Text fontSize={"0.875rem"} fontWeight={"500"} color={'#A4ADC7'}>
+					Total: {referals?.referrals?.lv2.length} affiliates
+				</Text>
+				<HStack width={"100%"}>
+					<ReferalsTable
+						columnsData={referalTableData}
+						tableData={referals?.referrals?.lv2}
+					/>
+				</HStack>
+			</VStack>}
+
+
+
+
+			{referals?.referrals?.lv3?.length > 0 && <VStack width="100%" alignItems={'flex-start'} spacing={1}>
+				<Heading fontSize={"1.3rem"} fontWeight={"600"}>
+					Level 3
+				</Heading>
+				<Text fontSize={"0.875rem"} fontWeight={"500"} color={'#A4ADC7'}>
+					Total: {referals?.referrals?.lv3.length} affiliates
+				</Text>
+				<HStack width={"100%"}>
+					<ReferalsTable
+						columnsData={referalTableData}
+						tableData={referals?.referrals?.lv3}
+					/>
+				</HStack>
+			</VStack>}
+
+
+
+			{referals?.referrals?.lv4?.length > 0 && <VStack width="100%" alignItems={'flex-start'} spacing={1}>
+				<Heading fontSize={"1.3rem"} fontWeight={"600"}>
+					Level 4
+				</Heading>
+				<Text fontSize={"0.875rem"} fontWeight={"500"} color={'#A4ADC7'}>
+					Total: {referals?.referrals?.lv4.length} affiliates
+				</Text>
+				<HStack width={"100%"}>
+					<ReferalsTable
+						columnsData={referalTableData}
+						tableData={referals?.referrals?.lv4}
+					/>
+				</HStack>
+			</VStack>}
+
+
+			{referals?.referrals?.lv5?.length > 0 && <VStack width="100%" alignItems={'flex-start'} spacing={1}>
+				<Heading fontSize={"1.3rem"} fontWeight={"600"}>
+					Level 5
+				</Heading>
+				<Text fontSize={"0.875rem"} fontWeight={"500"} color={'#A4ADC7'}>
+					Total: {referals?.referrals?.lv5.length} affiliates
+				</Text>
+				<HStack width={"100%"}>
+					<ReferalsTable
+						columnsData={referalTableData}
+						tableData={referals?.referrals?.lv5}
+					/>
+				</HStack>
+			</VStack>}
+
+
+			{referals?.referrals?.lv6?.length > 0 && <VStack width="100%" alignItems={'flex-start'} spacing={1}>
+				<Heading fontSize={"1.3rem"} fontWeight={"600"}>
+					Level 6
+				</Heading>
+				<Text fontSize={"0.875rem"} fontWeight={"500"} color={'#A4ADC7'}>
+					Total: {referals?.referrals?.lv6.length} affiliates
+				</Text>
+				<HStack width={"100%"}>
+					<ReferalsTable
+						columnsData={referalTableData}
+						tableData={referals?.referrals?.lv6}
+					/>
+				</HStack>
+			</VStack>}
+
+
+
+
+			{referals?.referrals?.lv7?.length > 0 && <VStack width="100%" alignItems={'flex-start'} spacing={1}>
+				<Heading fontSize={"1.3rem"} fontWeight={"600"}>
+					Level 7
+				</Heading>
+				<Text fontSize={"0.875rem"} fontWeight={"500"} color={'#A4ADC7'}>
+					Total: {referals?.referrals?.lv7.length} affiliates
+				</Text>
+				<HStack width={"100%"}>
+					<ReferalsTable
+						columnsData={referalTableData}
+						tableData={referals?.referrals?.lv7}
+					/>
+				</HStack>
+			</VStack>}
+
+
+
+			{referals?.referrals?.lv8?.length > 0 && <VStack width="100%" alignItems={'flex-start'} spacing={1}>
+				<Heading fontSize={"1.3rem"} fontWeight={"600"}>
+					Level 8
+				</Heading>
+				<Text fontSize={"0.875rem"} fontWeight={"500"} color={'#A4ADC7'}>
+					Total: {referals?.referrals?.lv8.length} affiliates
+				</Text>
+				<HStack width={"100%"}>
+					<ReferalsTable
+						columnsData={referalTableData}
+						tableData={referals?.referrals?.lv8}
+					/>
+				</HStack>
+			</VStack>}
+
+
+
+			{referals?.referrals?.lv9?.length > 0 && <VStack width="100%" alignItems={'flex-start'} spacing={1}>
+				<Heading fontSize={"1.3rem"} fontWeight={"600"}>
+					Level 9
+				</Heading>
+				<Text fontSize={"0.875rem"} fontWeight={"500"} color={'#A4ADC7'}>
+					Total: {referals?.referrals?.lv9.length} affiliates
+				</Text>
+				<HStack width={"100%"}>
+					<ReferalsTable
+						columnsData={referalTableData}
+						tableData={referals?.referrals?.lv9}
+					/>
+				</HStack>
+			</VStack>}
+
 		</Stack>
 	);
 };

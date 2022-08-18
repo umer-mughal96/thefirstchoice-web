@@ -24,6 +24,7 @@ import {
   // Assets
   import {MdCheckCircle, MdCancel, MdOutlineError} from "react-icons/md";
 import Moment from "components/moment";
+import {memberships} from "constants/membership";
   const ReferalsTable
 
    = (props) => {
@@ -51,7 +52,13 @@ import Moment from "components/moment";
     const textColor = useColorModeValue("secondaryGray.900", "white");
     const borderColor = useColorModeValue("gray.200", "whiteAlpha.100");
     const bg = useColorModeValue("#F4F7FE", "navy.700");
-    console.log(headerGroups)
+	const getPlanName= (id) => {
+		if(id){
+
+			return memberships.find((mem) => mem.membershipId == id).title
+		}
+		return '- - -'
+	}
     return (
         <Card
             direction='column'
@@ -113,7 +120,7 @@ import Moment from "components/moment";
                                   else if (cell.column.Header === "REGISTER DATE") {
                                     data = (
                                         <Text color={textColor} fontSize='sm' fontWeight='700'>
-                                            <Moment time={cell.value} />
+                                            {new Date(cell.value).toLocaleDateString()}
                                         </Text>
                                     );
                                 } else if (cell.column.Header === "PHONE") {
@@ -126,7 +133,7 @@ import Moment from "components/moment";
                                 else if (cell.column.Header === "PLANS") {
                                     data = (
                                         <Text color={textColor} fontSize='sm' fontWeight='700'>
-                                            {cell.value}
+                                            {getPlanName(cell?.value)}
                                         </Text>
                                     );
                                 }

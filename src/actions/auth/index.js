@@ -45,9 +45,8 @@ export const registerUser = (data, history, toast) => async (dispatch) => {
 	}
 };
 
-export const getMe = (toast) => async (dispatch) => {
+export const getMe = () => async (dispatch) => {
 	try {
-		dispatch({type: constants.GET_ME_REQUEST});
 		const res = await getMeService();
 		if (res.data.success == true) {
 			dispatch({type: constants.GET_ME_SUCCESS, payload: res.data.user})
@@ -56,18 +55,7 @@ export const getMe = (toast) => async (dispatch) => {
 
 	} catch (err) {
 		console.log(err.response.data.msg)
-		toast({
-			title: 'Account Info',
-			description: err.response.data.msg,
-			status: 'error',
-			duration: 40000,
-			isClosable: true,
-			position: 'top'
-		})
-		setTimeout(() => {
-
-			dispatch({type: constants.GET_ME_FAILED})
-		}, 4000)
+		dispatch({type: constants.GET_ME_FAILED})
 	}
 };
 
@@ -75,7 +63,6 @@ export const getMe = (toast) => async (dispatch) => {
 
 export const status = () => async (dispatch) => {
 	try {
-		dispatch({type: constants.USER_SESSION_REQUEST});
 		const res = await checkUserStatus()
 		if (res.data.success == true) {
 			dispatch({type: constants.USER_SESSION_SUCCESS})
@@ -172,8 +159,6 @@ export const updatePassword = (data, history, toast) => async (dispatch) => {
 	try {
 		dispatch({type: constants.VERIFY_PASSWORD_REQUEST});
 		const res = await updateUserService(data)
-		console.log("🚀 ~ file: auth.js ~ line 27 ~ recoveryUser ~ res", res.data)
-
 		if (res.data.success == true) {
 			toast({
 				title: 'Recover Account!',
@@ -206,11 +191,8 @@ export const getAllUsers = () => async (dispatch) => {
 	try {
 		dispatch({type: constants.VERIFY_PASSWORD_REQUEST});
 		const res = await getAllUserService()
-		console.log("🚀 ~ file: auth.js ~ line 27 ~ recoveryUser ~ res", res.data)
-
 	} catch (err) {
 		dispatch({type: constants.VERIFY_PASSWORD_FAILED, payload: err})
-		console.log("🚀 ~ file: auth.js ~ line 10 ~ registerUser ~ err", err)
 	}
 };
 
@@ -227,13 +209,12 @@ export const activateAccount = (token, history, toast) => async (dispatch) => {
 			isClosable: true,
 			position: 'top'
 		})
-		setTimeout(()=>{
+		setTimeout(() => {
 
 			history.push('/auth/sign-in')
-		},[2500])
+		}, [2500])
 
 	} catch (err) {
 		dispatch({type: constants.ACTIVATE_ACCOUNT_FAILED, payload: err})
-		console.log("🚀 ~ file: auth.js ~ line 10 ~ registerUser ~ err", err)
 	}
 };

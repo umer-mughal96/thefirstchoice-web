@@ -16,17 +16,10 @@ import { getAllReferalsService } from "services/user/user";
 
 export const getUserAccount = () => async (dispatch) => {
 	try {
-		dispatch({type: constants.GET_USER_REQUEST});
 		const res = await getUserAccountService()
-		console.log("🚀 ~ file: admin.js ~ line 10 ~ getUser ~ res", res)
-
-
 		if (res.data.success == true) {
-			const msg = 'Account Details Fetched Successfully'
 			dispatch({type: constants.GET_USER_SUCCESS, payload: res.data})
 		}
-
-
 	} catch (err) {
 		console.log("🚀 ~ file: auth.js ~ line 10 ~ registerUser ~ err", err)
 		dispatch({type: constants.GET_USER_FAILED})
@@ -191,8 +184,8 @@ export const buyUserMembership = (data , toast) => async (dispatch) => {
 	try {
 		dispatch({type: constants.BUY_MEMBERSHIP_REQUEST});
 		const res = await buyMembershipService(data)
+		
 		console.log("🚀 ~ file: admin.js ~ line 10 ~ Addfund ~ res", res)
-
 
 		if (res.data.success == true) {
 			dispatch({type: constants.BUY_MEMBERSHIP_SUCCESS, payload: res.data})
@@ -208,6 +201,7 @@ export const buyUserMembership = (data , toast) => async (dispatch) => {
 
 
 	} catch (err) {
+        console.log("🚀 ~ file: index.js ~ line 204 ~ buyUserMembership ~ err", err)
 		toast({
 			title: 'Membership!',
 			description: err.response.data.msg,
@@ -243,7 +237,11 @@ export const getAllUserMemberships = (data) => async (dispatch) => {
 export const createWithdraw = (data, toast) => async(dispatch) =>{
 	try {
 		dispatch({type: constants.WITHDRAW_FUND_REQUEST});
-		const res = await createWithdrawService(data);
+		const fee = 2 ;
+		const obj={
+			amount : data.amount - fee
+		}
+		const res = await createWithdrawService(obj);
 		console.log('create withdraw service', res)
 
 
@@ -310,7 +308,6 @@ export const getAllWithdraws = (query, toast) => async(dispatch) =>{
 
 export const getAllReferals = () => async(dispatch) =>{
 	try {
-		dispatch({type: constants.GET_ALL_REFERALS_REQUEST});
 		const res = await getAllReferalsService();
 		console.log('get all referal list', res)
 
