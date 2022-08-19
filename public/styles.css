@@ -108,7 +108,7 @@ body{
 
 .advantage-section {
     
-    background: linear-gradient(45deg, #2b108e, transparent), url(./advantage-bg.jpg);
+    background: url(./advantage-bg.jpg);
     /* opacity: .8; */
     position: absolute;
     content: "";
@@ -116,9 +116,8 @@ body{
     top: 0;
     width: 100%;
     height: 100%;
-    z-index: -1;
 }
-.advantage-section:after {
+/* .advantage-section:after {
     
     background-color: #2b108e;
     opacity: .8;
@@ -129,7 +128,7 @@ body{
     width: 100%;
     height: 100%;
     z-index: -1;
-}
+} */
 
 
 
