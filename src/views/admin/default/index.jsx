@@ -63,11 +63,24 @@ export default function UserReports(props) {
           userAccount?.totalWithdraws * 2 -
           +userAccount?.account?.totalWithdraw
       );
-      const total = membership?.packageAmount * 5;
-      const remaining =
-        +userAccount?.account?.referralEarning +
-        +userAccount?.account?.myEarning;
-      setRemainingEarning(total - remaining);
+      let total;
+      if (membership) {
+        total =
+          user?.accLimit == "2x"
+            ? membership?.packageAmount * 2
+            : user?.accLimit == "5x"
+            ? membership?.packageAmount * 5
+            : 0;
+        const remaining =
+          +userAccount?.account?.referralEarning +
+          +userAccount?.account?.myEarning;
+        setRemainingEarning(total - remaining);
+      } else {
+        const remaining =
+          +userAccount?.account?.referralEarning +
+          +userAccount?.account?.myEarning;
+        setRemainingEarning(0);
+      }
     }
   }, [userAccount?.account]);
 
@@ -85,7 +98,11 @@ export default function UserReports(props) {
           }
           name={user?.fullName}
           memberSince={new Date(user?.createdAt).toLocaleDateString()}
-          memberExpire={new Date(user?.activeMembershipRef?.expiry).toLocaleDateString()}
+          memberExpire={
+            user?.activeMembershipRef
+              ? new Date(user?.activeMembershipRef?.expiry).toLocaleDateString()
+              : "None"
+          }
         />
 
         <MiniStatistics
