@@ -83,7 +83,8 @@ const Default = (props) => {
 								}}
 								fontWeight={"500"}
 							>
-								Membership : (Expires {memberExpire ? memberExpire : '- - -'} )
+								
+								Membership : (Expires {memberExpire !== 'None' ? memberExpire : '- - -'} )
 							</StatNumber>
 						</VStack>
 					)}
