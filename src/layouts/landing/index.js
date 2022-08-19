@@ -23,7 +23,6 @@ import {
   UnorderedList,
   ListItem,
   Grid,
-  
 } from "@chakra-ui/react";
 import React, { useCallback, useState } from "react";
 // import AboutUs from "./components/AboutUs";
@@ -59,6 +58,7 @@ import Maturity1 from "../../assets/img/landing/maturity1.png";
 import Maturity2 from "../../assets/img/landing/maturity2.png";
 import MaturityCross from "../../assets/img/landing/cross.png";
 import RightArrowCard from "./components/RightArrowCard";
+import { useHistory } from "react-router-dom";
 
 const Index = () => {
   let amount = 0;
@@ -71,6 +71,7 @@ const Index = () => {
     weeklyProfit: 0,
     monthlyProfit: 0,
   });
+  const history = useHistory();
 
   const changeHandler = (e) => {
     console.log("calculator", e.target.value);
@@ -84,6 +85,7 @@ const Index = () => {
     }
   };
 
+
   const particlesInit = useCallback(async (engine) => {
     console.log(engine);
     // you can initiate the tsParticles instance (engine) here, adding custom shapes or presets
@@ -94,6 +96,7 @@ const Index = () => {
   const particlesLoaded = useCallback(async (container) => {
     await console.log(container);
   }, []);
+
   return (
     <>
       <Stack width={"100%"} display={{ base: "none", lg: "flex" }}>
@@ -822,18 +825,18 @@ const Index = () => {
           position={"relative"}
           alignItems={"flex-start"}
           py={"10"}
-          px={{ base: '2',md: "10", lg: "32" }}
+          px={{ base: "2", md: "10", lg: "32" }}
           overFlow={"hidden"}
         >
           <Heading color={"#fb9516"} fontSize={"30px"}>
             MATURITY OF ACCOUNT
           </Heading>
           <Text>
-            Account Matures when inome received is 3-times of capital investment
+            Account Matures when inome received is 2-times of capital investment
           </Text>
 
           <Stack
-            direction={"row"}
+            direction={{ base: "column", md: "row" }}
             width={"100%"}
             px={4}
             py={10}
@@ -891,33 +894,34 @@ const Index = () => {
             </Heading>
             <Text>Success start with proper plan</Text>
 
-            <Grid templateColumns={{base: 'repeat(1, 1fr)', md:'repeat(3, 1fr)',lg:'repeat(3, 1fr)', xl:'repeat(4, 1fr)' }}  gap={'40px'} pl={{base: '20', md: '0'}} py={4}>
-              <Stack direction={"column"} >
-                <RightArrowCard cardBg={"#FB9516"} cardDate={"May 2022"} />
-                <UnorderedList
-                  display={"flex"}
-                  flexDirection={"column"}
-                >
+            <Grid
+              templateColumns={{
+                base: "repeat(1, 1fr)",
+                md: "repeat(3, 1fr)",
+                lg: "repeat(3, 1fr)",
+                xl: "repeat(4, 1fr)",
+              }}
+              gap={"40px"}
+              pl={{ base: "20", md: "0" }}
+              py={4}
+            >
+              <Stack direction={"column"}>
+                <RightArrowCard cardBg={"#FB9516"} cardDate={"Sep 2022"} />
+                <UnorderedList display={"flex"} flexDirection={"column"}>
                   <ListItem>ROI in Investment</ListItem>
                   <ListItem>Referral Program</ListItem>
                 </UnorderedList>
               </Stack>
               <Stack direction={"column"}>
                 <RightArrowCard cardBg={"#E01A50"} cardDate={"April 2023"} />
-                <UnorderedList
-                  display={"flex"}
-                  flexDirection={"column"}
-                >
+                <UnorderedList display={"flex"} flexDirection={"column"}>
                   <ListItem>Launch TRC20 Token</ListItem>
                   <ListItem>Member get 1 TRC20 against $1 of incom</ListItem>
                 </UnorderedList>
               </Stack>
               <Stack direction={"column"}>
                 <RightArrowCard cardBg={"#FFC107"} cardDate={"Oct 2023"} />
-                <UnorderedList
-                  display={"flex"}
-                  flexDirection={"column"}
-                >
+                <UnorderedList display={"flex"} flexDirection={"column"}>
                   <ListItem>List TRC20 In Multiple exchanges</ListItem>
                   <ListItem>
                     Buy ,Sell and Trade TRC20 in digital exchanges
@@ -926,20 +930,14 @@ const Index = () => {
               </Stack>
               <Stack direction={"column"}>
                 <RightArrowCard cardBg={"#28A745"} cardDate={"Jan 2024"} />
-                <UnorderedList
-                  display={"flex"}
-                  flexDirection={"column"}
-                >
+                <UnorderedList display={"flex"} flexDirection={"column"}>
                   <ListItem>Launch TRC20 ecosystem</ListItem>
                   <ListItem>Ecommerce Platform</ListItem>
                 </UnorderedList>
               </Stack>
               <Stack direction={"column"}>
                 <RightArrowCard cardBg={"#FD7E14"} cardDate={"July 2024"} />
-                <UnorderedList
-                  display={"flex"}
-                  flexDirection={"column"}
-                >
+                <UnorderedList display={"flex"} flexDirection={"column"}>
                   <ListItem>Gaming</ListItem>
                   <ListItem>Ecommerce Platform</ListItem>
                 </UnorderedList>
@@ -1115,16 +1113,21 @@ const Index = () => {
             w={"full"}
             px={"3"}
             pb={"5"}
+            pl={{ md: "60px", lg: "0" }}
           >
             <Image src={referralImg} display={{ base: "none", md: "block" }} />
-            <VStack alignItems={"flex-start"} w={"full"} pl={"10"}>
+            <VStack
+              alignItems={"flex-start"}
+              w={"full"}
+              pl={{ base: "0", md: "6", lg: "10" }}
+            >
               <Text color={"#f50"} fontSize={{ md: "1.25rem", lg: "1.5rem" }}>
                 REFERRAL COMMISSION AND
               </Text>
               <Heading fontSize={{ md: "2.5rem", lg: "3.125rem" }}>
                 MEMBERSHIP LEVEL
               </Heading>
-              <Text>
+              <Text pr={"30px"}>
                 Refferal Commmission and Membership Levels are of 10 levels as
                 below
               </Text>
@@ -1132,6 +1135,7 @@ const Index = () => {
               <Stack
                 direction={{ base: "column", lg: "row" }}
                 justifyContent={"space-between"}
+                alignItems={{ base: "center", md: "normal" }}
                 w={"full"}
               >
                 <Stack direction={{ base: "row", lg: "column" }} spacing={"0"}>
@@ -1537,10 +1541,8 @@ const Index = () => {
 
         {/* signup-section */}
         <VStack
-          px={{ base: "4", md: "16", lg: "32" }}
           className="advantage-section"
           bgImage={signupBg}
-          py={{ base: "16", lg: "32" }}
           bgRepeat={"no-repeat"}
           bgSize={"cover"}
           bgPosition={"center"}
@@ -1548,11 +1550,13 @@ const Index = () => {
           mb={"10"}
         >
           <Stack
+            py={{ base: "16", lg: "32" }}
+            px={{ base: "4", md: "16", lg: "32" }}
             direction={{ base: "column", md: "row" }}
             w={"full"}
-            px={{ base: 2, md: 0, lg: "32" }}
             justifyContent={"space-between"}
             spacing={4}
+            background={"linear-gradient(45deg, #2b108e, transparent)"}
           >
             <VStack alignItems={"flex-start"} spacing={{ base: 4, md: 0 }}>
               <Text
@@ -1576,13 +1580,8 @@ const Index = () => {
               </Text>
             </VStack>
             <VStack justifyContent={"center"}>
-              <Button
-                className="sign_up_btn"
-                // borderColor={'#f50'}
-                // borderWidth={'2px'}
-                // bg={'linear-gradient(90deg,#e45b2d,#f07921 33%,#fc9715'}
-              >
-                SIGNUP NOW <ArrowForwardIcon />{" "}
+              <Button className="sign_up_btn" onClick={()=> history.push('/auth/sign-up')}>
+                SIGNUP NOW <ArrowForwardIcon />
               </Button>
             </VStack>
           </Stack>
