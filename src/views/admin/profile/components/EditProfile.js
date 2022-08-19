@@ -63,12 +63,7 @@ const EditProfile = () => {
 				<HStack spacing={6}>
 					<WrapItem>
 						<Avatar size='xl' name={user?.fullName} src={showImage ? showImage : user?.profileImage} />
-						<Image
-							boxSize='100px'
-							objectFit='cover'
-							src={user?.profileImage}
-							alt='img'
-						/>
+						<img src='http://localhost:8000/profile-1660813822154.jpeg' alt="img" />
 					</WrapItem>
 					<VStack alignItems={'flex-start'}>
 						<input
