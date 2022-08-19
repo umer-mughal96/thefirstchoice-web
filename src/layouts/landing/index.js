@@ -77,9 +77,9 @@ const Index = () => {
     if (e.target.value) {
       setCalObj({
         ...calObj,
-        dailyProfit: e.target.value * 0.55,
-        weeklyProfit: e.target.value * 0.55 * 7,
-        monthlyProfit: e.target.value * 0.55 * 30,
+        dailyProfit: ((e.target.value * 0.55) / 100).toFixed(3),
+        weeklyProfit: ((e.target.value * 0.55 * 7) / 100).toFixed(3),
+        monthlyProfit: ((e.target.value * 0.55 * 30) / 100).toFixed(3),
       });
     }
   };
