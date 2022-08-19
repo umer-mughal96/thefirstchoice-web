@@ -24,9 +24,11 @@ const VerifyAccount = (props) => {
   const dispatch = useDispatch();
   const history = useHistory();
 
+  const toast = useToast()
+  
   const query = new URLSearchParams(props.location.search);
   const token = query.get("token");
-  const toast = useToast()
+
 
   useEffect(() => {
     if (token != "") dispatch(activateAccount(token, history, toast));

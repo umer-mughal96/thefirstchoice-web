@@ -3,8 +3,11 @@ import { Button, Heading, HStack, Image, Stack, Text } from "@chakra-ui/react";
 import logo from "../../../../assets/img/landing/logo.png";
 import { useHistory } from "react-router-dom";
 
-const Header = () => {
+const Header = (props) => {
   const history = useHistory();
+
+  // const query = new URLSearchParams(props.location.search);
+  // const token = query.get("token");
 
   useEffect(() => {
     window.addEventListener("scroll", isSticky);
@@ -51,7 +54,7 @@ const Header = () => {
         />
         <HStack spacing={"10"}>
           <HStack>
-            <Text>HOME</Text>{" "}
+            <Text >HOME</Text>{" "}
           </HStack>
           <HStack>
             <Text>ABOUT</Text>{" "}
@@ -81,7 +84,7 @@ const Header = () => {
               px={"3.188rem"}
               py={"1.5rem"}
               bgGradient="linear(to-r, #750075, #e40015)"
-              onClick={() => history.push("/auth/sign-up")}
+              onClick={() => history.push("/auth/sign-up?ref=admin")}
             >
               JOIN US
             </Button>

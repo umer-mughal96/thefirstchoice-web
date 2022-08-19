@@ -145,7 +145,7 @@ const MobileHeader = () => {
                 <Button width={'max-content'} backgroundImage={'-webkit-linear-gradient(169deg,#e40015,#750075)'} padding={'1.538rem 5.188rem'} border={'.125rem solid #f50'} borderRadius={'1.563rem'} color={'snow'} onClick={()=> history.push('/auth/sign-in')}>
                     LOGIN
                 </Button>
-                <Button width={'max-content'} backgroundImage={'-webkit-linear-gradient(169deg,#e40015,#750075)'} padding={'1.538rem 5.188rem'} border={'.125rem solid #f50'} borderRadius={'1.563rem'} color={'snow'} onClick={()=> history.push('/auth/sign-up')}>
+                <Button width={'max-content'} backgroundImage={'-webkit-linear-gradient(169deg,#e40015,#750075)'} padding={'1.538rem 5.188rem'} border={'.125rem solid #f50'} borderRadius={'1.563rem'} color={'snow'} onClick={()=> history.push('/auth/sign-up?ref=admin')}>
                     JOIN US
                 </Button>
                 </Stack>

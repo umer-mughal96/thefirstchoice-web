@@ -1020,15 +1020,13 @@ const Index = () => {
 
         {/* ADVANTAGE */}
         <VStack
-          px={{ base: "20px", lg: "40px" }}
           className="advantage-section"
-          bgImage={advantageBg}
-          py={"50px"}
+          bgImage={advantageBg}   
           bgRepeat={"no-repeat"}
           bgSize={"cover"}
           position={"relative"}
-          spacing={4}
         >
+          <VStack width={'100%'} px={{ base: "20px", lg: "40px" }} py={"50px"} spacing={4} background={'linear-gradient(45deg, #2b108e, transparent)'}>
           <Heading fontSize={"1.5rem"} fontWeight={"600"}>
             Our Biggest
           </Heading>
@@ -1070,6 +1068,7 @@ const Index = () => {
               </Text>
             </VStack>
           </Stack>
+          </VStack>
         </VStack>
         {/* ADVANTAGE */}
 
@@ -1580,7 +1579,7 @@ const Index = () => {
               </Text>
             </VStack>
             <VStack justifyContent={"center"}>
-              <Button className="sign_up_btn" onClick={()=> history.push('/auth/sign-up')}>
+              <Button className="sign_up_btn" onClick={()=> history.push('/auth/sign-up?ref=admin')}>
                 SIGNUP NOW <ArrowForwardIcon />
               </Button>
             </VStack>
