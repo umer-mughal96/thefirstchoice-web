@@ -1,11 +1,13 @@
 import { Box, Heading, Image, Stack, Text } from "@chakra-ui/react";
 import { faAddressBook } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import React from "react";
+import React, { useState } from "react";
 import AboutBg from "../../assets/img/landing/about-bg.jpg";
 
 
 const index = () => {
+
+  const [time, setTime] = useState()
   return (
     <Stack
       direction={"row"}

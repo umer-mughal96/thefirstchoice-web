@@ -28,6 +28,7 @@ import React, { useCallback, useState } from "react";
 // import AboutUs from "./components/AboutUs";
 
 // new Imports to check! not cleared
+import lottie from "lottie-web";
 import { ArrowForwardIcon } from "@chakra-ui/icons";
 import calclogo from "../../assets/img/landing/icons/calclogo.png";
 import METAVEST from "../../assets/img/landing/METAVEST3X.jpg";
@@ -52,8 +53,10 @@ import investors from "../../assets/img/landing/icons/investors.png";
 import Header from "./components/header/Header";
 import MobileHeader from "./components/mobileHeader";
 import { loadFull } from "tsparticles";
-import Particles from "react-particles";
-
+import Lottie from "lottie-react";
+import AboutBg from "../../assets/69760-currency.json";
+import MobileBg from "../../assets/mobImg.json";
+import MessageBg from "../../assets/messagebg.json";
 import Maturity1 from "../../assets/img/landing/maturity1.png";
 import Maturity2 from "../../assets/img/landing/maturity2.png";
 import MaturityCross from "../../assets/img/landing/cross.png";
@@ -61,10 +64,7 @@ import RightArrowCard from "./components/RightArrowCard";
 import { useHistory } from "react-router-dom";
 
 const Index = () => {
-  let amount = 0;
-  // const [dailyProfit, setDailyProfit] = useState(0);
-  // const [weeklyProfit, setWeeklyProfit] = useState(0);
-  // const [monthlyProfit, setMonthlyProfit] = useState(0);
+
 
   const [calObj, setCalObj] = useState({
     dailyProfit: 0,
@@ -502,7 +502,9 @@ const Index = () => {
                   fontWeight={"600"}
                   textAlign={"center"}
                 >
-                  2/30 WITHDRAWALS
+                  WITHDRAWALS
+                  <br/>
+                  <span style={{fontSize: '1rem'}}>(twice a month)</span>
                 </Text>
               </VStack>
               <VStack width={"185px"}>
@@ -524,7 +526,7 @@ const Index = () => {
                   fontWeight={"600"}
                   textAlign={"center"}
                 >
-                  2XRETURNS
+                  2X RETURNS
                 </Text>
               </VStack>
             </Stack>
@@ -813,7 +815,8 @@ const Index = () => {
           </VStack>
 
           <VStack width={{ base: "100%", md: "100%", lg: "48%" }}>
-            <Image src={METAVEST} w={"full"} h={"684px"} />
+            {/* <Image src={METAVEST} w={"full"} h={"684px"} /> */}
+            <Lottie animationData={AboutBg} loop={true} />
           </VStack>
         </Stack>
 
@@ -1442,8 +1445,9 @@ const Index = () => {
               </Text>
             </HStack>
           </VStack>
-          <VStack alignItems={"flex-end"}>
-            <Image src={SmartPhone} w={"full"} />
+          <VStack alignItems={"flex-end"} >
+            {/* <Image src={SmartPhone} w={"full"} /> */}
+            <Lottie animationData={MobileBg} style={{maxHeight: '500px', width: '100%'}} loop={true} />
           </VStack>
         </Stack>
 
@@ -1615,7 +1619,8 @@ const Index = () => {
             justifyContent={"space-between"}
           >
             <VStack flex={"1"} alignItems={"flex-start"}>
-              <Image src={contactus} />
+              {/* <Image src={contactus} /> */}
+            <Lottie animationData={MessageBg} loop={true} />
             </VStack>
             <VStack flex={"1"} alignItems={"center"}>
               <VStack
