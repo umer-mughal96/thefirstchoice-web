@@ -7,11 +7,14 @@ export const buttonStyles = {
         boxShadow: "45px 76px 113px 7px rgba(112, 144, 176, 0.08)",
         transition: ".25s all ease",
         boxSizing: "border-box",
+        _hover: {
+          boxShadow: "none",
+        },
         _focus: {
           boxShadow: "none",
         },
         _active: {
-          boxShadow: "none",
+          boxShadow: "none !important",
         },
       },
       variants: {

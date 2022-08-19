@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Button, Heading, HStack, Image, Stack, Text } from "@chakra-ui/react";
+import { background, Button, Heading, HStack, Image, Stack, Text } from "@chakra-ui/react";
 import logo from "../../../../assets/img/landing/logo.png";
 import { useHistory } from "react-router-dom";
 
@@ -73,9 +73,11 @@ const Header = (props) => {
               px={"3.188rem"}
               py={"1.5rem"}
               bgGradient="linear(to-r, #750075, #e40015)"
+              _hover={{background: 'linear(to-r, #750075, #e40015)', opacity: '0.9'}}
+              _active={{background: 'linear(to-r, #750075, #e40015)', opacity: '0.9'}}
               onClick={() => history.push("/auth/sign-in")}
             >
-              Login
+              LOGIN
             </Button>
             <Button
               borderWidth={"2px"}
@@ -84,6 +86,8 @@ const Header = (props) => {
               px={"3.188rem"}
               py={"1.5rem"}
               bgGradient="linear(to-r, #750075, #e40015)"
+              _hover={{background: 'linear(to-r, #750075, #e40015)', opacity: '0.9'}}
+              _active={{background: 'linear(to-r, #750075, #e40015)', opacity: '0.9'}}
               onClick={() => history.push("/auth/sign-up?ref=admin")}
             >
               JOIN US

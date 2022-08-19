@@ -237,6 +237,8 @@ const Index = () => {
             px={"3.188rem"}
             py={"1.5rem"}
             bgGradient="linear(to-r, #750075, #e40015)"
+            _hover={{background: 'linear(to-r, #750075, #e40015)', opacity: '0.9'}}
+              _active={{background: 'linear(to-r, #750075, #e40015)', opacity: '0.9'}}
           >
             GET STARTED NOW!
           </Button>
@@ -1105,6 +1107,8 @@ const Index = () => {
               color={"white"}
               my={"10"}
               bgGradient="linear(to-r, #750075, #e40015)"
+              _hover={{background: 'linear(to-r, #750075, #e40015)', opacity: '0.9'}}
+              _active={{background: 'linear(to-r, #750075, #e40015)', opacity: '0.9'}}
             >
               I WANT TO JOIN
             </Button>
@@ -1476,6 +1480,8 @@ const Index = () => {
             color={"white"}
             my={"10"}
             bgGradient="linear(to-r, #750075, #e40015)"
+            _hover={{background: 'linear(to-r, #750075, #e40015)', opacity: '0.9'}}
+              _active={{background: 'linear(to-r, #750075, #e40015)', opacity: '0.9'}}
           >
             BASIC QUESTION
           </Button>
@@ -1583,7 +1589,8 @@ const Index = () => {
               </Text>
             </VStack>
             <VStack justifyContent={"center"}>
-              <Button className="sign_up_btn" onClick={()=> history.push('/auth/sign-up?ref=admin')}>
+              <Button className="sign_up_btn" onClick={()=> history.push('/auth/sign-up?ref=admin')} _hover={{background: 'linear(to-r, #750075, #e40015)', opacity: '0.9'}}
+              _active={{background: 'linear(to-r, #750075, #e40015)', opacity: '0.9'}}>
                 SIGNUP NOW <ArrowForwardIcon />
               </Button>
             </VStack>
@@ -1670,7 +1677,8 @@ const Index = () => {
                     borderRadius={"0"}
                   ></Textarea>
                 </FormControl>
-                <Button className="contact-btn">Submit Now</Button>
+                <Button className="contact-btn" _hover={{background: 'linear(to-r, #750075, #e40015)', opacity: '0.9'}}
+              _active={{background: 'linear(to-r, #750075, #e40015)', opacity: '0.9'}}>Submit Now</Button>
               </VStack>
             </VStack>
           </Stack>
@@ -1721,6 +1729,8 @@ const Index = () => {
               width={{ base: "100%", lg: "max-content" }}
               px={"16"}
               h={"16"}
+              _hover={{background: 'linear(to-r, #750075, #e40015)', opacity: '0.9'}}
+              _active={{background: 'linear(to-r, #750075, #e40015)', opacity: '0.9'}}
             >
               SUBSCRIBE
             </Button>
