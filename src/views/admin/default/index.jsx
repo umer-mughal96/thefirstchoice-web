@@ -58,12 +58,18 @@ export default function UserReports(props) {
       const membership = memberships.find(
         (mem) => user?.membershipId == mem.membershipId
       );
-
-      if (membership) { 
-         const remaining =
-        +userAccount?.account?.referralEarning +
-        +userAccount?.account?.myEarning;
-        setRemainingEarning(userAccount?.account?.totalBalance - remaining);
+      let total =
+        user?.accLimit == "2x"
+          ? membership?.packageAmount * 2
+          : user?.accLimit == "5x"
+          ? membership?.packageAmount * 5
+          : 0;
+		  console.log(total)
+      if (membership) {
+        const remaining =
+          +userAccount?.account?.referralEarning +
+          +userAccount?.account?.myEarning;
+        setRemainingEarning(total - remaining);
       } else {
         setRemainingEarning(0);
       }
