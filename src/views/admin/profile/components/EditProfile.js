@@ -62,7 +62,7 @@ const EditProfile = () => {
 			>
 				<HStack spacing={6}>
 					<WrapItem>
-						<Avatar size='xl' name={user?.fullName} src={showImage ? showImage : user?.profileImage} />
+						<Avatar size='xl' name={user?.fullName} src={user?.profileImage} />
 					</WrapItem>
 					<VStack alignItems={'flex-start'}>
 						<input
@@ -75,6 +75,7 @@ const EditProfile = () => {
 								const data = new FormData();
 								data.append("profile", e.target.files[0]);
 								setShowImage(URL.createObjectURL(e.target.files[0]));
+								console.log('image Data',data)
 								dispatch(uploadUserProfileImage(data))
 							}}
 						/>
