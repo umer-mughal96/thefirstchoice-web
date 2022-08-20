@@ -244,7 +244,7 @@ export default function HeaderLinks(props) {
               borderRadius='8px'
               px='14px'
               onClick={()=> history.push('/user/profile')}>
-              <Text fontSize='sm'>Profile Settings</Text>
+              <Text fontSize='sm' color={textColor}>Profile Settings</Text>
             </MenuItem>
             {/* <MenuItem
               _hover={{ bg: "none" }}

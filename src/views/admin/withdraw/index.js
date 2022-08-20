@@ -37,7 +37,7 @@ const Withdraw = () => {
 	const bg = useColorModeValue("white", "navy.800");
 	const bgSecondary = useColorModeValue("#FCEAEA", "navy.700");
 
-	const {loading, withdrawls} = useSelector((state) => state.User);
+	const {loading, withdrawls, userAccount} = useSelector((state) => state.User);
 	const location = useLocation();
 
 	const [withdrawObj, setWithdrawObj] = useState({
@@ -47,7 +47,7 @@ const Withdraw = () => {
 	const defaultWithdrawlFee = 2;
 
 	const changeHandler = (e) => {
-		if(+e.target.value <= totalBalance && +e.target.value !== 0){
+		if(+e.target.value <= userAccount?.account?.totalBalance && +e.target.value !== 0){
 
 			setWithdrawObj({...withdrawObj, [e.target.name]: +e.target.value});
 		}
@@ -112,7 +112,6 @@ const Withdraw = () => {
 	const handlePageClick = (offset, pageCount) => {
 		addQuery("skip", offset);
 	};
-	const {userAccount} = useSelector(state => state.User)
 	const [totalBalance, setTotalBalance] = useState(0)
 	useEffect(() => {
 		if (userAccount?.account) {
@@ -153,7 +152,7 @@ const Withdraw = () => {
 								fontWeight={"600"}
 								color={textColorPrimary}
 							>
-								My Balance: ${totalBalance}
+								My Balance: ${userAccount?.account?.totalBalance}
 							</Text>
 						</HStack>
 
@@ -201,7 +200,7 @@ const Withdraw = () => {
 						fontWeight={"600"}
 						color={textColorPrimary}
 					>
-						My Balance: ${totalBalance}
+						My Balance: ${userAccount?.account?.totalBalance}
 					</Text>
 				</HStack>
 				<FormControl flexDirection={"column"} pt={4}>
