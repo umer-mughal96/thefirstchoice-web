@@ -1625,11 +1625,11 @@ const Index = () => {
             direction={{ base: "column", lg: "row" }}
             justifyContent={"space-between"}
           >
-            <VStack flex={"1"} alignItems={"flex-start"}>
+            <VStack flex={"1"} alignItems={{ md: 'center',lg:"flex-start"}} justifyContent={'flex-start'}>
               {/* <Image src={contactus} /> */}
             <Lottie animationData={MessageBg} loop={true} />
             </VStack>
-            <VStack flex={"1"} alignItems={"center"}>
+            <VStack flex={"1"} alignItems={"center"} py={10}>
               <VStack
                 w={"80%"}
                 px={"0.875rem"}

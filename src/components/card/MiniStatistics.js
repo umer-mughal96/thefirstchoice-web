@@ -55,9 +55,9 @@ const Default = (props) => {
 				>
 					<StatLabel
 						lineHeight="100%"
-						color={rank || referalLink ? textColor : textColorSecondary}
+						color={memberSince || referalLink ? textColor : textColorSecondary}
 						fontSize={{
-							base: rank || referalLink ? "2xl" : "sm",
+							base: memberSince || referalLink ? "2xl" : "sm",
 						}}
 						fontWeight={"500"}
 					>
@@ -69,7 +69,7 @@ const Default = (props) => {
 							<StatNumber
 								color={textColorSecondary}
 								fontSize={{
-									base: rank || referalLink ? "sm" : "2xl",
+									base: "sm"
 								}}
 								fontWeight={"500"}
 							>
@@ -77,9 +77,9 @@ const Default = (props) => {
 							</StatNumber>
 
 							<StatNumber
-								color={rank || referalLink ? textColorSecondary : textColor}
+								color={memberSince || referalLink ? textColorSecondary : textColor}
 								fontSize={{
-									base: rank || referalLink ? "sm" : "2xl",
+									base: "sm"
 								}}
 								fontWeight={"500"}
 							>

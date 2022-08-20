@@ -221,11 +221,11 @@ export const getAllUserMemberships = (data) => async (dispatch) => {
 export const createWithdraw = (data, toast) => async(dispatch) =>{
 	try {
 		dispatch({type: constants.WITHDRAW_FUND_REQUEST});
-		const fee = 2 ;
-		const obj={
-			amount : data.amount - fee
-		}
-		const res = await createWithdrawService(obj);
+		// const fee = 2 ;
+		// const obj={
+		// 	amount : data.amount - fee
+		// }
+		const res = await createWithdrawService(data);
 		console.log('create withdraw service', res)
 
 
