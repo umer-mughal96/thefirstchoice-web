@@ -21,11 +21,15 @@ import {useState} from "react";
 import {useDispatch, useSelector} from "react-redux";
 
 const EditProfile = () => {
+	const chooseTextColor = useColorModeValue("#1B254B", "white");
 	const textColor = useColorModeValue("navy.700", "white");
 	const bgColor = useColorModeValue("white", "navy.800");
 	const bgField = useColorModeValue("#F4F7FE", "navy.700");
 	const [profileImage, setProfileImage] = useState("");
 	const dispatch = useDispatch()
+
+	const [pImage, setPImage] = useState('')
+    console.log("🚀 ~ file: EditProfile.js ~ line 32 ~ EditProfile ~ pImage", pImage)
 
 	const [showImage, setShowImage] = useState(null);
 	const {loading, user} = useSelector(state => state.Auth)
@@ -34,6 +38,7 @@ const EditProfile = () => {
 		phoneNumber: ''
 	})
 
+	console.log('user profile Image', user?.profileImage)
 
 
 	const changeHandler = (e) => {
@@ -67,15 +72,17 @@ const EditProfile = () => {
 					<VStack alignItems={'flex-start'}>
 						<input
 							type="file"
-							className=""
+							className="choose-file"
 							id="avatar"
 							accept="image/x-png, image/gif, image/jpeg"
 							name="avatar"
+							style={{color: chooseTextColor}}
 							onChange={(e) => {
 								const data = new FormData();
 								data.append("profile", e.target.files[0]);
 								setShowImage(URL.createObjectURL(e.target.files[0]));
 								console.log('image Data',data)
+								console.log('fontmada',data)
 								dispatch(uploadUserProfileImage(data))
 							}}
 						/>

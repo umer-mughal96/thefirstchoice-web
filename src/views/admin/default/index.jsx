@@ -48,37 +48,29 @@ export default function UserReports(props) {
   const { userAccount, referals } = useSelector((state) => state.User);
   const [totalBalance, setTotalBalance] = useState(0);
   const [remainingEarning, setRemainingEarning] = useState(0);
+
+  console.log("remianing earning", remainingEarning);
+
   const dispatch = useDispatch();
+
   useEffect(() => {
     if (userAccount?.account) {
       const membership = memberships.find(
         (mem) => user?.membershipId == mem.membershipId
       );
-      const AddRefEarningMyEarning =
-        +userAccount?.account?.referralEarning +
-        +userAccount?.account?.myEarning;
-      setTotalBalance(
-        AddRefEarningMyEarning -
-          +userAccount?.account?.pendingWithdraw -
-          userAccount?.totalWithdraws * 2 -
-          +userAccount?.account?.totalWithdraw
-      );
-      let total;
+      let total =
+        user?.accLimit == "2x"
+          ? membership?.packageAmount * 2
+          : user?.accLimit == "5x"
+          ? membership?.packageAmount * 5
+          : 0;
+		  console.log(total)
       if (membership) {
-        total =
-          user?.accLimit == "2x"
-            ? membership?.packageAmount * 2
-            : user?.accLimit == "5x"
-            ? membership?.packageAmount * 5
-            : 0;
         const remaining =
           +userAccount?.account?.referralEarning +
           +userAccount?.account?.myEarning;
         setRemainingEarning(total - remaining);
       } else {
-        const remaining =
-          +userAccount?.account?.referralEarning +
-          +userAccount?.account?.myEarning;
         setRemainingEarning(0);
       }
     }
@@ -103,6 +95,7 @@ export default function UserReports(props) {
               ? new Date(user?.activeMembershipRef?.expiry).toLocaleDateString()
               : "None"
           }
+          accountLimit={user?.accLimit}
         />
 
         <MiniStatistics
@@ -143,7 +136,7 @@ export default function UserReports(props) {
             />
           }
           name="TOTAL BALANCE"
-          value={totalBalance}
+          value={userAccount?.account?.totalBalance}
         />
         <MiniStatistics
           startContent={
