@@ -30,7 +30,8 @@ const Default = (props) => {
 		memberSince,
 		memberExpire,
 		referalLink,
-		accountLimit
+		accountLimit,
+		membershipStatus
 	} = props;
 	const textColor = useColorModeValue("secondaryGray.900", "white");
 	const textColorSecondary = "secondaryGray.600";
@@ -85,7 +86,7 @@ const Default = (props) => {
 								fontWeight={"500"}
 							>
 								
-								Membership :  {memberExpire !== 'None' ? `(Expires ${memberExpire})` : 'Expired'} 
+								Membership :  {membershipStatus == false ? 'No membership' : memberExpire !== 'None' ? `(Expires ${memberExpire})` : 'Expired'} 
 							</StatNumber>
 							<StatNumber
 								color={textColorSecondary}

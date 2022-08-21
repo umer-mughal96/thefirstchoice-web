@@ -96,6 +96,7 @@ export default function UserReports(props) {
               : "None"
           }
           accountLimit={user?.accLimit}
+          membershipStatus={user?.isMembershipActive}
         />
 
         <MiniStatistics
