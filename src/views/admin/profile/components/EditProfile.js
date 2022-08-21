@@ -12,7 +12,7 @@ import {
   useColorModeValue,
   VStack,
   WrapItem,
-  useToast
+  useToast,
 } from "@chakra-ui/react";
 import { updateAccountDetails } from "actions/user";
 import { uploadUserProfileImage } from "actions/user";
@@ -31,28 +31,38 @@ const EditProfile = () => {
   const dispatch = useDispatch();
   const toast = useToast();
 
-
   const config = {
     bucketName: process.env.bucketname,
-	region: 'YOUR_REGION_NAME',
+    region: "YOUR_REGION_NAME",
     accessKeyId: process.env.AWSAccessKeyId,
     secretAccessKey: process.env.AWSSecretKey,
   };
 
-
   const [selectedFile, setSelectedFile] = useState(null);
-  
+  console.log(
+    "🚀 ~ file: EditProfile.js ~ line 44 ~ EditProfile ~ selectedFile",
+    selectedFile
+  );
+
   const handleFileInput = (e) => {
-	  setSelectedFile(e.target.files[0]);
-    }
-	
-    const handleUpload = async (file) => {
-		console.log('selectedFile',selectedFile)
-		
-        uploadFile(file, config)
-            .then(data => console.log('S3 bucket response',data))
-            .catch(err => console.error('S3 error',err))
-    }
+    setSelectedFile(e.target.files[0]);
+  };
+
+  const handleUpload = async (file) => {
+    console.log("selectedFile", selectedFile);
+
+    uploadFile(file, config)
+      .then((data) => console.log("S3 bucket response", data))
+      .catch((err) => console.error("S3 error", err));
+  };
+
+  const [img, setImg] = useState();
+  console.log("🚀 ~ file: EditProfile.js ~ line 60 ~ EditProfile ~ img", img)
+
+  const onImageChange = (e) => {
+    const { File } = e.target.files[0];
+    setImg(URL.createObjectURL(File));
+  };
 
   const [pImage, setPImage] = useState("");
   console.log(
@@ -61,6 +71,7 @@ const EditProfile = () => {
   );
 
   const [showImage, setShowImage] = useState(null);
+  console.log("🚀 ~ file: EditProfile.js ~ line 66 ~ EditProfile ~ showImage", showImage)
   const { loading, user } = useSelector((state) => state.Auth);
   const [formData, setFormData] = useState({
     fullName: "",
@@ -102,10 +113,16 @@ const EditProfile = () => {
             <Avatar size="xl" name={user?.fullName} src={user?.profileImage} />
           </WrapItem>
           <VStack alignItems={"flex-start"}>
-            
-		  <input type="file" onChange={handleFileInput}/>
-        <button onClick={() => handleUpload(selectedFile?.name)}> Upload to S3</button>
-			{/* <input
+            <input
+              type="file"
+              accept="image/x-png, image/gif, image/jpeg"
+              onChange={onImageChange}
+            />
+            <button onClick={() => handleUpload(selectedFile?.name)}>
+              {" "}
+              Upload to S3
+            </button>
+            {/* <input
               type="file"
               className="choose-file"
               id="avatar"

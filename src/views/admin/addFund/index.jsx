@@ -99,7 +99,7 @@ export default function AddFund() {
   }
   };
   const [copyIcon, setCopyIcon] = useState(faCopy);
-  const [walletaddress, setWalletAddress] = useState("09209203910290");
+  const [walletaddress, setWalletAddress] = useState("TVw8dWuauoUUzu7PDL7F6Mv1j64SGBJfSn");
 
   const depositHandler = () => {
     if(addFundObj.transactionId == null){
@@ -438,7 +438,7 @@ export default function AddFund() {
                           <Heading color={textColor} fontSize={"20px"}>
                             USDT WALLET ADDRESS:
                           </Heading>
-                          <Text>TEtzirXFHgSPmgjWBupMi5wbaETexsHkFR</Text>
+                          <Text>TVw8dWuauoUUzu7PDL7F6Mv1j64SGBJfSn</Text>
                         </VStack>
                       </ListItem>
                     </UnorderedList>

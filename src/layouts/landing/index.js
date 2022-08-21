@@ -1514,9 +1514,8 @@ const Index = () => {
               </h2>
               <AccordionPanel pb={4} fontSize={"1rem"}>
                 TheFirstchoice is providing you with an opportunity to earn
-                3-times of whatever you invest. You can speed up your earning by
-                recommending us to your friends and family. You can work from
-                home and can have a lifetime profit.
+                2-times of whatever you invest. You can speed up your earning by
+                recommending us to your friends and family then you will get 5-times of whatever you invest.
               </AccordionPanel>
             </AccordionItem>
 
@@ -1540,7 +1539,7 @@ const Index = () => {
                 </AccordionButton>
               </h2>
               <AccordionPanel pb={4} fontSize={"1rem"}>
-                No, there is only $20 life time registration fee.
+                Yeah, it is totally free to create account.
               </AccordionPanel>
             </AccordionItem>
           </Accordion>
