@@ -81,7 +81,7 @@ const UserSupport = () => {
           </Stack>
         ) : (
           <Stack width={"100%"} pt={{ base: "180px", md: "80px", xl: "80px" }}>
-            <NoTableHistory name={"User Tickets"} description={'create tickets'} />
+            <NoTableHistory name={"user tickets"} description={'tickets create'} />
           </Stack>
         )}
       </Stack>

@@ -84,7 +84,7 @@ const SupportBox = () => {
   return (
     <Stack
       direction="column"
-      w={{ base: "100%", md: "50%", lg: "40%" }}
+      w={{ base: "100%", md: "50%", lg: "45%" }}
       background={bgColor}
       borderRadius="20px"
       mx={{ base: "auto", lg: "unset" }}

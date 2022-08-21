@@ -327,7 +327,7 @@ const Withdraw = () => {
         </VStack>
       ) : (
         <Stack width={"100%"} pt={{ base: "180px", md: "60px", xl: "60px" }}>
-          <NoTableHistory name={"Withdrawl History"} description={'create withdrawl'} />
+          <NoTableHistory name={"withdrawl history"} description={'withdrawls created'} />
         </Stack>
       )}
     </Stack>

@@ -1,7 +1,6 @@
 import {
     Flex,
     Table,
-    Progress,
     Icon,
     Tbody,
     Td,
@@ -20,9 +19,8 @@ import {
   } from "react-table";
   // Custom components
   import Card from "../../../../../components/card/Card";
-  import Menu from "../../../../../components/menu/MainMenu";
   // Assets
-  import {MdCheckCircle, MdCancel, MdOutlineError} from "react-icons/md";
+  import {MdCheckCircle, MdCancel} from "react-icons/md";
 import Moment from "components/moment";
   const AddFundTable
    = (props) => {
@@ -64,7 +62,6 @@ import Moment from "components/moment";
                     lineHeight='100%'>
                     My Deposits
                 </Text>
-                <Menu />
             </Flex>
             <Table {...getTableProps()} variant='simple' color='gray.500' mb='24px'>
                 <Thead>

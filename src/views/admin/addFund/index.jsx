@@ -484,7 +484,7 @@ export default function AddFund() {
         </Stack>
         ): (
           <Stack width={"100%"} pt={{ base: "180px", md: "80px", xl: "80px" }}>
-          <NoTableHistory name={'Funds History'} description={'create funds'}/>
+          <NoTableHistory name={'funds history'} description={'funds create'}/>
         </Stack>
         )}
       </VStack>

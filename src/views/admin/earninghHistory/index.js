@@ -62,7 +62,7 @@ const EarningHistory = () => {
         </Stack>
         :
         <Stack width={"100%"} pt={{ base: "180px", md: "80px", xl: "80px" }}>
-          <NoTableHistory name={'Earning History'} description={'earning history starts'}/>
+          <NoTableHistory name={'earning history'} description={'earning history starts'}/>
         </Stack>
       }
 </>

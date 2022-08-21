@@ -20,10 +20,9 @@ import {
   } from "react-table";
   // Custom components
   import Card from "../../../../../components/card/Card";
-  import Menu from "../../../../../components/menu/MainMenu";
   
   // Assets
-  import {MdCheckCircle, MdCancel, MdOutlineError} from "react-icons/md";
+  import {MdCheckCircle, MdCancel} from "react-icons/md";
 import Moment from "components/moment";
   const EarningHistoryTable
 
@@ -66,7 +65,6 @@ import Moment from "components/moment";
                     lineHeight='100%'>
                     My Earning History
                 </Text>
-                <Menu />
             </Flex>
             <Table {...getTableProps()} variant='simple' color='gray.500' mb='24px'>
                 <Thead>

@@ -45,7 +45,7 @@ const Default = (props) => {
 			<Flex
 				my="auto"
 				h="100%"
-				align={{base: "center", xl: "start"}}
+				align={{base: "flex-start"}}
 				justify={{base: "center", xl: "center"}}
 			>
 				{startContent}
@@ -103,7 +103,7 @@ const Default = (props) => {
 
 					{referalLink && (
 
-						<HStack alignItems={"flex-start"} justifyContent={'space-between'} py={2} pr={10}>
+						<HStack alignItems={"flex-start"} justifyContent={'space-between'} py={2} pr={{base: '0px',md:10}}>
 							<StatNumber
 								color={referalLink ? textColorSecondary : textColor}
 								fontSize={{

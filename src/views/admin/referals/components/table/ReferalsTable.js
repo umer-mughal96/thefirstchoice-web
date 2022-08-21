@@ -1,7 +1,6 @@
 import {
     Flex,
     Table,
-    Progress,
     Icon,
     Tbody,
     Td,
@@ -20,10 +19,8 @@ import {
   } from "react-table";
   // Custom components
   import Card from "../../../../../components/card/Card";
-  import Menu from "../../../../../components/menu/MainMenu";
   // Assets
-  import {MdCheckCircle, MdCancel, MdOutlineError} from "react-icons/md";
-import Moment from "components/moment";
+  import {MdCheckCircle, MdCancel} from "react-icons/md";
 import {memberships} from "constants/membership";
   const ReferalsTable
 
@@ -73,7 +70,6 @@ import {memberships} from "constants/membership";
                     lineHeight='100%'>
                     Referals List
                 </Text>
-                <Menu />
             </Flex>
             <Table {...getTableProps()} variant='simple' color='gray.500' mb='24px'>
                 <Thead>

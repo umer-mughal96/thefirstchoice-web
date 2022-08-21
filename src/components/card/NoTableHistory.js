@@ -32,7 +32,7 @@ const NoTableHistory = ({ name, description }) => {
         </HStack>
       </VStack>
       <Text color={"#EB5F60"}>
-        <b>Note:</b> When you {description} ,then the table wll be displayed! 
+        <b>Note:</b> When your {description} ,then the table wll be displayed! 
       </Text>
     </VStack>
   );
