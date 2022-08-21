@@ -12,6 +12,7 @@ import {
 	useColorModeValue,
 	VStack,
 	WrapItem,
+	useToast
   } from "@chakra-ui/react";
   import { updateAccountDetails } from "actions/user";
   import { uploadUserProfileImage } from "actions/user";
@@ -26,19 +27,21 @@ import {
 	const textColor = useColorModeValue("navy.700", "white");
 	const bgColor = useColorModeValue("white", "navy.800");
 	const bgField = useColorModeValue("#F4F7FE", "navy.700");
-	const [profileImage, setProfileImage] = useState("");
 	const dispatch = useDispatch();
 	const s3bucket = new S3({
-	  accessKeyId: process.env.AWSAccessKeyId,
-	  secretAccessKey: process.env.AWSSecretKey,
-	  region: process.env.AWSRegion,
+	  accessKeyId: process.env.REACT_APP_AWS_ACCESS_KEY_ID,
+	  secretAccessKey: process.env.REACT_APP_AWS_SECRET_KEY,
+	  region: process.env.REACT_APP_AWS_REGION,
 	  successActionStatus: 201,
 	});
+	const toast = useToast()
+	
+	// const [userProfileImage, setUserProfileImage] = useState();
   
 	const [selectedFile, setSelectedFile] = useState(null);
+    console.log("🚀 ~ file: EditProfile.js ~ line 39 ~ EditProfile ~ selectedFile", selectedFile)
 	
 	const handleFileInput = (e) => {
-		setSelectedFile(e.target.files[0]);
 		const params = {
 		  Bucket: "firstchoice-profile",
 		  Key: e.target.files[0].name,
@@ -54,27 +57,13 @@ import {
 			return;
 		  }
 		  if (data?.Location) {
-			console.log(
-			  "🚀 ~ file: EditProfile.js ~ line 68 ~ s3bucket.upload ~ data?.Location",
-			  data?.Location
-			);
+			  setSelectedFile(data.Location)
+			dispatch(uploadUserProfileImage({profileImage: data.Location}, toast))
 		  }
 		});
 	  }
 	  
   
-  
-  
-  
-  
-  
-	const [pImage, setPImage] = useState("");
-	console.log(
-	  "🚀 ~ file: EditProfile.js ~ line 32 ~ EditProfile ~ pImage",
-	  pImage
-	);
-  
-	const [showImage, setShowImage] = useState(null);
 	const { loading, user } = useSelector((state) => state.Auth);
 	const [formData, setFormData] = useState({
 	  fullName: "",
@@ -86,18 +75,22 @@ import {
 	const changeHandler = (e) => {
 	  setFormData({ ...formData, [e.target.name]: e.target.value });
 	};
-  
+
+
 	const submitHandler = () => {
-	  dispatch(updateAccountDetails(formData));
+		if(selectedFile != null){
+		}
 	};
-  
+	
+	
+	
 	useEffect(() => {
-	  if (user) {
-		setFormData({
-		  ...formData,
-		  fullName: user.fullName,
-		  phoneNumber: user.phoneNumber,
-		});
+		if (user) {
+			setFormData({
+				...formData,
+				fullName: user.fullName,
+				phoneNumber: user.phoneNumber,
+			});
 	  }
 	}, [user]);
 	return (
@@ -113,28 +106,12 @@ import {
 		>
 		  <HStack spacing={6}>
 			<WrapItem>
-			  <Avatar size="xl" name={user?.fullName} src={user?.profileImage} />
+			  <Avatar size="xl" name={user?.fullName} src={selectedFile == null ? user?.profileImage : selectedFile} />
 			</WrapItem>
 			<VStack alignItems={"flex-start"}>
 			  
 			<input type="file" onChange={handleFileInput}/>
   
-			  {/* <input
-				type="file"
-				className="choose-file"
-				id="avatar"
-				accept="image/x-png, image/gif, image/jpeg"
-				name="avatar"
-				style={{ color: chooseTextColor }}
-				onChange={(e) => {
-				  const data = new FormData();
-				  data.append("profile", e.target.files[0]);
-				  setShowImage(URL.createObjectURL(e.target.files[0]));
-				  console.log("image Data", data);
-				  console.log("fontmada", data);
-				  dispatch(uploadUserProfileImage(data));
-				}}
-			  /> */}
 			  <Text
 				color={textColor}
 				fontSize="14px"

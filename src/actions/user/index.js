@@ -61,13 +61,22 @@ export const addUserFund = (data, toast) => async (dispatch) => {
 };
 
 
-export const uploadUserProfileImage = (data) => async (dispatch) => {
+export const uploadUserProfileImage = (data, toast, cb) => async (dispatch) => {
 	try {
 		dispatch({type: constants.UPLOAD_PROPFILE_REQUEST});
 		const res = await uploadProfileImageService(data)
+        console.log("🚀 ~ file: index.js ~ line 68 ~ uploadUserProfileImage ~ res", res)
 
 		if (res.data.success == true) {
-			const msg = 'Fund Added Successfully'
+			cb(res.data.success);
+			toast({
+				title: 'Profile Updated',
+				description: 'You have successfully updated your profile!',
+				status: 'success',
+				duration: 3000,
+				isClosable: true,
+				position: 'top'
+			})
 			dispatch({type: constants.UPLOAD_PROPFILE_SUCCESS})
 		}
 
@@ -79,17 +88,18 @@ export const uploadUserProfileImage = (data) => async (dispatch) => {
 };
 
 
-export const updateAccountDetails = (data, toast) => async (dispatch) => {
+export const updateAccountDetails = (data, toast, renderComponent) => async (dispatch) => {
 	try {
 		dispatch({type: constants.UPDATE_ACCOUNNT_DETAILS_REQUEST});
 		const res = await updateAccountDetailsService(data)
 
 
 		if (res.data.success == true) {
+			renderComponent(res.data.success);
 			dispatch({type: constants.UPDATE_ACCOUNNT_DETAILS_SUCCESS})
 			toast({
 				title: 'Profile Updated',
-				description: 'You have successfully updated your profile!',
+				description: 'You have successfully update your account!',
 				status: 'success',
 				duration: 3000,
 				isClosable: true,
