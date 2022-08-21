@@ -31,7 +31,6 @@ export const addUserFund = (data, toast) => async (dispatch) => {
 	try {
 		dispatch({type: constants.ADD_USER_FUND_REQUEST});
 		const res = await addUserFundService(data)
-		console.log("🚀 ~ file: admin.js ~ line 10 ~ Addfund ~ res", res)
 
 
 		if (res.data.success == true) {
@@ -48,6 +47,7 @@ export const addUserFund = (data, toast) => async (dispatch) => {
 
 
 	} catch (err) {
+		console.log(err)
 		toast({
 			title: 'Funds Not Added',
 			description: err.message,
@@ -65,8 +65,6 @@ export const uploadUserProfileImage = (data) => async (dispatch) => {
 	try {
 		dispatch({type: constants.UPLOAD_PROPFILE_REQUEST});
 		const res = await uploadProfileImageService(data)
-		console.log("🚀 ~ file: admin.js ~ line 10 ~ Addfund ~ res", res)
-
 
 		if (res.data.success == true) {
 			const msg = 'Fund Added Successfully'
@@ -85,7 +83,6 @@ export const updateAccountDetails = (data, toast) => async (dispatch) => {
 	try {
 		dispatch({type: constants.UPDATE_ACCOUNNT_DETAILS_REQUEST});
 		const res = await updateAccountDetailsService(data)
-		console.log("🚀 ~ file: admin.js ~ line 10 ~ Addfund ~ res", res)
 
 
 		if (res.data.success == true) {
@@ -126,14 +123,14 @@ export const getAllUserFunds = (query, toast) => async (dispatch) => {
 export const getUserEarningHistory = (query, toast) => async (dispatch) => {
 	try {
 		dispatch({type: constants.USER_EARNING_HISTORY_REQUEST});
-		const res = await userEarningHistoryService(query)   
-		console.log('earning History', res.data)     
+		const res = await userEarningHistoryService(query)      
 
 		if(res.data.success == true){
 			dispatch({type: constants.USER_EARNING_HISTORY_SUCCESS, payload: res.data})
 		}
 
 	} catch (err) {
+		console.log(err)
 		dispatch({type: constants.USER_EARNING_HISTORY_FAILED})
 	}
 };
@@ -148,6 +145,7 @@ export const getAllSupportTickets = (query, toast) => async (dispatch) => {
 		}
 
 	} catch (err) {
+		console.log(err)
 		dispatch({type: constants.GET_ALL_TICKET_FAILED})
 	}
 };
@@ -156,14 +154,14 @@ export const getAllSupportTickets = (query, toast) => async (dispatch) => {
 export const createSupportTicket = (data) => async (dispatch) => {
 	try {
 		dispatch({type: constants.CREATE_SUPPORT_TICKET_REQUEST});
-		const res = await createSupportTicketService(data)   
-		console.log('create support ticket', res.data)     
+		const res = await createSupportTicketService(data) 
 
 		if(res.data.success == true){
 			dispatch({type: constants.CREATE_SUPPORT_TICKET_SUCCESS , payload : res.data.ticket})
 		}
 
 	} catch (err) {
+		console.log(err)
 		dispatch({type: constants.CREATE_SUPPORT_TICKET_FAILED})
 	}
 };
@@ -173,8 +171,6 @@ export const buyUserMembership = (data , toast,cb) => async (dispatch) => {
 	try {
 		dispatch({type: constants.BUY_MEMBERSHIP_REQUEST});
 		const res = await buyMembershipService(data)
-		
-		console.log("🚀 ~ file: admin.js ~ line 10 ~ Addfund ~ res", res)
 
 		if (res.data.success == true) {
 			cb();
@@ -214,7 +210,6 @@ export const getAllUserMemberships = (data) => async (dispatch) => {
 
 
 		if (res.data.success == true) {
-			const msg = 'Sussessfull Buy Membership'
 			dispatch({type: constants.BUY_MEMBERSHIP_SUCCESS, payload: res.data})
 		}
 
@@ -228,12 +223,7 @@ export const getAllUserMemberships = (data) => async (dispatch) => {
 export const createWithdraw = (data, toast) => async(dispatch) =>{
 	try {
 		dispatch({type: constants.WITHDRAW_FUND_REQUEST});
-		// const fee = 2 ;
-		// const obj={
-		// 	amount : data.amount - fee
-		// }
 		const res = await createWithdrawService(data);
-		console.log('create withdraw service', res)
 
 
 		if (res.data.success == true) {
@@ -281,7 +271,6 @@ export const getAllWithdraws = (query, toast) => async(dispatch) =>{
 export const getAllReferals = () => async(dispatch) =>{
 	try {
 		const res = await getAllReferalsService();
-		console.log('get all referal list', res)
 
 
 		if (res.data.success == true) {
@@ -289,6 +278,7 @@ export const getAllReferals = () => async(dispatch) =>{
 		}
 		
 	} catch (err) {
+		console.log(err)
 		dispatch({type: constants.GET_ALL_REFERALS_FAILED})
 		
 	}

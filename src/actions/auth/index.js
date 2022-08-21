@@ -32,7 +32,7 @@ export const registerUser = (data, history, toast) => async (dispatch) => {
 
 
 	} catch (err) {
-		console.log(err.response.data.msg)
+		console.log(err)
 		toast({
 			title: 'Register Account!',
 			description: err.response.data.msg,
@@ -54,7 +54,7 @@ export const getMe = () => async (dispatch) => {
 
 
 	} catch (err) {
-		console.log(err.response.data.msg)
+		console.log(err)
 		dispatch({type: constants.GET_ME_FAILED})
 	}
 };
@@ -77,7 +77,6 @@ export const loginUser = (data, history, toast) => async (dispatch) => {
 		dispatch({type: constants.LOGIN_USER_REQUEST});
 		const res = await loginUserService(data)
 		if (res.data.success == true && res.data.activated && !res.data.blocked) {
-			console.log('111111112', res)
 			dispatch({type: constants.LOGIN_USER_SUCCESS})
 			toast({
 				title: 'Success!',
@@ -90,7 +89,7 @@ export const loginUser = (data, history, toast) => async (dispatch) => {
 			history.push('/user/default')
 		}
 	} catch (err) {
-		console.log(err.response.data.msg)
+		console.log(err)
 		toast({
 			title: 'SignIn!',
 			description: err.response.data.msg,
@@ -141,7 +140,7 @@ export const userRecovery = (data, history, toast) => async (dispatch) => {
 			history.push('/auth/change-password')
 		}
 	} catch (err) {
-		console.log(err.response.data.msg)
+		console.log(err)
 		toast({
 			title: 'Recover Account!',
 			description: err.response.data.msg,
@@ -172,7 +171,7 @@ export const updatePassword = (data, history, toast) => async (dispatch) => {
 			history.push('/auth/sign-in')
 		}
 	} catch (err) {
-		console.log(err.response.data.msg)
+		console.log(err)
 		toast({
 			title: 'Recover Account!',
 			description: err.response.data.msg,
@@ -215,6 +214,7 @@ export const activateAccount = (token, history, toast) => async (dispatch) => {
 		}, [2500])
 
 	} catch (err) {
+		console.log(err)
 		dispatch({type: constants.ACTIVATE_ACCOUNT_FAILED, payload: err})
 	}
 };

@@ -29,9 +29,9 @@ import {
 	const [profileImage, setProfileImage] = useState("");
 	const dispatch = useDispatch();
 	const s3bucket = new S3({
-	  accessKeyId: "AKIA6CSY2BC5YU56AIRG",
-	  secretAccessKey: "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",
-	  region: "ap-south-1",
+	  accessKeyId: process.env.AWSAccessKeyId,
+	  secretAccessKey: process.env.AWSSecretKey,
+	  region: process.env.AWSRegion,
 	  successActionStatus: 201,
 	});
   

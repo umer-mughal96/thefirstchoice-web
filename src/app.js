@@ -63,7 +63,6 @@ export const App = () => {
 				<Route exact path={"/"} component={Landing} />
 				<Route path={`/auth`} render={() => (isLoggedIn ? <Redirect to="/user/default" /> : <AuthLayout />)} />
 				<PrivateRoute path={'/user'} component={UserLayout} />
-				<Route path={`/activate`} component={VerifyAccount} />
 			</Switch>
 		</BrowserRouter>
 

@@ -23,6 +23,7 @@ import ChangePassword from "views/auth/changePasword";
 import Referals from "views/admin/referals";
 import Withdraw from "views/admin/withdraw";
 import UserSupport from "views/admin/userSupport";
+import VerifyAccount from "views/auth/verifyAccount";
 import { FaDollyFlatbed } from "react-icons/fa";
 import { RiDashboardLine, RiNodeTree, RiRefund2Fill } from "react-icons/ri";
 import { AiOutlineHistory } from "react-icons/ai";
@@ -168,7 +169,7 @@ const routes = [
     layout: "/auth",
     path: "/activate",
     icon: <Icon as={MdLock} width='20px' height='20px' color='inherit' />,
-    component: ChangePassword,
+    component: VerifyAccount,
   }
 ];
 
