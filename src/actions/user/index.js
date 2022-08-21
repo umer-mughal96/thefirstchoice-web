@@ -39,7 +39,7 @@ export const addUserFund = (data, toast) => async (dispatch) => {
 				title: 'Funds Added',
 				description: 'Your funds has been added Successfully',
 				status: 'success',
-				duration: 6000,
+				duration: 3000,
 				isClosable: true,
 				position: 'top'
 			})
@@ -52,7 +52,7 @@ export const addUserFund = (data, toast) => async (dispatch) => {
 			title: 'Funds Not Added',
 			description: err.message,
 			status: 'success',
-			duration: 6000,
+			duration: 3000,
 			isClosable: true,
 			position: 'top'
 		})
@@ -176,7 +176,7 @@ export const buyUserMembership = (data , toast,cb) => async (dispatch) => {
 				title: 'Membership!',
 				description: res.data.msg,
 				status: 'success',
-				duration: 6000,
+				duration: 3000,
 				isClosable: true,
 				position: 'top'
 			})
@@ -190,7 +190,7 @@ export const buyUserMembership = (data , toast,cb) => async (dispatch) => {
 			title: 'Membership!',
 			description: err.response.data.msg,
 			status: 'error',
-			duration: 6000,
+			duration: 3000,
 			isClosable: true,
 			position: 'top'
 		})
@@ -235,7 +235,7 @@ export const createWithdraw = (data, toast) => async(dispatch) =>{
 				title: 'Withdrawl Created',
 				description: `You requested $${data.amount} for withdrawl .`,
 				status: 'success',
-				duration: 6000,
+				duration: 3000,
 				isClosable: true,
 				position: 'top'
 			})
@@ -246,7 +246,7 @@ export const createWithdraw = (data, toast) => async(dispatch) =>{
 			title: 'Withdrawl Denied',
 			description: err.message,
 			status: 'error',
-			duration: 6000,
+			duration: 3000,
 			isClosable: true,
 			position: 'top'
 		})

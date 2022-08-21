@@ -88,14 +88,14 @@ const Default = (props) => {
 								Membership :  {memberExpire !== 'None' ? `(Expires ${memberExpire})` : 'Expired'} 
 							</StatNumber>
 							<StatNumber
-								color={accountLimit ? textColorSecondary : textColor}
+								color={textColorSecondary}
 								fontSize={{
 									base: "sm"
 								}}
 								fontWeight={"500"}
 							>
 								
-								Account Limit :  {accountLimit !== 'None' ? accountLimit : 'to unlock (Buy Package)'} 
+								Account Limit :  {accountLimit ? accountLimit : 'to unlock (Buy Package)'} 
 							</StatNumber>
 						</VStack>
 					)}

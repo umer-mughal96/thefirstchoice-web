@@ -260,7 +260,7 @@ function SignIn() {
           >
             <Text color={textColorDetails} fontWeight="400" fontSize="14px">
               Not registered yet?
-              <NavLink to="/auth/sign-up">
+              <NavLink to="/auth/sign-up?ref=admin">
                 <Text
                   color={textColorBrand}
                   as="span"

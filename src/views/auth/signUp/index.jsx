@@ -135,6 +135,16 @@ const SignUp = (props) => {
 			position: 'top'
 		})
 	}
+  if(password.length < 6){
+    return toast({
+      title: 'Password',
+      description: 'Paswword length must be greater than 6!',
+      status: 'error',
+      duration: 3000,
+      isClosable: true,
+      position: 'top'
+    })
+  }
 	if(password != confirmpassword){
 		return toast({
 			title: 'Password',

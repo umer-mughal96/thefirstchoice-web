@@ -155,9 +155,10 @@ import {
                                                     }
                                                     as={
                                                         cell.value
-                                                            ? MdCheckCircle
+                                                            ? MdCancel
                                                             :
-                                                            MdCancel
+                                                            MdCheckCircle
+                                                            
                                                     }
                                                 />
                                                 <Text color={textColor} fontSize='sm' fontWeight='700'>

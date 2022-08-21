@@ -1,6 +1,5 @@
 import React, {useState} from "react";
 import {
-	Avatar,
 	Button,
 	FormControl,
 	FormLabel,
@@ -10,10 +9,9 @@ import {
 	InputGroup,
 	InputRightElement,
 	Stack,
-	Text,
 	useColorModeValue,
 	VStack,
-	WrapItem,
+	useToast
 } from "@chakra-ui/react";
 import {RiEyeCloseLine} from "react-icons/ri";
 import {MdOutlineRemoveRedEye} from "react-icons/md";
@@ -24,7 +22,7 @@ const ChangePassword = () => {
 	const textColor = useColorModeValue("navy.700", "white");
 	const textColorSecondary = "gray.400";
 	const bgColor = useColorModeValue("white", "navy.800");
-	const bgField = useColorModeValue("#F4F7FE", "navy.700");
+	const toast = useToast();
 
 	const [show, setShow] = useState(false);
 	const handleClick = () => setShow(!show);
@@ -44,13 +42,28 @@ const ChangePassword = () => {
 	}
 
 	const submitHandler = () => {
+		if(formData.oldPassword.length < 6){
+			return toast({
+				title: 'Password',
+				description: 'Paswword length must be greater than 6!',
+				status: 'error',
+				duration: 3000,
+				isClosable: true,
+				position: 'top'
+			})
+		}
 		if(formData.newPassword != formData.reNewPassword){
-			return alert('Inncorrect new password!')
+			return toast({
+				title: 'Password Required',
+				description: 'Paswword does not match!',
+				status: 'error',
+				duration: 3000,
+				isClosable: true,
+				position: 'top'
+			})
 		}
 		console.log("🚀 ~ file: ChangePassword.js ~ line 51 ~ submitHandler ~ formData.oldPassword.length", formData.oldPassword.length)
-		if(formData.oldPassword.length < 6){
-			return alert('Password length must be greaeter than 6')
-		}
+		
 		dispatch(updateAccountDetails(formData));
 	}
 	return (

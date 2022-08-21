@@ -1,25 +1,27 @@
-import { Box, HStack, Text, Stack, useToast } from '@chakra-ui/react'
-import React, { useEffect, useState } from 'react'
-import SupportBox from './components/SupportBox'
-import ComplexTable from '../dataTables/components/ComplexTable'
-import { columnsDataComplex, supportTableData } from '../dataTables/variables/columnsData'
-import tableDataComplex from '../dataTables/variables/tableDataComplex.json'
-import UserSupportTable from './components/table/UserSupportTable'
-import { useDispatch, useSelector } from 'react-redux'
-import { useHistory, useLocation } from 'react-router-dom'
-import { getAllSupportTickets } from 'actions/user'
-import PaginatedItems from '../../../components/pagination/index'
-
+import { Box, HStack, Text, Stack, useToast } from "@chakra-ui/react";
+import React, { useEffect, useState } from "react";
+import SupportBox from "./components/SupportBox";
+import ComplexTable from "../dataTables/components/ComplexTable";
+import {
+  columnsDataComplex,
+  supportTableData,
+} from "../dataTables/variables/columnsData";
+import tableDataComplex from "../dataTables/variables/tableDataComplex.json";
+import UserSupportTable from "./components/table/UserSupportTable";
+import { useDispatch, useSelector } from "react-redux";
+import { useHistory, useLocation } from "react-router-dom";
+import { getAllSupportTickets } from "actions/user";
+import PaginatedItems from "../../../components/pagination/index";
+import NoTableHistory from "components/card/NoTableHistory";
 
 const UserSupport = () => {
-
   const dispatch = useDispatch();
   const location = useLocation();
   const history = useHistory();
   const toast = useToast();
   const [limit, pageLimit] = useState(5);
 
-  const { supportTickets } = useSelector(state => state.User)
+  const { supportTickets } = useSelector((state) => state.User);
 
   const addQuery = (key, value) => {
     let pathname = location.pathname;
@@ -41,11 +43,13 @@ const UserSupport = () => {
     });
   };
 
-
-  useEffect(()=>{
-    dispatch(getAllSupportTickets(location.search ? location.search : `?limit=${limit}&skip=0`))
-  },[location.search])
-
+  useEffect(() => {
+    dispatch(
+      getAllSupportTickets(
+        location.search ? location.search : `?limit=${limit}&skip=0`
+      )
+    );
+  }, [location.search]);
 
   const handlePageClick = (offset, pageCount) => {
     addQuery("skip", offset);
@@ -53,26 +57,36 @@ const UserSupport = () => {
 
   return (
     <Box pt={{ base: "180px", md: "102px", xl: "80px" }}>
-      <Stack direction={{base: 'column', lg: "row"}} width={'100%'} spacing={{base: 8,lg: 4}} alignItems={'flex-start'}>
+      <Stack
+        direction={{ base: "column", lg: "row" }}
+        width={"100%"}
+        spacing={{ base: 8, lg: 4 }}
+        alignItems={"flex-start"}
+      >
         <SupportBox />
-        
-        {supportTickets?.tickets.length > 0 ?
-        <Stack width={'100%'}>
-        <UserSupportTable columnsData={supportTableData}
-            tableData={supportTickets.tickets}
-            addQuery={addQuery}
-            removeQuery={removeQuery}/>
-            <PaginatedItems itemsPerPage={limit}
-            handlePageClickForApi={handlePageClick}
-            itemsCount={supportTickets.pagination.total}
+
+        {supportTickets?.tickets.length > 0 ? (
+          <Stack width={"100%"}>
+            <UserSupportTable
+              columnsData={supportTableData}
+              tableData={supportTickets.tickets}
+              addQuery={addQuery}
+              removeQuery={removeQuery}
             />
-            </Stack>
-          :
-          <Text>There is no data of support tickets</Text>
-          }
+            <PaginatedItems
+              itemsPerPage={limit}
+              handlePageClickForApi={handlePageClick}
+              itemsCount={supportTickets.pagination.total}
+            />
+          </Stack>
+        ) : (
+          <Stack width={"100%"} pt={{ base: "180px", md: "80px", xl: "80px" }}>
+            <NoTableHistory name={"User Tickets"} description={'create tickets'} />
+          </Stack>
+        )}
       </Stack>
     </Box>
-  )
-}
+  );
+};
 
-export default UserSupport
+export default UserSupport;

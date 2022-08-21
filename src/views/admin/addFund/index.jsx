@@ -50,6 +50,7 @@ import { fundTableData } from '../dataTables/variables/columnsData'
 import tableDataComplex from '../dataTables/variables/tableDataComplex.json'
 import PaginatedItems from "../../../components/pagination/index";
 import { successNotification } from "utils/notifications";
+import NoTableHistory from "components/card/NoTableHistory";
 
 export default function AddFund() {
   // // Chakra Color Mode
@@ -87,7 +88,7 @@ export default function AddFund() {
         title: 'Invalid Amount',
         description: 'Please enter amount first',
         status: 'error',
-        duration: 6000,
+        duration: 3000,
         isClosable: true,
         position: 'top'
       })
@@ -106,7 +107,7 @@ export default function AddFund() {
         title: 'Empty transaction field',
         description: 'Please enter your Transaction ID',
         status: 'error',
-        duration: 6000,
+        duration: 3000,
         isClosable: true,
         position: 'top'
       })
@@ -470,7 +471,7 @@ export default function AddFund() {
           </Stack>
         )}
 
-        {funds?.funds?.length > 0 && (
+        {funds?.funds?.length > 0 ? (
         <Stack width={"100%"}>
           <AddFundTable columnsData={fundTableData}
             tableData={funds.funds}
@@ -480,6 +481,10 @@ export default function AddFund() {
             handlePageClickForApi={handlePageClick}
             itemsCount={funds.pagination.total}
             />
+        </Stack>
+        ): (
+          <Stack width={"100%"} pt={{ base: "180px", md: "80px", xl: "80px" }}>
+          <NoTableHistory name={'Funds History'} description={'create funds'}/>
         </Stack>
         )}
       </VStack>

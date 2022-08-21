@@ -8,6 +8,7 @@ import { useHistory, useLocation } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { getUserEarningHistory } from 'actions/user';
 import PaginatedItems from "../../../components/pagination/index";
+import NoTableHistory from 'components/card/NoTableHistory';
 
 const EarningHistory = () => {
   const location = useLocation();
@@ -61,7 +62,7 @@ const EarningHistory = () => {
         </Stack>
         :
         <Stack width={"100%"} pt={{ base: "180px", md: "80px", xl: "80px" }}>
-          <Text>There is no earning History</Text>
+          <NoTableHistory name={'Earning History'} description={'earning history starts'}/>
         </Stack>
       }
 </>

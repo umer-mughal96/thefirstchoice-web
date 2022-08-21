@@ -3,10 +3,6 @@ import React from "react";
 import GeneralInformation from "../profile/components/General";
 
 const Membership = () => {
-	
-
-
-
 
   return (
     <Box pt={{ base: "130px", md: "80px", xl: "80px" }}>

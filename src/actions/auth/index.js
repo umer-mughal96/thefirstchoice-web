@@ -22,7 +22,7 @@ export const registerUser = (data, history, toast) => async (dispatch) => {
 				title: 'Activation!',
 				description: 'Check your email to activate your account.',
 				status: 'error',
-				duration: 6000,
+				duration: 3000,
 				isClosable: true,
 				position: 'top'
 			})
@@ -37,7 +37,7 @@ export const registerUser = (data, history, toast) => async (dispatch) => {
 			title: 'Register Account!',
 			description: err.response.data.msg,
 			status: 'error',
-			duration: 6000,
+			duration: 3000,
 			isClosable: true,
 			position: 'top'
 		})
@@ -83,7 +83,7 @@ export const loginUser = (data, history, toast) => async (dispatch) => {
 				title: 'Success!',
 				description: "Logged In!",
 				status: 'success',
-				duration: 6000,
+				duration: 3000,
 				isClosable: true,
 				position: 'top'
 			})
@@ -95,7 +95,7 @@ export const loginUser = (data, history, toast) => async (dispatch) => {
 			title: 'SignIn!',
 			description: err.response.data.msg,
 			status: 'error',
-			duration: 6000,
+			duration: 3000,
 			isClosable: true,
 			position: 'top'
 		})
@@ -134,7 +134,7 @@ export const userRecovery = (data, history, toast) => async (dispatch) => {
 				title: 'Recover Account!',
 				description: 'Email sent check your inbox!',
 				status: 'success',
-				duration: 6000,
+				duration: 3000,
 				isClosable: true,
 				position: 'top'
 			})
@@ -146,7 +146,7 @@ export const userRecovery = (data, history, toast) => async (dispatch) => {
 			title: 'Recover Account!',
 			description: err.response.data.msg,
 			status: 'error',
-			duration: 6000,
+			duration: 3000,
 			isClosable: true,
 			position: 'top'
 		})
@@ -164,7 +164,7 @@ export const updatePassword = (data, history, toast) => async (dispatch) => {
 				title: 'Recover Account!',
 				description: 'Account restore please login!',
 				status: 'success',
-				duration: 6000,
+				duration: 3000,
 				isClosable: true,
 				position: 'top'
 			})
@@ -177,7 +177,7 @@ export const updatePassword = (data, history, toast) => async (dispatch) => {
 			title: 'Recover Account!',
 			description: err.response.data.msg,
 			status: 'error',
-			duration: 6000,
+			duration: 3000,
 			isClosable: true,
 			position: 'top'
 		})
@@ -205,7 +205,7 @@ export const activateAccount = (token, history, toast) => async (dispatch) => {
 			title: 'Activated!',
 			description: 'Your account has been activated',
 			status: 'success',
-			duration: 6000,
+			duration: 3000,
 			isClosable: true,
 			position: 'top'
 		})

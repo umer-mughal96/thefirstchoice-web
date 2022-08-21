@@ -51,7 +51,7 @@ const SupportBox = () => {
         title: "Question Required",
         description: "Please select question!!",
         status: "error",
-        duration: 6000,
+        duration: 3000,
         isClosable: true,
         position: "top",
       })
@@ -61,7 +61,7 @@ const SupportBox = () => {
         title: "Subject Required",
         description: "Please enter subject!",
         status: "error",
-        duration: 6000,
+        duration: 3000,
         isClosable: true,
         position: "top",
       })
@@ -71,7 +71,7 @@ const SupportBox = () => {
         title: "Message Required",
         description: "Please enter Message!",
         status: "error",
-        duration: 6000,
+        duration: 3000,
         isClosable: true,
         position: "top",
       })
