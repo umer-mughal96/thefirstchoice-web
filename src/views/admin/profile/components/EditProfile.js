@@ -12,6 +12,7 @@ import {
   useColorModeValue,
   VStack,
   WrapItem,
+  useToast
 } from "@chakra-ui/react";
 import { updateAccountDetails } from "actions/user";
 import { uploadUserProfileImage } from "actions/user";
@@ -28,6 +29,7 @@ const EditProfile = () => {
   const bgField = useColorModeValue("#F4F7FE", "navy.700");
   const [profileImage, setProfileImage] = useState("");
   const dispatch = useDispatch();
+  const toast = useToast();
 
 
   const config = {
@@ -52,11 +54,6 @@ const EditProfile = () => {
             .catch(err => console.error('S3 error',err))
     }
 
-
-
-
-
-
   const [pImage, setPImage] = useState("");
   console.log(
     "🚀 ~ file: EditProfile.js ~ line 32 ~ EditProfile ~ pImage",
@@ -77,7 +74,7 @@ const EditProfile = () => {
   };
 
   const submitHandler = () => {
-    dispatch(updateAccountDetails(formData));
+    dispatch(updateAccountDetails(formData, toast));
   };
 
   useEffect(() => {

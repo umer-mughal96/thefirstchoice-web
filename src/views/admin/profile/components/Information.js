@@ -96,7 +96,7 @@ export default function Information(props) {
 					colorScheme="teal"
 					isDisabled={loading}
 				>
-					Upgrade
+					{user.membershipId == packages.membershipId ? 'Upgrade' : 'Purchase'}
 				</Button>
 				}
 

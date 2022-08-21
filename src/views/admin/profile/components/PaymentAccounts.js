@@ -7,6 +7,7 @@ import {
 	Stack,
 	useColorModeValue,
 	VStack,
+	useToast
 } from "@chakra-ui/react";
 import {updateAccountDetails} from "actions/user";
 import React from "react";
@@ -20,6 +21,7 @@ const PaymentAccounts = () => {
 	const [walletAddress, setWalletAddress] = useState('')
 	const dispatch = useDispatch();
 	const {loading, user} = useSelector(state => state.Auth)
+	const toast = useToast()
 
 	const changeHandler = (e) => {
 		setWalletAddress(e.target.value);
@@ -27,7 +29,7 @@ const PaymentAccounts = () => {
 
 	const submitHandler = () => {
 
-		dispatch(updateAccountDetails({wallet: walletAddress}))
+		dispatch(updateAccountDetails({wallet: walletAddress}, toast))
 	}
 
 	useEffect(() => {

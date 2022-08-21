@@ -64,7 +64,7 @@ const ChangePassword = () => {
 		}
 		console.log("🚀 ~ file: ChangePassword.js ~ line 51 ~ submitHandler ~ formData.oldPassword.length", formData.oldPassword.length)
 		
-		dispatch(updateAccountDetails(formData));
+		dispatch(updateAccountDetails(formData, toast));
 	}
 	return (
 		<HStack width={"100%"} spacing={6} alignItems={"flex-start"}>

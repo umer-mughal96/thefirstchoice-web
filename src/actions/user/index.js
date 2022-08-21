@@ -81,7 +81,7 @@ export const uploadUserProfileImage = (data) => async (dispatch) => {
 };
 
 
-export const updateAccountDetails = (data) => async (dispatch) => {
+export const updateAccountDetails = (data, toast) => async (dispatch) => {
 	try {
 		dispatch({type: constants.UPDATE_ACCOUNNT_DETAILS_REQUEST});
 		const res = await updateAccountDetailsService(data)
@@ -89,8 +89,15 @@ export const updateAccountDetails = (data) => async (dispatch) => {
 
 
 		if (res.data.success == true) {
-			const msg = 'Fund Added Successfully'
 			dispatch({type: constants.UPDATE_ACCOUNNT_DETAILS_SUCCESS})
+			toast({
+				title: 'Profile Updated',
+				description: 'You have successfully updated your profile!',
+				status: 'success',
+				duration: 3000,
+				isClosable: true,
+				position: 'top'
+			})
 		}
 
 
