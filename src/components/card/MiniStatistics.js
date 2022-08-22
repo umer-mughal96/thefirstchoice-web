@@ -1,145 +1,173 @@
 // Chakra imports
 // Chakra imports
 import {
-	Flex,
-	Stat,
-	StatLabel,
-	StatNumber,
-	useColorModeValue,
-	Text,
-	VStack,
-	Button,
-	HStack,
-	Stack,
+  Flex,
+  Stat,
+  StatLabel,
+  StatNumber,
+  useColorModeValue,
+  Text,
+  VStack,
+  Button,
+  HStack,
+  Stack,
+  useToast,
 } from "@chakra-ui/react";
-import {faCheck, faCopy} from "@fortawesome/free-solid-svg-icons";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
+import { faCheck, faCopy } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 // Custom components
 import Card from "components/card/Card.js";
 // Custom icons
-import React, {useState} from "react";
+import React, { useState } from "react";
 
 const Default = (props) => {
-	const {
-		startContent,
-		endContent,
-		name,
-		growth,
-		value,
-		rank,
-		memberSince,
-		memberExpire,
-		referalLink,
-		accountLimit,
-		membershipStatus
-	} = props;
-	const textColor = useColorModeValue("secondaryGray.900", "white");
-	const textColorSecondary = "secondaryGray.600";
-	const boxBg = useColorModeValue("secondaryGray.300", "whiteAlpha.100");
+  const toast = useToast();
+  const {
+    startContent,
+    endContent,
+    name,
+    growth,
+    value,
+    rank,
+    memberSince,
+    memberExpire,
+    referalLink,
+    accountLimit,
+    membershipStatus,
+  } = props;
+  const textColor = useColorModeValue("secondaryGray.900", "white");
+  const textColorSecondary = "secondaryGray.600";
+  const boxBg = useColorModeValue("secondaryGray.300", "whiteAlpha.100");
 
-	const [copyIcon, setCopyIcon] = useState(faCopy)
-	const newValue = 2;
+  const [copyIcon, setCopyIcon] = useState(faCopy);
+  const newValue = 2;
 
-	return (
-		<Card py="15px">
-			<Flex
-				my="auto"
-				h="100%"
-				align={{base: "flex-start"}}
-				justify={{base: "center", xl: "center"}}
-			>
-				{startContent}
+  return (
+    <Card py="15px">
+      <Flex
+        my="auto"
+        h="100%"
+        align={{ base: "flex-start" }}
+        justify={{ base: "center", xl: "center" }}
+      >
+        {startContent}
 
-				<Stat
-					my={rank || referalLink ? "0" : "auto"}
-					ms={startContent ? "8px" : "0px"}
-					pl={4}
-				>
-					<StatLabel
-						lineHeight="100%"
-						color={memberSince || referalLink ? textColor : textColorSecondary}
-						fontSize={{
-							base: memberSince || referalLink ? "2xl" : "sm",
-						}}
-						fontWeight={"500"}
-					>
-						{name}
-					</StatLabel>
+        <Stat
+          my={rank || referalLink ? "0" : "auto"}
+          ms={startContent ? "8px" : "0px"}
+          pl={4}
+        >
+          <StatLabel
+            lineHeight="100%"
+            color={memberSince || referalLink ? textColor : textColorSecondary}
+            fontSize={{
+              base: memberSince || referalLink ? "2xl" : "sm",
+            }}
+            fontWeight={"500"}
+          >
+            {name}
+          </StatLabel>
 
-					{memberSince && (
-						<VStack alignItems={"flex-start"} py={2}>
-							<StatNumber
-								color={textColorSecondary}
-								fontSize={{
-									base: "sm"
-								}}
-								fontWeight={"500"}
-							>
-								Member Since : {memberSince}
-							</StatNumber>
+          {memberSince && (
+            <VStack alignItems={"flex-start"} py={2}>
+              <StatNumber
+                color={textColorSecondary}
+                fontSize={{
+                  base: "sm",
+                }}
+                fontWeight={"500"}
+              >
+                Member Since : {memberSince}
+              </StatNumber>
 
-							<StatNumber
-								color={memberSince || referalLink ? textColorSecondary : textColor}
-								fontSize={{
-									base: "sm"
-								}}
-								fontWeight={"500"}
-							>
-								
-								Membership :  {membershipStatus == false ? 'No membership' : memberExpire !== 'None' ? `(Expires ${memberExpire})` : 'Expired'} 
-							</StatNumber>
-							<StatNumber
-								color={textColorSecondary}
-								fontSize={{
-									base: "sm"
-								}}
-								fontWeight={"500"}
-							>
-								
-								Account Limit :  {accountLimit ? accountLimit : 'to unlock (Buy Package)'} 
-							</StatNumber>
-						</VStack>
-					)}
+              <StatNumber
+                color={
+                  memberSince || referalLink ? textColorSecondary : textColor
+                }
+                fontSize={{
+                  base: "sm",
+                }}
+                fontWeight={"500"}
+              >
+                Membership :{" "}
+                {membershipStatus == false
+                  ? "No membership"
+                  : memberExpire !== "None"
+                  ? `(Expires ${memberExpire})`
+                  : "Expired"}
+              </StatNumber>
+              <StatNumber
+                color={textColorSecondary}
+                fontSize={{
+                  base: "sm",
+                }}
+                fontWeight={"500"}
+              >
+                Account Limit :{" "}
+                {accountLimit ? accountLimit : "to unlock (Buy Package)"}
+              </StatNumber>
+            </VStack>
+          )}
 
-					{referalLink && (
+          {referalLink && (
+            <HStack
+              alignItems={"flex-start"}
+              justifyContent={"space-between"}
+              py={2}
+              pr={{ base: "0px", md: 10 }}
+            >
+              <StatNumber
+                color={referalLink ? textColorSecondary : textColor}
+                fontSize={{
+                  base: referalLink ? "sm" : "2xl",
+                }}
+                fontWeight={"500"}
+              >
+                {referalLink}
+              </StatNumber>
+              <Stack
+                width={"max-content"}
+                p={2}
+                borderRadius={"50%"}
+                bg={boxBg}
+              >
+                <FontAwesomeIcon
+                  size="lg"
+                  color={copyIcon == faCheck ? "green" : "#A6B1D2"}
+                  onClick={() => {
+                    navigator.clipboard.writeText(referalLink);
+                    toast({
+                      title: "Copied!",
+                      description: "Link copied to clipboard.",
+                      status: "success",
+                      duration: 3000,
+                      isClosable: true,
+                      position: "top",
+                    });
+                    setCopyIcon(faCheck);
+                  }}
+                  icon={copyIcon}
+                />
+              </Stack>
+            </HStack>
+          )}
 
-						<HStack alignItems={"flex-start"} justifyContent={'space-between'} py={2} pr={{base: '0px',md:10}}>
-							<StatNumber
-								color={referalLink ? textColorSecondary : textColor}
-								fontSize={{
-									base: referalLink ? "sm" : "2xl",
-								}}
-								fontWeight={"500"}
-							>
-								{referalLink}
-							</StatNumber>
-							<Stack width={'max-content'} p={2} borderRadius={'50%'} bg={boxBg}>
-								<FontAwesomeIcon size="lg" color={copyIcon == faCheck ? 'green' : "#A6B1D2"} onClick={() => {
-									navigator.clipboard.writeText(referalLink)
-									setCopyIcon(faCheck)
-								}}
-									icon={copyIcon} />
-							</Stack>
-						</HStack>
-
-					)}
-
-					{value >= 0 ?
-						<StatNumber
-							color={textColor}
-							fontSize={{
-								base: "2xl",
-							}}
-						>
-							{value}
-						</StatNumber>
-						:
-						''
-					}
-				</Stat>
-			</Flex>
-		</Card>
-	);
+          {value >= 0 ? (
+            <StatNumber
+              color={textColor}
+              fontSize={{
+                base: "2xl",
+              }}
+            >
+              {value}
+            </StatNumber>
+          ) : (
+            ""
+          )}
+        </Stat>
+      </Flex>
+    </Card>
+  );
 };
 
 export default Default;

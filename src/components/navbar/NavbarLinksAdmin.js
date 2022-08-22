@@ -88,6 +88,7 @@ export default function HeaderLinks(props) {
             size='sm'
             w='40px'
             h='40px'
+            src={user?.profileImage}
           />
         </MenuButton>
         <MenuList

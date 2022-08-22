@@ -9,7 +9,7 @@ const CustomButton = ({name}) => {
     if(btnNanme == 'Login'){
       history.push('/auth/sign-in')
     }else if(btnNanme == 'Register'){
-      history.push('/auth/sign-up')
+      history.push('/auth/sign-up?ref=admin')
     }
   }
   return (

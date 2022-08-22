@@ -11,7 +11,7 @@ const DefaultButton = (props) => {
   const ClickHandler = () =>{
 
     if(props.name == 'JOIN US'){
-      history.push('/auth/sign-up')
+      history.push('/auth/sign-up?ref=admin')
     }else if(props.name == 'Login'){
       history.push('/auth/sign-in')
     }

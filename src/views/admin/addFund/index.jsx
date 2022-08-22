@@ -343,7 +343,16 @@ export default function AddFund() {
                       onClick={() => {
                         {
                           navigator.clipboard.writeText(walletaddress);
-                        }
+                        }{
+                        toast({
+                          title: "Copied!",
+                          description: "Wallet address copied to clipboard.",
+                          status: "success",
+                          duration: 3000,
+                          isClosable: true,
+                          position: "top",
+                        });
+                      }
                         {
                           setCopyIcon(faCheck);
                         }
