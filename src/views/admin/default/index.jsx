@@ -117,7 +117,7 @@ export default function UserReports(props) {
             />
           }
           name="Referal Link"
-          referalLink={`https://thefirstchoice.org/auth/sign-up?ref=${user?.username}`}
+          referalLink={`www.thefirstchoice.org/auth/sign-up?ref=${user?.username}`}
         />
       </Stack>
       <SimpleGrid
