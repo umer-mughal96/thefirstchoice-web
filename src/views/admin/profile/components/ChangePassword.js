@@ -42,6 +42,16 @@ const ChangePassword = () => {
 	}
 
 	const submitHandler = () => {
+		if(!formData.oldPassword || !formData.newPassword || !formData.reNewPassword){
+			return toast({
+				title: 'Empty Fields',
+				description: 'Fields are Required!',
+				status: 'error',
+				duration: 3000,
+				isClosable: true,
+				position: 'top'
+			})
+		}
 		if(formData.oldPassword.length < 6){
 			return toast({
 				title: 'Password',
@@ -62,6 +72,7 @@ const ChangePassword = () => {
 				position: 'top'
 			})
 		}
+		
 		console.log("🚀 ~ file: ChangePassword.js ~ line 51 ~ submitHandler ~ formData.oldPassword.length", formData.oldPassword.length)
 		
 		dispatch(updateAccountDetails(formData, toast));

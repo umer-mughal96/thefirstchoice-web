@@ -18,7 +18,7 @@ import {useDispatch, useSelector} from "react-redux";
 const PaymentAccounts = () => {
 	const textColor = useColorModeValue("navy.700", "white");
 	const bgColor = useColorModeValue("white", "navy.800");
-	const [walletAddress, setWalletAddress] = useState('')
+	const [walletAddress, setWalletAddress] = useState(null)
 	const dispatch = useDispatch();
 	const {loading, user} = useSelector(state => state.Auth)
 	const toast = useToast()
@@ -28,9 +28,19 @@ const PaymentAccounts = () => {
 	}
 
 	const submitHandler = () => {
-
+		if(walletAddress != null){
 		dispatch(updateAccountDetails({wallet: walletAddress}, toast))
+	}else{
+		return toast({
+			title: 'Empty Field',
+			description: 'Field is Required!',
+			status: 'error',
+			duration: 3000,
+			isClosable: true,
+			position: 'top'
+		})
 	}
+}
 
 	useEffect(() => {
 		if (user) {

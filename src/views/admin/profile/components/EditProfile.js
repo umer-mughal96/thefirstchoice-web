@@ -27,6 +27,7 @@ import {
 	const textColor = useColorModeValue("navy.700", "white");
 	const bgColor = useColorModeValue("white", "navy.800");
 	const bgField = useColorModeValue("#F4F7FE", "navy.700");
+	const bg = useColorModeValue("#F4F7FE", "#1B254B");
 	const dispatch = useDispatch();
 	const s3bucket = new S3({
 	  accessKeyId: process.env.REACT_APP_AWS_ACCESS_KEY_ID,
@@ -78,8 +79,27 @@ import {
 
 
 	const submitHandler = () => {
-		if(selectedFile != null){
-		}
+		if(formData.fullName != user?.fullName || formData.phoneNumber != user?.phoneNumber){
+			toast({
+				title: 'Profile Updated',
+				description: 'You have successfully update your profile',
+				status: 'success',
+				duration: 3000,
+				isClosable: true,
+				position: 'top'
+			})
+		dispatch(updateAccountDetails(formData));
+	
+	}else {
+		toast({
+			title: 'Not Updated',
+			description: 'Nothing to update',
+			status: 'error',
+			duration: 3000,
+			isClosable: true,
+			position: 'top'
+		})
+	}
 	};
 	
 	
@@ -109,8 +129,8 @@ import {
 			  <Avatar size="xl" name={user?.fullName} src={selectedFile == null ? user?.profileImage : selectedFile} />
 			</WrapItem>
 			<VStack alignItems={"flex-start"}>
-			  
-			<input type="file" onChange={handleFileInput}/>
+			  <label htmlFor="myImage" style={{color: chooseTextColor, borderRadius: '14px', padding: '10px', background: bg, cursor: 'pointer'}}>Upload Image</label>
+			<Input type="file" style={{display: 'none'}} id={'myImage'} onChange={handleFileInput}/>
   
 			  <Text
 				color={textColor}
@@ -134,7 +154,7 @@ import {
 				  fontSize="sm"
 				  fontWeight="500"
 				  color={textColor}
-				  name="amount"
+				  name="username"
 				>
 				  Username
 				</FormLabel>
@@ -149,8 +169,8 @@ import {
 					variant="auth"
 					fontSize="sm"
 					ms={{ base: "0px", md: "0px" }}
-					type="number"
-					name="amount"
+					type="name"
+					name="username"
 					placeholder={user?.username}
 					mb="24px"
 					fontWeight="500"
@@ -170,7 +190,7 @@ import {
 				  fontSize="sm"
 				  fontWeight="500"
 				  color={textColor}
-				  name="amount"
+				  name="email"
 				>
 				  Email
 				</FormLabel>
@@ -221,7 +241,7 @@ import {
 					variant="auth"
 					fontSize="sm"
 					ms={{ base: "0px", md: "0px" }}
-					type="text"
+					type="name"
 					name="fullName"
 					mb="24px"
 					fontWeight="500"

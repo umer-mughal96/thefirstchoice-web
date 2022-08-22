@@ -76,7 +76,7 @@ export default function HeaderLinks(props) {
           color={textColor}
           as={colorMode === "light" ? IoMdMoon : IoMdSunny}
         />
-        ColorMode
+        {colorMode === 'light' ? 'Dark Mode' : 'Light Mode'}
       </Button>
       <Menu>
         <MenuButton p='0px'>

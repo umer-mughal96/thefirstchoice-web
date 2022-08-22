@@ -88,18 +88,18 @@ export const uploadUserProfileImage = (data, toast, cb) => async (dispatch) => {
 };
 
 
-export const updateAccountDetails = (data, toast, renderComponent) => async (dispatch) => {
+export const updateAccountDetails = (data, toast) => async (dispatch) => {
 	try {
 		dispatch({type: constants.UPDATE_ACCOUNNT_DETAILS_REQUEST});
 		const res = await updateAccountDetailsService(data)
+		console.log("🚀 ~ file: index.js ~ line 95 ~ updateAccountDetails ~ res", res)
 
 
 		if (res.data.success == true) {
-			renderComponent(res.data.success);
 			dispatch({type: constants.UPDATE_ACCOUNNT_DETAILS_SUCCESS})
 			toast({
-				title: 'Profile Updated',
-				description: 'You have successfully update your account!',
+				title: res.data.msg == 'Invalid Credentials!' ? 'Not Updated' : 'Profile Updated',
+				description: res.data.msg,
 				status: 'success',
 				duration: 3000,
 				isClosable: true,
@@ -109,7 +109,15 @@ export const updateAccountDetails = (data, toast, renderComponent) => async (dis
 
 
 	} catch (err) {
-		console.log("🚀 ~ file: auth.js ~ line 10 ~ registerUser ~ err", err)
+		toast({
+			title: 'Profile Updated',
+			description: 'Invalid Credentials',
+			status: 'error',
+			duration: 3000,
+			isClosable: true,
+			position: 'top'
+		})
+		console.log("🚀 ~ file: auth.js ~ line 10 ~ updateAccountDetails ~ err", err)
 		dispatch({type: constants.UPDATE_ACCOUNNT_DETAILS_FAILED})
 	}
 };
