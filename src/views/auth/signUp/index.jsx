@@ -88,7 +88,7 @@ const SignUp = (props) => {
   const history = useHistory();
 
   useEffect(() => {
-    if (refUserName) dataObj.referralUsername = referralUsername;
+    if (refUserName) setDataObj({...dataObj , referralUsername : referralUsername});
   }, [refUserName]);
 
 
