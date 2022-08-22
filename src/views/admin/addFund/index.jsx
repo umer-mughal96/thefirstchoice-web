@@ -26,7 +26,7 @@ import {
   ListItem,
   UnorderedList,
   Heading,
-  useToast
+  useToast,
 } from "@chakra-ui/react";
 
 // Custom components
@@ -46,11 +46,12 @@ import { getAllUserFunds } from "actions/user";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCheck, faCopy } from "@fortawesome/free-solid-svg-icons";
 import AddFundTable from "./components/table/AddFundTable";
-import { fundTableData } from '../dataTables/variables/columnsData'
-import tableDataComplex from '../dataTables/variables/tableDataComplex.json'
+import { fundTableData } from "../dataTables/variables/columnsData";
+import tableDataComplex from "../dataTables/variables/tableDataComplex.json";
 import PaginatedItems from "../../../components/pagination/index";
 import { successNotification } from "utils/notifications";
 import NoTableHistory from "components/card/NoTableHistory";
+import CopyToClipboard from "react-copy-to-clipboard";
 
 export default function AddFund() {
   // // Chakra Color Mode
@@ -70,7 +71,6 @@ export default function AddFund() {
   });
   console.log("add fund", addFundObj);
 
-
   const toast = useToast();
   const changeHandler = (e) => {
     setAddFundObj({ ...addFundObj, [e.target.name]: e.target.value });
@@ -78,47 +78,51 @@ export default function AddFund() {
 
   const dispatch = useDispatch();
   const history = useHistory();
+  const [copyText, setCopyText] = useState(false);
 
   const [firstVariation, setFirstVariation] = useState(true);
   const [variationShow, setVariationShow] = useState(false);
 
   const submitHandler = () => {
-    if(addFundObj.amount == null){
+    if (addFundObj.amount == null) {
       toast({
-        title: 'Invalid Amount',
-        description: 'Please enter amount first',
-        status: 'error',
+        title: "Invalid Amount",
+        description: "Please enter amount first",
+        status: "error",
         duration: 3000,
         isClosable: true,
-        position: 'top'
-      })
+        position: "top",
+      });
+    } else if (addFundObj.amount != null) {
+      setVariationShow(true);
+      setFirstVariation(false);
     }
-    else if(addFundObj.amount != null){
-    setVariationShow(true);
-    setFirstVariation(false);
-  }
   };
   const [copyIcon, setCopyIcon] = useState(faCopy);
-  const [walletaddress, setWalletAddress] = useState("TVw8dWuauoUUzu7PDL7F6Mv1j64SGBJfSn");
+  const [walletaddress, setWalletAddress] = useState(
+    "TVw8dWuauoUUzu7PDL7F6Mv1j64SGBJfSn"
+  );
 
   const depositHandler = () => {
-    if(addFundObj.transactionId == null){
+    if (addFundObj.transactionId == null) {
       toast({
-        title: 'Empty transaction field',
-        description: 'Please enter your Transaction ID',
-        status: 'error',
+        title: "Empty transaction field",
+        description: "Please enter your Transaction ID",
+        status: "error",
         duration: 3000,
         isClosable: true,
-        position: 'top'
-      })
+        position: "top",
+      });
+    } else if (addFundObj.transactionId != null) {
+      dispatch(addUserFund(addFundObj, toast));
     }
-    else if(addFundObj.transactionId != null){
-    dispatch(addUserFund(addFundObj, toast));
-  }
   };
 
   const { funds, loading } = useSelector((s) => s.User);
-  console.log("🚀 ~ file: index.jsx ~ line 94 ~ getAlluserAddFund ~ funds", funds)
+  console.log(
+    "🚀 ~ file: index.jsx ~ line 94 ~ getAlluserAddFund ~ funds",
+    funds
+  );
   const location = useLocation();
   const [limit, pageLimit] = useState(5);
 
@@ -143,27 +147,29 @@ export default function AddFund() {
   };
 
   useEffect(() => {
-    dispatch(getAllUserFunds(location.search ? location.search : `?limit=${limit}&skip=0`));
+    dispatch(
+      getAllUserFunds(
+        location.search ? location.search : `?limit=${limit}&skip=0`
+      )
+    );
   }, [location.search]);
 
   const handlePageClick = (offset, pageCount) => {
     addQuery("skip", offset);
   };
 
+  useEffect(() => {
+    if (copyIcon == faCheck) {
+      setTimeout(() => {
+        setCopyIcon(faCopy);
+      }, [3000]);
+    }
+  }, [copyIcon]);
 
-  useEffect(()=>{
-    if(copyIcon == faCheck){
-      setTimeout(()=>{
-        setCopyIcon(faCopy)
-      },[2500])
-
-  }}, [copyIcon]);
-
-  useEffect(()=>{
+  useEffect(() => {
     setVariationShow(false);
     setFirstVariation(true);
-  },[funds])
-
+  }, [funds]);
 
   return (
     <Box pt={{ base: "180px", md: "80px", xl: "80px" }}>
@@ -171,7 +177,7 @@ export default function AddFund() {
         {firstVariation && (
           <Stack
             direction="column"
-            w={{ base: "100%",md: '50%' }}
+            w={{ base: "100%", md: "50%" }}
             background={bgColor}
             borderRadius="20px"
             mx={{ base: "auto", lg: "unset" }}
@@ -266,10 +272,15 @@ export default function AddFund() {
         )}
 
         {variationShow && (
-          <Stack direction={{base: 'column',lg: 'row' }} width={"100%"} spacing={6} alignItems={"flex-start"}>
+          <Stack
+            direction={{ base: "column", lg: "row" }}
+            width={"100%"}
+            spacing={6}
+            alignItems={"flex-start"}
+          >
             <Stack
               direction="column"
-              w={{ base: "100%", lg: '50%' }}
+              w={{ base: "100%", lg: "50%" }}
               background={bgColor}
               borderRadius="20px"
               mx={{ base: "auto", lg: "unset" }}
@@ -288,7 +299,10 @@ export default function AddFund() {
               </Stack>
               <FormControl flexDirection={"column"} pt={4}>
                 <HStack width={"100%"} alignItems={"flex-start"}>
-                  <VStack width={{base: "67.5%", md: "75%"}} alignItems={"flex-start"}>
+                  <VStack
+                    width={{ base: "67.5%", md: "75%" }}
+                    alignItems={"flex-start"}
+                  >
                     <FormLabel
                       display="flex"
                       ms="4px"
@@ -322,7 +336,10 @@ export default function AddFund() {
                     </InputGroup>
                   </VStack>
 
-                  <VStack width={{base: "32.5%", md:"25%"}} alignItems={"flex-start"}>
+                  <VStack
+                    width={{ base: "32.5%", md: "25%" }}
+                    alignItems={"flex-start"}
+                  >
                     <FormLabel
                       display="flex"
                       ms="4px"
@@ -334,7 +351,31 @@ export default function AddFund() {
                     >
                       Copy Address<Text color={brandStars}>*</Text>
                     </FormLabel>
-                    <Button
+
+                    <CopyToClipboard
+                      text={walletaddress}
+                      onCopy={() => setCopyText(true)}
+                      style={{display: 'flex', flexDirection: 'row', width: '100%', alignItems:'center', background: '#422afb', padding: '12px 0px', borderRadius: '14px'}}
+                    >
+                      <FontAwesomeIcon
+                        size="xl"
+                        color={copyIcon == faCheck ? "green" : "#A6B1D2"}
+                        onClick={() => {
+                          toast({
+                            title: "Copied!",
+                            description: "Wallet address copied to clipboard.",
+                            status: "success",
+                            duration: 3000,
+                            isClosable: true,
+                            position: "top",
+                          });
+                          setCopyIcon(faCheck);
+                        }}
+                        icon={copyIcon}
+                      />
+                    </CopyToClipboard>
+
+                    {/* <Button
                       fontSize="sm"
                       variant="brand"
                       fontWeight="500"
@@ -364,7 +405,7 @@ export default function AddFund() {
                         // onClick={() => setCopyIcon(faCheck)}
                         icon={copyIcon}
                       />
-                    </Button>
+                    </Button> */}
                   </VStack>
                 </HStack>
 
@@ -400,7 +441,7 @@ export default function AddFund() {
                 </InputGroup>
 
                 <Button
-                isLoading={loading}
+                  isLoading={loading}
                   fontSize="sm"
                   variant="brand"
                   fontWeight="500"
@@ -416,7 +457,7 @@ export default function AddFund() {
 
             <Stack
               direction="column"
-              w={{ base: "100%", lg: '50%' }}
+              w={{ base: "100%", lg: "50%" }}
               background={bgColor}
               borderRadius="20px"
               mx={{ base: "auto", lg: "unset" }}
@@ -481,20 +522,26 @@ export default function AddFund() {
         )}
 
         {funds?.funds?.length > 0 ? (
-        <Stack width={"100%"}>
-          <AddFundTable columnsData={fundTableData}
-            tableData={funds.funds}
-            addQuery={addQuery}
-            removeQuery={removeQuery}/>
-            <PaginatedItems itemsPerPage={limit}
-            handlePageClickForApi={handlePageClick}
-            itemsCount={funds.pagination.total}
+          <Stack width={"100%"}>
+            <AddFundTable
+              columnsData={fundTableData}
+              tableData={funds.funds}
+              addQuery={addQuery}
+              removeQuery={removeQuery}
             />
-        </Stack>
-        ): (
+            <PaginatedItems
+              itemsPerPage={limit}
+              handlePageClickForApi={handlePageClick}
+              itemsCount={funds.pagination.total}
+            />
+          </Stack>
+        ) : (
           <Stack width={"100%"} pt={{ base: "180px", md: "80px", xl: "80px" }}>
-          <NoTableHistory name={'funds history'} description={'funds create'}/>
-        </Stack>
+            <NoTableHistory
+              name={"funds history"}
+              description={"funds create"}
+            />
+          </Stack>
         )}
       </VStack>
     </Box>

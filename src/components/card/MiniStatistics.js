@@ -18,7 +18,8 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 // Custom components
 import Card from "components/card/Card.js";
 // Custom icons
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import CopyToClipboard from "react-copy-to-clipboard";
 
 const Default = (props) => {
   const toast = useToast();
@@ -39,8 +40,16 @@ const Default = (props) => {
   const textColorSecondary = "secondaryGray.600";
   const boxBg = useColorModeValue("secondaryGray.300", "whiteAlpha.100");
 
+  const [copyText, setCopyText] = useState(false);
+
   const [copyIcon, setCopyIcon] = useState(faCopy);
-  const newValue = 2;
+  useEffect(() => {
+    if (copyIcon == faCheck) {
+      setTimeout(() => {
+        setCopyIcon(faCopy);
+      }, [3000]);
+    }
+  }, [copyIcon]);
 
   return (
     <Card py="15px">
@@ -131,23 +140,29 @@ const Default = (props) => {
                 borderRadius={"50%"}
                 bg={boxBg}
               >
-                <FontAwesomeIcon
-                  size="lg"
-                  color={copyIcon == faCheck ? "green" : "#A6B1D2"}
-                  onClick={() => {
-                    navigator.clipboard.writeText(referalLink);
-                    toast({
-                      title: "Copied!",
-                      description: "Link copied to clipboard.",
-                      status: "success",
-                      duration: 3000,
-                      isClosable: true,
-                      position: "top",
-                    });
-                    setCopyIcon(faCheck);
-                  }}
-                  icon={copyIcon}
-                />
+                <CopyToClipboard
+                  text={referalLink}
+                  onCopy={() => setCopyText(true)}
+                >
+                  <FontAwesomeIcon
+                    size="lg"
+                    color={copyIcon == faCheck ? "green" : "#A6B1D2"}
+                    onClick={() => {
+                      if(copyText){
+                      toast({
+                        title: "Copied!",
+                        description: "Link copied to clipboard.",
+                        status: "success",
+                        duration: 3000,
+                        isClosable: true,
+                        position: "top",
+                      })
+                      setCopyIcon(faCheck);
+                    }
+                    }}
+                    icon={copyIcon}
+                  />
+                </CopyToClipboard>
               </Stack>
             </HStack>
           )}
