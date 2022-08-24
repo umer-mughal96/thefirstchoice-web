@@ -265,6 +265,7 @@ const Index = () => {
           bgColor={"#313a87"}
           spacing={{ md: "10", lg: "0" }}
           color={"white"}
+          id={'about'}
         >
           <Stack direction={{ base: "row" }} width={"100%"}>
             {/* <Box > */}
@@ -339,7 +340,7 @@ const Index = () => {
           px={{ base: "4", md: "8" }}
           background={"white"}
           alignItems={"flex-start"}
-          id={'about'}
+          
         >
           <VStack
             display={{ base: "none", md: "flex" }}
@@ -1019,6 +1020,7 @@ const Index = () => {
           color={"#1d193b"}
           px={{ base: "0", md: "0", lg: "32" }}
           background={"white"}
+          id={'affiliates'}
         >
           <Container width="100%" textAlign={"center"} pt={"20"}>
             <Text color={"#1d193b"} fontSize={"1.5rem"} fontWeight={"600"}>
@@ -1542,6 +1544,7 @@ const Index = () => {
           py={"20"}
           w={"full"}
           background={"white"}
+          id={"contact"}
         >
           <Container maxW="3xl" textAlign={"center"}>
             <Text fontSize={"1.5rem"}>Contact Us</Text>

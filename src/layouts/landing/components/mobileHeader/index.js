@@ -16,6 +16,13 @@ import { useHistory } from "react-router-dom";
 const MobileHeader = () => {
   const history = useHistory();
   const { isOpen, onOpen, onClose } = useDisclosure();
+
+  const navbarHandler = (btnName) =>{
+    return(
+    document.getElementById(btnName).scrollIntoView('0px'),
+    onClose()
+    )
+  }
   return (
     <Stack
       direction={"row"}
@@ -48,11 +55,7 @@ const MobileHeader = () => {
       <Stack width={'max-content'} padding={2} border={'1px solid rgba(0,0,0,.1)'} borderRadius={'14px'}>
         <BarIcon onClick={onOpen} />
         </Stack>
-      {/* <Stack>
-        <SearchIcon />
-      </Stack> */}
-
-      {/* Drawer Area */}
+    
 
       <Drawer isOpen={isOpen} placement="top" size={"full"} onClose={onClose}>
         <DrawerOverlay />
@@ -101,7 +104,6 @@ const MobileHeader = () => {
                 spacing={4}
                 color={"#F4F6F7"}
               >
-                {/* <Link href={"/about"}> */}
                   <Heading
                     fontSize={"20px"}
                     _hover={{ color: "#3B82F6" }}
@@ -110,18 +112,14 @@ const MobileHeader = () => {
                   >
                     HOME
                   </Heading>
-                {/* </Link> */}
-                {/* <Link href={"/contact"}> */}
                   <Heading
                     fontSize={"20px"}
                     _hover={{ color: "#3B82F6" }}
                     _active={{ color: "#6B7280" }}
-                    onClick={onClose}
+                    onClick={navbarHandler('about')}
                   >
                     ABOUT
                   </Heading>
-                {/* </Link> */}
-                {/* <Link href={"/french"}> */}
                   <Heading
                     fontSize={"20px"}
                     _hover={{ color: "#3B82F6" }}
@@ -130,7 +128,6 @@ const MobileHeader = () => {
                   >
                     AFFILIATES
                   </Heading>
-                {/* </Link> */}
                 <Heading
                   fontSize={"20px"}
                   _hover={{ color: "#3B82F6" }}
@@ -152,23 +149,6 @@ const MobileHeader = () => {
               </Stack>
 
                 
-              {/* <Stack direction={"row"} spacing={6}>
-              <span>
-              <TwitterIcon/>
-            </span>
-            <span>
-              
-              <FacebookIcon/>
-            </span>
-            <span>
-              
-              <InstagramIcon/>
-            </span>
-            <span>
-              
-              <YoutubeIcon/>
-            </span>
-              </Stack> */}
             </Stack>
           </DrawerBody>
         </DrawerContent>

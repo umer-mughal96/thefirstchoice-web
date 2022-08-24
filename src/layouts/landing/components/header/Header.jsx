@@ -60,10 +60,10 @@ const Header = (props) => {
             <Text onClick={()=> document.getElementById('about').scrollIntoView()}>ABOUT</Text>{" "}
           </HStack>
           <HStack>
-            <Text>AFFILIATES</Text>{" "}
+            <Text onClick={()=> document.getElementById('affiliates').scrollIntoView()}>AFFILIATES</Text>{" "}
           </HStack>
           <HStack>
-            <Text>CONTACT</Text>{" "}
+            <Text onClick={()=> document.getElementById('contact').scrollIntoView()}>CONTACT</Text>{" "}
           </HStack>
           <HStack>
             <Button
