@@ -66,10 +66,10 @@ import CountUp from 'react-countup';
 
 const Index = () => {
 
-  const [totalDeposit, setTotalDeposit] = useState();
-  const [countriesSupported, setCountriesSupported] = useState(18);
+  const [totalDeposit, setTotalDeposit] = useState(5765);
+  const [countriesSupported, setCountriesSupported] = useState(3);
   const [totalWithdraw, setTotalWithdraw] = useState();
-  const [activeInvestors, setActiveInvestors] = useState(87);
+  const [activeInvestors, setActiveInvestors] = useState(30);
 
 
   const [calObj, setCalObj] = useState({
@@ -104,10 +104,10 @@ const Index = () => {
   }, []);
 
 
-  useEffect(()=>{
-    let max = 20000;
-    setTotalDeposit(Math.floor((Math.random() * max) + 1))
-  },[])
+  // useEffect(()=>{
+  //   let max = 20000;
+  //   setTotalDeposit(Math.floor((Math.random() * max) + 1))
+  // },[])
 
   return (
     <>
@@ -339,6 +339,7 @@ const Index = () => {
           px={{ base: "4", md: "8" }}
           background={"white"}
           alignItems={"flex-start"}
+          id={'about'}
         >
           <VStack
             display={{ base: "none", md: "flex" }}

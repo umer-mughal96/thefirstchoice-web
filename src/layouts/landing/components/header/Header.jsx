@@ -57,7 +57,7 @@ const Header = (props) => {
             <Text >HOME</Text>{" "}
           </HStack>
           <HStack>
-            <Text>ABOUT</Text>{" "}
+            <Text onClick={()=> document.getElementById('about').scrollIntoView()}>ABOUT</Text>{" "}
           </HStack>
           <HStack>
             <Text>AFFILIATES</Text>{" "}
