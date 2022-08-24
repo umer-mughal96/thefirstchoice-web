@@ -18,11 +18,10 @@ const MobileHeader = () => {
   const { isOpen, onOpen, onClose } = useDisclosure();
 
   const navbarHandler = (btnName) =>{
-    return(
-    document.getElementById(btnName).scrollIntoView('0px'),
-    onClose()
-    )
-  }
+    let ref =  document.getElementById(btnName);
+    ref.scrollIntoView();
+    onClose();
+}
   return (
     <Stack
       direction={"row"}
@@ -108,7 +107,7 @@ const MobileHeader = () => {
                     fontSize={"20px"}
                     _hover={{ color: "#3B82F6" }}
                     _active={{ color: "#6B7280" }}
-                    onClick={onClose}
+                    onClick={() => navbarHandler('home')}
                   >
                     HOME
                   </Heading>
@@ -116,7 +115,7 @@ const MobileHeader = () => {
                     fontSize={"20px"}
                     _hover={{ color: "#3B82F6" }}
                     _active={{ color: "#6B7280" }}
-                    onClick={navbarHandler('about')}
+                    onClick={() => navbarHandler('about')}
                   >
                     ABOUT
                   </Heading>
@@ -124,7 +123,7 @@ const MobileHeader = () => {
                     fontSize={"20px"}
                     _hover={{ color: "#3B82F6" }}
                     _active={{ color: "#6B7280" }}
-                    onClick={onClose}
+                    onClick={() => navbarHandler('affiliates')}
                   >
                     AFFILIATES
                   </Heading>
@@ -132,7 +131,7 @@ const MobileHeader = () => {
                   fontSize={"20px"}
                   _hover={{ color: "#3B82F6" }}
                   _active={{ color: "#6B7280" }}
-                  onClick={onClose}
+                  onClick={() => navbarHandler('contact')}
                 >
                   CONTACT
                 </Heading>

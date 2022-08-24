@@ -121,7 +121,7 @@ const Index = () => {
       >
         <MobileHeader />
       </Stack>
-      <Stack spacing={0} mt={"0px !important"}>
+      <Stack spacing={0} mt={"0px !important"} scrollBehavior={'smooth'} overflowyY={'scroll'}>
         {/* Hero Section */}
         <VStack
           width={"100%"}
