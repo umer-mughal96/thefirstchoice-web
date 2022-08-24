@@ -24,7 +24,7 @@ import {
   ListItem,
   Grid,
 } from "@chakra-ui/react";
-import React, { useCallback, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 // import AboutUs from "./components/AboutUs";
 
 // new Imports to check! not cleared
@@ -62,8 +62,14 @@ import Maturity2 from "../../assets/img/landing/maturity2.png";
 import MaturityCross from "../../assets/img/landing/cross.png";
 import RightArrowCard from "./components/RightArrowCard";
 import { useHistory } from "react-router-dom";
+import CountUp from 'react-countup';
 
 const Index = () => {
+
+  const [totalDeposit, setTotalDeposit] = useState();
+  const [countriesSupported, setCountriesSupported] = useState(18);
+  const [totalWithdraw, setTotalWithdraw] = useState();
+  const [activeInvestors, setActiveInvestors] = useState(87);
 
 
   const [calObj, setCalObj] = useState({
@@ -97,6 +103,12 @@ const Index = () => {
     await console.log(container);
   }, []);
 
+
+  useEffect(()=>{
+    let max = 20000;
+    setTotalDeposit(Math.floor((Math.random() * max) + 1))
+  },[])
+
   return (
     <>
       <Stack width={"100%"} display={{ base: "none", lg: "flex" }}>
@@ -119,83 +131,6 @@ const Index = () => {
           spacing={"0"}
           color={"white"}
         >
-          {/* <Particles
-            id="tsparticles"
-            init={particlesInit}
-            loaded={particlesLoaded}
-            options={{
-              background: {
-                color: {
-                  value: "none",
-                },
-              },
-              fpsLimit: 120,
-              interactivity: {
-                events: {
-                  onClick: {
-                    enable: true,
-                    mode: "push",
-                  },
-                  onHover: {
-                    enable: true,
-                    mode: "repulse",
-                  },
-                  resize: true,
-                },
-                modes: {
-                  push: {
-                    quantity: 4,
-                  },
-                  repulse: {
-                    distance: 200,
-                    duration: 0.4,
-                  },
-                },
-              },
-              particles: {
-                color: {
-                  value: "#ffffff",
-                },
-                links: {
-                  color: "#ffffff",
-                  distance: 150,
-                  enable: true,
-                  opacity: 0.5,
-                  width: 1,
-                },
-                collisions: {
-                  enable: true,
-                },
-                move: {
-                  directions: "none",
-                  enable: true,
-                  outModes: {
-                    default: "bounce",
-                  },
-                  random: false,
-                  speed: 2,
-                  straight: false,
-                },
-                number: {
-                  density: {
-                    enable: true,
-                    area: 800,
-                  },
-                  value: 80,
-                },
-                opacity: {
-                  value: 0.5,
-                },
-                shape: {
-                  type: "circle",
-                },
-                size: {
-                  value: { min: 1, max: 5 },
-                },
-              },
-              detectRetina: true,
-            }}
-          /> */}
           <Heading
             fontSize={{ base: "1.8rem", md: "3.375rem", lg: "5.625rem" }}
             fontWeight={"light"}
@@ -261,7 +196,7 @@ const Index = () => {
               <VStack>
                 <Image src={deposites} />
                 {/* <i className="ren-reguser"></i> */}
-                <Heading fontSize={"2.5rem"}>0</Heading>
+                <Heading fontSize={"2.5rem"}><CountUp end={totalDeposit} duration={5}/></Heading>
                 <Text color={"#e15218"} fontSize={"1.125rem"}>
                   TOTAL $ DEPOSITS
                 </Text>
@@ -275,7 +210,7 @@ const Index = () => {
               />
               <VStack>
                 <Image src={world} />
-                <Heading fontSize={"2.5rem"}>0</Heading>
+                <Heading fontSize={"2.5rem"}><CountUp end={countriesSupported} duration={5}/></Heading>
                 <Text color={"#e15218"} fontSize={"1.125rem"}>
                   COUNTRIES SUPPORTED
                 </Text>
@@ -299,7 +234,7 @@ const Index = () => {
             >
               <VStack>
                 <Image src={withdraw} />
-                <Heading fontSize={"2.5rem"}>0</Heading>
+                <Heading fontSize={"2.5rem"}><CountUp end={totalWithdraw} duration={5}/></Heading>
                 <Text color={"#e15218"} fontSize={"1.125rem"}>
                   TOTAL $ WITHDRAW
                 </Text>
@@ -313,7 +248,7 @@ const Index = () => {
               />
               <VStack>
                 <Image src={investors} />
-                <Heading fontSize={"2.5rem"}>0</Heading>
+                <Heading fontSize={"2.5rem"}><CountUp end={activeInvestors} duration={5}/></Heading>
                 <Text color={"#e15218"} fontSize={"1.125rem"}>
                   ACTIVE INVESTORS DAILY
                 </Text>
