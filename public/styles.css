@@ -4,6 +4,8 @@ body{
     color: white !important;
     /* background: #1E1E1E; */
     /* height: 100vh; */
+    scroll-behavior: smooth;
+    
 }
 
 
