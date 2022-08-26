@@ -858,7 +858,7 @@ const Index = () => {
                 <RightArrowCard cardBg={"#E01A50"} cardDate={"April 2023"} />
                 <UnorderedList display={"flex"} flexDirection={"column"}>
                   <ListItem>Launch TFC Token</ListItem>
-                  <ListItem>Member get 1 TFC TOKEN against $1 of incom</ListItem>
+                  <ListItem>Member get 1 TFC TOKEN against $1 of income</ListItem>
                 </UnorderedList>
               </Stack>
               <Stack direction={"column"}>
