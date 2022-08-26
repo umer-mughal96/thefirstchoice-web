@@ -857,23 +857,23 @@ const Index = () => {
               <Stack direction={"column"}>
                 <RightArrowCard cardBg={"#E01A50"} cardDate={"April 2023"} />
                 <UnorderedList display={"flex"} flexDirection={"column"}>
-                  <ListItem>Launch TRC20 Token</ListItem>
-                  <ListItem>Member get 1 TRC20 against $1 of incom</ListItem>
+                  <ListItem>Launch TFC Token</ListItem>
+                  <ListItem>Member get 1 TFC TOKEN against $1 of incom</ListItem>
                 </UnorderedList>
               </Stack>
               <Stack direction={"column"}>
                 <RightArrowCard cardBg={"#FFC107"} cardDate={"Oct 2023"} />
                 <UnorderedList display={"flex"} flexDirection={"column"}>
-                  <ListItem>List TRC20 In Multiple exchanges</ListItem>
+                  <ListItem>List TFC In Multiple exchanges</ListItem>
                   <ListItem>
-                    Buy ,Sell and Trade TRC20 in digital exchanges
+                    Buy ,Sell and Trade TFC in digital exchanges
                   </ListItem>
                 </UnorderedList>
               </Stack>
               <Stack direction={"column"}>
                 <RightArrowCard cardBg={"#28A745"} cardDate={"Jan 2024"} />
                 <UnorderedList display={"flex"} flexDirection={"column"}>
-                  <ListItem>Launch TRC20 ecosystem</ListItem>
+                  <ListItem>Launch TFC ecosystem</ListItem>
                   <ListItem>Ecommerce Platform</ListItem>
                 </UnorderedList>
               </Stack>
