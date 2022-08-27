@@ -66,10 +66,10 @@ import CountUp from 'react-countup';
 
 const Index = () => {
 
-  const [totalDeposit, setTotalDeposit] = useState(7700);
+  const [totalDeposit, setTotalDeposit] = useState(10500);
   const [countriesSupported, setCountriesSupported] = useState(3);
   const [totalWithdraw, setTotalWithdraw] = useState();
-  const [activeInvestors, setActiveInvestors] = useState(41);
+  const [activeInvestors, setActiveInvestors] = useState(56);
 
 
   const [calObj, setCalObj] = useState({
@@ -622,7 +622,9 @@ const Index = () => {
                   fontWeight={"600"}
                   textAlign={"center"}
                 >
-                  EXPERT TRADERS
+                  EXPERT 
+                  <br/>
+                  TRADERS
                 </Text>
               </VStack>
               <VStack width={"185px"}>
@@ -644,7 +646,9 @@ const Index = () => {
                   fontWeight={"600"}
                   textAlign={"center"}
                 >
-                  2/30 WITHDRAWLS
+                  WITHDRAWLS
+                  <br/>
+                  (twice a month)
                 </Text>
               </VStack>
             </Stack>
@@ -673,7 +677,9 @@ const Index = () => {
                   fontWeight={"600"}
                   textAlign={"center"}
                 >
-                  2XRETURNS
+                  2X
+                  <br/>
+                  RETURNS
                 </Text>
               </VStack>
               <VStack width={"185px"}>
@@ -848,7 +854,7 @@ const Index = () => {
               py={4}
             >
               <Stack direction={"column"}>
-                <RightArrowCard cardBg={"#FB9516"} cardDate={"Sep 2022"} />
+                <RightArrowCard cardBg={"#FB9516"} cardDate={"Aug 2022"} />
                 <UnorderedList display={"flex"} flexDirection={"column"}>
                   <ListItem>ROI in Investment</ListItem>
                   <ListItem>Referral Program</ListItem>
@@ -997,7 +1003,9 @@ const Index = () => {
                 fontSize={{ md: "1.3rem", lg: "1.5rem" }}
                 fontWeight={"500"}
               >
-                2XRETURNS
+                2X
+                {" "}
+                RETURNS
               </Text>
             </VStack>
             <VStack>
