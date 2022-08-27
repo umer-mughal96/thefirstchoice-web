@@ -1633,9 +1633,8 @@ const Index = () => {
         {/* Contact Us */}
 
         <VStack className="footer-content" px={{ base: "4", lg: "32" }}>
-          <Container maxW="3xl" textAlign={"center"} pb={"5"}>
+          {/* <Container maxW="3xl" textAlign={"center"} pb={"5"}>
             <Text fontSize={"1.5rem"}>Subscribe to TheFirstchoice</Text>
-            {/* <h2 className="invest-subtitle">TO GET EXCLUSIVE BENEFITS</h2> */}
             <Heading className="invest-subtitle" fontSize={{ base: "2.25rem" }}>
               TO GET EXCLUSIVE BENEFITS
             </Heading>
@@ -1680,7 +1679,7 @@ const Index = () => {
             >
               SUBSCRIBE
             </Button>
-          </Stack>
+          </Stack> */}
           <HStack
             pt={"5"}
             borderColor={"#a798ed"}
