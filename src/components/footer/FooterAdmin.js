@@ -14,7 +14,6 @@ import {
 
 export default function Footer() {
   const textColor = useColorModeValue("gray.400", "white");
-  const { toggleColorMode } = useColorMode();
   return (
     <Flex
       zIndex='3'
@@ -39,7 +38,7 @@ export default function Footer() {
         {" "}
         &copy; {1900 + new Date().getYear()}
         <Text as='span' fontWeight='500' ms='4px'>
-        COPYRIGHT © 2020 
+        COPYRIGHT © 2022 
           <Link
             mx='3px'
             color={textColor}

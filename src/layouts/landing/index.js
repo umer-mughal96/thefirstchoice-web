@@ -1633,53 +1633,7 @@ const Index = () => {
         {/* Contact Us */}
 
         <VStack className="footer-content" px={{ base: "4", lg: "32" }}>
-          {/* <Container maxW="3xl" textAlign={"center"} pb={"5"}>
-            <Text fontSize={"1.5rem"}>Subscribe to TheFirstchoice</Text>
-            <Heading className="invest-subtitle" fontSize={{ base: "2.25rem" }}>
-              TO GET EXCLUSIVE BENEFITS
-            </Heading>
-          </Container>
-          <Stack
-            direction={{ base: "column", lg: "row" }}
-            w={"full"}
-            pb={"32"}
-            spacing={{ base: 10, lg: 2 }}
-          >
-            <Input
-              type="email"
-              color={"#a680e5"}
-              _placeholder={{ color: "#a680e5" }}
-              placeholder="Your Name"
-              py={"5"}
-              borderRadius={"full"}
-              borderColor={"#a680e5"}
-              h={"16"}
-              flex={"1.3"}
-              mr={"5"}
-            />
-            <Input
-              type="email"
-              color={"#a680e5"}
-              _placeholder={{ color: "#a680e5" }}
-              placeholder="Your Email"
-              py={"5"}
-              borderRadius={"full"}
-              borderColor={"#a680e5"}
-              h={"16"}
-              flex={"1.5"}
-              mr={"10"}
-            />
-            <Button
-              className="subscribe-btn"
-              width={{ base: "100%", lg: "max-content" }}
-              px={"16"}
-              h={"16"}
-              _hover={{background: 'linear(to-r, #750075, #e40015)', opacity: '0.9'}}
-              _active={{background: 'linear(to-r, #750075, #e40015)', opacity: '0.9'}}
-            >
-              SUBSCRIBE
-            </Button>
-          </Stack> */}
+          
           <HStack
             pt={"5"}
             borderColor={"#a798ed"}
