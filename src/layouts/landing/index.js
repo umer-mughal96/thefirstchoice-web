@@ -66,10 +66,10 @@ import CountUp from 'react-countup';
 
 const Index = () => {
 
-  const [totalDeposit, setTotalDeposit] = useState(10500);
+  const [totalDeposit, setTotalDeposit] = useState(13500);
   const [countriesSupported, setCountriesSupported] = useState(3);
   const [totalWithdraw, setTotalWithdraw] = useState();
-  const [activeInvestors, setActiveInvestors] = useState(56);
+  const [activeInvestors, setActiveInvestors] = useState(70);
 
 
   const [calObj, setCalObj] = useState({
