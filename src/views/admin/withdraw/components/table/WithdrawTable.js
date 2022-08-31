@@ -146,7 +146,7 @@ import {
                                                     h='24px'
                                                     me='5px'
                                                     color={
-                                                        cell.value
+                                                        cell.value == 'approved'
                                                             ? "green.500"
                                                             :  "red.500"
                                                     }
