@@ -74,6 +74,17 @@ export const status = () => async (dispatch) => {
 
 export const loginUser = (data, history, toast) => async (dispatch) => {
 	try {
+		if(!navigator.onLine){
+			toast({
+				title: 'Internet!',
+				description: 'Check Your Connection',
+				status: 'error',
+				duration: 3000,
+				isClosable: true,
+				position: 'top'
+			})
+			return
+		}
 		dispatch({type: constants.LOGIN_USER_REQUEST});
 		const res = await loginUserService(data)
 		if (res.data.success == true && res.data.activated && !res.data.blocked) {

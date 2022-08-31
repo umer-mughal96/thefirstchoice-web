@@ -146,7 +146,7 @@ export default function AddFund() {
     setIsLoading(true)
     dispatch(
       getAllUserFunds(
-        location.search ? location.search : `?limit=${limit}&skip=0`
+        location.search ? location.search : `?&skip=0`
       )
     );
     setIsLoading(false)

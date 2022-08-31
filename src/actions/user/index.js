@@ -6,12 +6,13 @@ import {buyMembershipService} from "services/user/user";
 import {getAllUserMembershipsService} from "services/user/user";
 import {uploadProfileImageService} from "services/user/user";
 import {updateAccountDetailsService} from "services/user/user";
-import { userEarningHistoryService } from "services/user/user";
-import { createSupportTicketService } from "services/user/user";
-import { getAllSupportTicketService } from "services/user/user";
-import { createWithdrawService } from "services/user/user";
-import { getAllWithdrawService } from "services/user/user";
-import { getAllReferalsService } from "services/user/user";
+import {userEarningHistoryService} from "services/user/user";
+import {createSupportTicketService} from "services/user/user";
+import {getAllSupportTicketService} from "services/user/user";
+import {createWithdrawService} from "services/user/user";
+import {getAllWithdrawService} from "services/user/user";
+import {getAllReferalsService} from "services/user/user";
+import {getMessage} from "services/user/user";
 
 
 export const getUserAccount = () => async (dispatch) => {
@@ -65,7 +66,7 @@ export const uploadUserProfileImage = (data, toast, cb) => async (dispatch) => {
 	try {
 		dispatch({type: constants.UPLOAD_PROPFILE_REQUEST});
 		const res = await uploadProfileImageService(data)
-        console.log("🚀 ~ file: index.js ~ line 68 ~ uploadUserProfileImage ~ res", res)
+		console.log("🚀 ~ file: index.js ~ line 68 ~ uploadUserProfileImage ~ res", res)
 
 		if (res.data.success == true) {
 			cb(res.data.success);
@@ -125,9 +126,9 @@ export const updateAccountDetails = (data, toast) => async (dispatch) => {
 export const getAllUserFunds = (query, toast) => async (dispatch) => {
 	try {
 		dispatch({type: constants.GET_ALL_USER_FUND_REQUEST});
-		const res = await getAllUserFundService(query)        
+		const res = await getAllUserFundService(query)
 
-		if(res.data.success == true){
+		if (res.data.success == true) {
 			dispatch({type: constants.GET_ALL_USER_FUND_SUCCESS, payload: res.data})
 		}
 
@@ -141,9 +142,9 @@ export const getAllUserFunds = (query, toast) => async (dispatch) => {
 export const getUserEarningHistory = (query, toast) => async (dispatch) => {
 	try {
 		dispatch({type: constants.USER_EARNING_HISTORY_REQUEST});
-		const res = await userEarningHistoryService(query)      
+		const res = await userEarningHistoryService(query)
 
-		if(res.data.success == true){
+		if (res.data.success == true) {
 			dispatch({type: constants.USER_EARNING_HISTORY_SUCCESS, payload: res.data})
 		}
 
@@ -157,8 +158,8 @@ export const getUserEarningHistory = (query, toast) => async (dispatch) => {
 export const getAllSupportTickets = (query, toast) => async (dispatch) => {
 	try {
 		dispatch({type: constants.GET_ALL_TICKET_REQUEST});
-		const res = await getAllSupportTicketService(query)     
-		if(res.data.success == true){
+		const res = await getAllSupportTicketService(query)
+		if (res.data.success == true) {
 			dispatch({type: constants.GET_ALL_TICKET_SUCCESS, payload: res.data})
 		}
 
@@ -169,13 +170,28 @@ export const getAllSupportTickets = (query, toast) => async (dispatch) => {
 };
 
 
+export const getAnouncement = () => async (dispatch) => {
+	try {
+		const res = await getMessage()
+		if (res.data.success == true) {
+			dispatch({type: constants.GET_MESSAGE_SUCCESS, payload: res.data.anouncement[0]})
+		}
+
+	} catch (err) {
+		console.log(err)
+		dispatch({type: constants.GET_ALL_TICKET_FAILED})
+	}
+};
+
+
+
 export const createSupportTicket = (data) => async (dispatch) => {
 	try {
 		dispatch({type: constants.CREATE_SUPPORT_TICKET_REQUEST});
-		const res = await createSupportTicketService(data) 
+		const res = await createSupportTicketService(data)
 
-		if(res.data.success == true){
-			dispatch({type: constants.CREATE_SUPPORT_TICKET_SUCCESS , payload : res.data.ticket})
+		if (res.data.success == true) {
+			dispatch({type: constants.CREATE_SUPPORT_TICKET_SUCCESS, payload: res.data.ticket})
 		}
 
 	} catch (err) {
@@ -185,7 +201,7 @@ export const createSupportTicket = (data) => async (dispatch) => {
 };
 
 
-export const buyUserMembership = (data , toast,cb) => async (dispatch) => {
+export const buyUserMembership = (data, toast, cb) => async (dispatch) => {
 	try {
 		dispatch({type: constants.BUY_MEMBERSHIP_REQUEST});
 		const res = await buyMembershipService(data)
@@ -205,7 +221,7 @@ export const buyUserMembership = (data , toast,cb) => async (dispatch) => {
 
 
 	} catch (err) {
-        console.log("🚀 ~ file: index.js ~ line 204 ~ buyUserMembership ~ err", err)
+		console.log("🚀 ~ file: index.js ~ line 204 ~ buyUserMembership ~ err", err)
 		cb();
 		toast({
 			title: 'Membership!',
@@ -238,7 +254,7 @@ export const getAllUserMemberships = (data) => async (dispatch) => {
 	}
 };
 
-export const createWithdraw = (data, toast) => async(dispatch) =>{
+export const createWithdraw = (data, toast) => async (dispatch) => {
 	try {
 		dispatch({type: constants.WITHDRAW_FUND_REQUEST});
 		const res = await createWithdrawService(data);
@@ -255,7 +271,7 @@ export const createWithdraw = (data, toast) => async(dispatch) =>{
 				position: 'top'
 			})
 		}
-		
+
 	} catch (err) {
 		toast({
 			title: 'Withdrawl Denied',
@@ -266,27 +282,27 @@ export const createWithdraw = (data, toast) => async(dispatch) =>{
 			position: 'top'
 		})
 		dispatch({type: constants.WITHDRAW_FUND_FAILED})
-		
+
 	}
 }
 
 
-export const getAllWithdraws = (query, toast) => async(dispatch) =>{
+export const getAllWithdraws = (query, toast) => async (dispatch) => {
 	try {
 		const res = await getAllWithdrawService(query);
 		if (res.data.success == true) {
 			dispatch({type: constants.GET_ALL_WITHDRAWS_SUCCESS, payload: res.data})
 		}
-		
+
 	} catch (err) {
 		console.log(err.response.data.msg);
 		dispatch({type: constants.GET_ALL_WITHDRAWS_FAILED})
-		
+
 	}
 }
 
 
-export const getAllReferals = () => async(dispatch) =>{
+export const getAllReferals = () => async (dispatch) => {
 	try {
 		const res = await getAllReferalsService();
 
@@ -294,10 +310,10 @@ export const getAllReferals = () => async(dispatch) =>{
 		if (res.data.success == true) {
 			dispatch({type: constants.GET_ALL_REFERALS_SUCCESS, payload: res.data})
 		}
-		
+
 	} catch (err) {
 		console.log(err)
 		dispatch({type: constants.GET_ALL_REFERALS_FAILED})
-		
+
 	}
 }

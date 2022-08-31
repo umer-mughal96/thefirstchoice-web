@@ -22,6 +22,7 @@ import {status} from 'actions/auth';
 import {getMe} from 'actions/auth/';
 import {getAllReferals} from "actions/user";
 import {getUserAccount} from "actions/user";
+import {getAnouncement} from "actions/user";
 
 
 export const App = () => {
@@ -41,7 +42,8 @@ export const App = () => {
 			dispatch(getMe())
 			dispatch(status())
 			dispatch(getUserAccount());
-			dispatch(getAllReferals())
+			dispatch(getAllReferals());
+			dispatch(getAnouncement());
 			setInterval(() => {
 				dispatch(status())
 			}, 60000)

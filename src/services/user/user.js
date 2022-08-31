@@ -5,11 +5,11 @@ export const getUserAccountService = () =>  axios.get(`/api/v1/account/me`)
 
 export const addUserFundService = (data) => axios.post(`/api/v1/fund/add`, data)
 
-export const getAllUserFundService = (query) => axios.get(`/api/v1/fund${query}`)
+export const getAllUserFundService = (query) => axios.get(`/api/v1/fund${query}&limit=5`)
 
 export const userEarningHistoryService = (query) => axios.get(`/api/v1/history${query}`)
 
-export const getAllSupportTicketService = (query) => axios.get(`/api/v1/support/tickets${query}`)
+export const getAllSupportTicketService = (query) => axios.get(`/api/v1/support/tickets${query}&limit=5`)
 
 export const buyMembershipService = (data) => axios.post(`/api/v1/membership/buy`, data)
 
@@ -22,8 +22,9 @@ export const updateAccountDetailsService = (data) => axios.patch(`/api/v1/user/a
 
 export const createWithdrawService = (amount) => axios.post('/api/v1/withdraw/create', amount)
 
-export const getAllWithdrawService = (query) => axios.get(`/api/v1/withdraw${query}`)
+export const getAllWithdrawService = (query) => axios.get(`/api/v1/withdraw${query}&limit=5`)
 
 export const createSupportTicketService = (data) => axios.post('/api/v1/support/appeal', data)
 
 export const getAllReferalsService = () => axios.get(`/api/v1/user/referrals`)
+export const getMessage = () => axios.get(`/api/v1/user/message`)

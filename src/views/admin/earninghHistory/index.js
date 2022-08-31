@@ -43,7 +43,7 @@ const EarningHistory = () => {
 
   useEffect(()=>{
     setIsLoading(true)
-    dispatch(getUserEarningHistory(location.search ? location.search : `?limit=${limit}&skip=0`, toast));
+    dispatch(getUserEarningHistory(location.search ? location.search : `?&skip=0`, toast));
     setIsLoading(false)
   },[location.search])
 
