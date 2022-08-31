@@ -27,14 +27,9 @@ import {
   UnorderedList,
   Heading,
   useToast,
+  CircularProgress,
 } from "@chakra-ui/react";
 
-// Custom components
-import Banner from "views/admin/addFund/components/Banner";
-import TableTopCreators from "views/admin/addFund/components/TableTopCreators";
-import HistoryItem from "views/admin/addFund/components/HistoryItem";
-import NFT from "components/card/NFT";
-import Card from "components/card/Card.js";
 
 // Assets
 import { NavLink, useHistory, useLocation } from "react-router-dom";
@@ -70,6 +65,7 @@ export default function AddFund() {
     amount: null,
   });
   console.log("add fund", addFundObj);
+  const [isLoading, setIsLoading] = useState(false)
 
   const toast = useToast();
   const changeHandler = (e) => {
@@ -147,11 +143,13 @@ export default function AddFund() {
   };
 
   useEffect(() => {
+    setIsLoading(true)
     dispatch(
       getAllUserFunds(
         location.search ? location.search : `?limit=${limit}&skip=0`
       )
     );
+    setIsLoading(false)
   }, [location.search]);
 
   const handlePageClick = (offset, pageCount) => {
@@ -521,7 +519,10 @@ export default function AddFund() {
           </Stack>
         )}
 
-        {funds?.funds?.length > 0 ? (
+        {isLoading ?
+        <CircularProgress isIndeterminate={true}/>
+        :
+        funds?.funds?.length > 0 ? (
           <Stack width={"100%"}>
             <AddFundTable
               columnsData={fundTableData}

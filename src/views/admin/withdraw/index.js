@@ -12,6 +12,7 @@ import {
   InputGroup,
   Button,
   useToast,
+  CircularProgress,
 } from "@chakra-ui/react";
 import { getAllWithdraws } from "actions/user";
 import { createWithdraw } from "actions/user";
@@ -35,6 +36,7 @@ const Withdraw = () => {
   const textColorSecondary = "gray.400";
   const bg = useColorModeValue("white", "navy.800");
 
+  const [isLoading, setIsLoading] = useState(false)
   const { loading, withdrawls, userAccount } = useSelector(
     (state) => state.User
   );
@@ -119,11 +121,14 @@ const Withdraw = () => {
   };
 
   useEffect(() => {
+    setIsLoading(true)
     dispatch(
       getAllWithdraws(
         location.search ? location.search : `?limit=${limit}&skip=0`
       )
     );
+    setIsLoading(false)
+
   }, [location.search]);
 
   const handlePageClick = (offset, pageCount) => {
@@ -311,7 +316,10 @@ const Withdraw = () => {
         </FormControl>
       </Stack>
 
-      {withdrawls?.withdraws?.length > 0 ? (
+      {isLoading ?
+        <CircularProgress isIndeterminate={true}/>
+        :
+      withdrawls?.withdraws?.length > 0 ? (
         <VStack width={"100%"}>
           <WithdrawTable
             columnsData={withdrawTableData}

@@ -82,7 +82,7 @@ export const supportTableData = [
   },
   {
     Header: "STATUS",
-    accessor: "activated",
+    accessor: "status",
   },
   {
     Header: "DATE",

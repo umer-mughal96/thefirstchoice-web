@@ -1,4 +1,4 @@
-import { Stack,Text, useToast } from '@chakra-ui/react'
+import { CircularProgress, Stack,Text, useToast } from '@chakra-ui/react'
 import React, { useEffect, useState } from 'react'
 
 import EarningHistoryTable from './components/table/EarningHistoryTable';
@@ -17,6 +17,7 @@ const EarningHistory = () => {
   const toast = useToast();
   const [limit, pageLimit] = useState(5);
 
+  const [isLoading, setIsLoading] = useState(false)
   const { earningHistory } = useSelector(state => state.User)
 
   const addQuery = (key, value) => {
@@ -41,7 +42,9 @@ const EarningHistory = () => {
 
 
   useEffect(()=>{
+    setIsLoading(true)
     dispatch(getUserEarningHistory(location.search ? location.search : `?limit=${limit}&skip=0`, toast));
+    setIsLoading(false)
   },[location.search])
 
   const handlePageClick = (offset, pageCount) => {
@@ -49,7 +52,10 @@ const EarningHistory = () => {
   };
   return (
     <>
-    {earningHistory?.histories?.length > 0 ?
+    {isLoading ?
+        <CircularProgress isIndeterminate={true}/>
+        :
+    earningHistory?.histories?.length > 0 ?
     <Stack width={"100%"} pt={{ base: "180px", md: "80px", xl: "80px" }}>
           <EarningHistoryTable columnsData={earningTableData}
             tableData={earningHistory.histories}

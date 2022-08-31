@@ -1,4 +1,4 @@
-import { Box, HStack, Text, Stack, useToast } from "@chakra-ui/react";
+import { Box, HStack, Text, Stack, useToast, CircularProgress } from "@chakra-ui/react";
 import React, { useEffect, useState } from "react";
 import SupportBox from "./components/SupportBox";
 import ComplexTable from "../dataTables/components/ComplexTable";
@@ -20,6 +20,7 @@ const UserSupport = () => {
   const history = useHistory();
   const toast = useToast();
   const [limit, pageLimit] = useState(5);
+  const [isLoading, setIsLoading] = useState(false)
 
   const { supportTickets } = useSelector((state) => state.User);
 
@@ -44,11 +45,13 @@ const UserSupport = () => {
   };
 
   useEffect(() => {
+    setIsLoading(true)
     dispatch(
       getAllSupportTickets(
         location.search ? location.search : `?limit=${limit}&skip=0`
       )
     );
+    setIsLoading(false)
   }, [location.search]);
 
   const handlePageClick = (offset, pageCount) => {
@@ -65,7 +68,10 @@ const UserSupport = () => {
       >
         <SupportBox />
 
-        {supportTickets?.tickets.length > 0 ? (
+        {isLoading ?
+        <CircularProgress isIndeterminate={true}/>
+        :
+        supportTickets?.tickets.length > 0 ? (
           <Stack width={"100%"}>
             <UserSupportTable
               columnsData={supportTableData}
