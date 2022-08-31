@@ -430,7 +430,7 @@ export default function AddFund() {
                     variant="auth"
                     fontSize="sm"
                     ms={{ base: "0px", md: "0px" }}
-                    type="number"
+                    type="text"
                     name="transactionId"
                     placeholder="eg:67503401416"
                     mb="24px"

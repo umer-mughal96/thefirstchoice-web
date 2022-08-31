@@ -31,7 +31,7 @@ function PaginatedItems({ itemsPerPage, handlePageClickForApi , itemsCount }) {
   };
 
   return (
-    <>
+    <div style={{display : 'flex' , flexDirection : 'row' , justifyContent : 'center' , marginTop : '20px'}}>
       {/* <Items currentItems={currentItems} /> */}
       <ReactPaginate
         breakLabel="..."
@@ -44,8 +44,10 @@ function PaginatedItems({ itemsPerPage, handlePageClickForApi , itemsCount }) {
 		disabledClassName={'disabled-next-previous'}
 		activeLinkClassName={'active-page'}
 		pageClassName={'inactive-li'}
+		previousLinkClassName='prev-arrow'
+		nextLinkClassName='next-arrow'
       />
-    </>
+    </div>
   );
 }
 
