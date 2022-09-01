@@ -127,12 +127,13 @@ const SupportBox = () => {
           onChange={changeHandler}
           value={userSupportObj.question}
         >
-          <option value="Option 1">Payment Deposit</option>
-          <option value="Option 2">Membership</option>
-          <option value="Option 3">Payment Withdraw</option>
-          <option value="Option 4">Ads</option>
-          <option value="Option 5">Earning</option>
-          <option value="Option 6">Other</option>
+          <option value="Payment Deposit">Payment Deposit</option>
+          <option value="Fund">Fund</option>
+          <option value="Membership">Membership</option>
+          <option value="Payment Withdraw">Payment Withdraw</option>
+          <option value="Earning">Earning</option>
+          <option value="Refferal">Refferal</option>
+          <option value="Other">Other</option>
         </Select>
 
         <FormLabel
