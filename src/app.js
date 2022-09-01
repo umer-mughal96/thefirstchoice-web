@@ -23,6 +23,7 @@ import {getMe} from 'actions/auth/';
 import {getAllReferals} from "actions/user";
 import {getUserAccount} from "actions/user";
 import {getAnouncement} from "actions/user";
+import {defaultLoading} from "actions/auth";
 
 
 export const App = () => {
@@ -38,6 +39,8 @@ export const App = () => {
 		// skt.on("userConnected", (msg) => {
 		// 	console.log("🚀 ~ file: app.js ~ line 17 ~ skt.on ~ msg", msg);
 		// });
+		dispatch(defaultLoading())
+
 		if (isLoggedIn) {
 			dispatch(getMe())
 			dispatch(status())

@@ -23,6 +23,11 @@ export const Auth = (state = iniitialState, action) => {
 				...state,
 				loading: true
 			}
+		case authConstants.AUTH_LOADING_RESET:
+			return {
+				...state,
+				loading: false
+			}
 		case authConstants.GET_ME_SUCCESS:
 			return {
 				...state,
