@@ -95,6 +95,9 @@ const Withdraw = () => {
       });
     } else {
       dispatch(createWithdraw(withdrawObj, toast));
+      setWithdrawObj({
+        ...withdrawObj, amount: null
+      })
     }
   };
 
