@@ -72,9 +72,18 @@ export const status = () => async (dispatch) => {
 	}
 };
 
+export const defaultLoading = () => async (dispatch) => {
+	try {
+		dispatch({type: constants.AUTH_LOADING_RESET})
+
+	} catch (err) {
+
+	}
+};
+
 export const loginUser = (data, history, toast) => async (dispatch) => {
 	try {
-		if(!navigator.onLine){
+		if (!navigator.onLine) {
 			toast({
 				title: 'Internet!',
 				description: 'Check Your Connection',
