@@ -143,6 +143,13 @@ import Moment from "components/moment";
                                             </Text>
                                         );
                                     }
+                                    else if (cell.column.Header === "REASON") {
+                                        data = (
+                                            <Text color={textColor} fontSize='sm' fontWeight='700'>
+                                                {cell.value ? cell.value : '---'}
+                                            </Text>
+                                        );
+                                    }
                                     
                                     return (
                                         <Td

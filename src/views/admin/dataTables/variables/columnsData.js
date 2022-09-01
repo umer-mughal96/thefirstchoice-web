@@ -115,6 +115,10 @@ export const fundTableData = [
   {
     Header: "TRANSACTION ID",
     accessor: "transactionId",
+  },
+  {
+    Header: "REASON",
+    accessor: "reason",
   }
 ];
 
