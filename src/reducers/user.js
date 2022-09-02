@@ -12,7 +12,10 @@ const iniitialState = {
 	referals: null,
 	error: null,
 	isPackagePurchased: false,
-	message: null
+	message: null,
+	ticketReply: null,
+	ticketDetail: null,
+	ticketReplies: null
 };
 
 
@@ -185,6 +188,51 @@ export const User = (state = iniitialState, action) => {
 				loading: false,
 				error: payload
 			}
+
+
+
+		case userContstants.GET_TICKET_BY_ID_SUCCESS:
+			return {
+				...state,
+				loading: false,
+				ticketDetail: payload
+			}
+
+			case userContstants.GET_TICKET_BY_ID_FAILED:
+			return {
+				...state,
+				loading: false,
+				error: payload
+			}
+
+			case userContstants.CREATE_TICKET_REPLY_SUCCESS:
+				return {
+					...state,
+					loading: false,
+					ticketReply: payload
+				}
+
+			case userContstants.CREATE_TICKET_REPLY_FAILED:
+				return{
+					...state,
+					loading: false,
+					error: payload
+				}
+
+				case userContstants.GET_TICKET_ALL_REPLIES_SUCCESS:
+					return {
+					  ...state,
+					  loading: false,
+					  ticketReplies: payload
+					}
+
+				case userContstants.GET_TICKET_ALL_REPLIES_FAILED:
+					return {
+						...state,
+						loading: false,
+						error: payload
+					}
+
 		default:
 			return state;
 	}
