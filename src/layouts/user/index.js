@@ -8,7 +8,6 @@ import {SidebarContext} from "contexts/SidebarContext";
 import React, {useState} from "react";
 import {Redirect, Route, Switch, useLocation} from "react-router-dom";
 import routes from "routes.js";
-import PrivateRoute from "routes/private";
 import MainDashboard from "views/admin/default";
 import AddFunds from "views/admin/addFund";
 import Profile from "views/admin/profile";
@@ -19,6 +18,7 @@ import EarningHistory from "views/admin/earninghHistory";
 import Referals from "views/admin/referals";
 import Withdraw from "views/admin/withdraw";
 import UserSupport from "views/admin/userSupport";
+import TicketDetail from "views/admin/userSupport/ticketDetail";
 
 
 // Custom Chakra theme
@@ -55,10 +55,16 @@ export default function Dashboard(props) {
 			}
 		}
 		if (location.pathname.includes('user/')) {
+			if(location.pathname.includes('ticket/')){
+				return 'Ticket Detail'
+			}
 			return 'User Details'
 		}
 		if (location.pathname.includes('fund/')) {
 			return 'Fund Details'
+		}
+		if(location.pathname.includes('ticket/')){
+			return 'Ticket Details'
 		}
 		return activeRoute;
 	};
@@ -184,6 +190,7 @@ export default function Dashboard(props) {
 									<Route path={`${url}/withdraw`} component={Withdraw} />
 									<Route path={`${url}/user-support`} component={UserSupport} />
 									<Route path={`${url}/add-funds`} component={AddFunds} />
+									<Route path={`${url}/ticket/:id`} component={TicketDetail} />
 
 								</>
 							)}

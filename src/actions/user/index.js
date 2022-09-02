@@ -13,6 +13,9 @@ import {createWithdrawService} from "services/user/user";
 import {getAllWithdrawService} from "services/user/user";
 import {getAllReferalsService} from "services/user/user";
 import {getMessage} from "services/user/user";
+import { getUserTicketService } from "services/user/user";
+import { replyTicketService } from "services/user/user";
+import { getTicketAllRepliesService } from "services/user/user";
 
 
 export const getUserAccount = () => async (dispatch) => {
@@ -317,3 +320,67 @@ export const getAllReferals = () => async (dispatch) => {
 
 	}
 }
+
+
+export const getUserTicket = (id) => async (dispatch) => {
+	try {
+		dispatch({type: constants.GET_TICKET_BY_ID_REQUEST})
+		const query = `?id=${id}`
+		const res = await getUserTicketService(query)
+		console.log("🚀 ~ file: admin.js ~ line 279 ~ getUserAllTickets ~ res", res)
+		if(res.data.success){
+			dispatch({type: constants.GET_TICKET_BY_ID_SUCCESS, payload: res.data.ticket})
+		}
+		
+	} catch (err) {
+		dispatch({type: constants.GET_TICKET_BY_ID_FAILED, payload: err?.message})
+		
+	}
+};
+
+export const ticketReply = (data, toast) => async (dispatch) =>{
+	try {
+		dispatch({type: constants.CREATE_TICKET_REPLY_REQUEST})
+		const res = await replyTicketService(data)
+		console.log("🚀 ~ file: admin.js ~ line 294 ~ ticketReply ~ res", res)
+		if(res.data.success){
+			toast({
+				title: 'Ticket Reply',
+				description: 'Ticket replied successfully',
+				status: "success",
+				duration: 3000,
+				isClosable: true,
+				position: "top",
+			  });
+			  dispatch({type: constants.CREATE_TICKET_REPLY_SUCCESS, payload: res.data.reply})
+		}
+		
+	} catch (err) {
+		toast({
+			title: 'Request Failed',
+			description: err?.message,
+			status: "error",
+			duration: 3000,
+			isClosable: true,
+			position: "top",
+		  });
+		dispatch({type: constants.CREATE_TICKET_REPLY_FAILED, payload: err?.message})
+	}
+}
+
+
+export const getTicketAllReplies = (ticketNumber) => async (dispatch) => {
+	try {
+		dispatch({type: constants.GET_TICKET_ALL_REPLIES_REQUEST})
+		const query = `?ticketNumber=${ticketNumber}`
+		const res = await getTicketAllRepliesService(query)
+		console.log("🚀 ~ file: admin.js ~ line 279 ~ getUserAllTicketsReplies ~ res", res)
+		if(res.data.success){
+			dispatch({type: constants.GET_TICKET_ALL_REPLIES_SUCCESS, payload: res.data.replies})
+		}
+		
+	} catch (err) {
+		dispatch({type: constants.GET_TICKET_ALL_REPLIES_FAILED, payload: err?.message})
+		
+	}
+};

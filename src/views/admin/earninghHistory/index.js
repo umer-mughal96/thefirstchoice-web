@@ -51,7 +51,7 @@ const EarningHistory = () => {
     addQuery("skip", offset);
   };
   return (
-    <>
+    <Stack pt={{ base: "180px", md: "80px", xl: "80px" }}>
     {isLoading ?
         <CircularProgress isIndeterminate={true}/>
         :
@@ -71,7 +71,7 @@ const EarningHistory = () => {
           <NoTableHistory name={'earning history'} description={'earning history starts'}/>
         </Stack>
       }
-</>
+</Stack>
   )
 }
 

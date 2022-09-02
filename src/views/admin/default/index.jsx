@@ -1,23 +1,19 @@
 // Chakra imports
 import {
-  Avatar,
   Box,
-  Button,
-  Flex,
-  FormLabel,
   Icon,
-  Select,
   SimpleGrid,
   Stack,
   useColorModeValue,
+  VStack,
+  HStack,
+  Text,
+  Alert,
+  AlertIcon,
+  AlertTitle,
+  AlertDescription,
 } from "@chakra-ui/react";
-import { getUserAccount } from "actions/user";
-import { getUser } from "actions/user";
-import { getAllUsers } from "actions/auth";
-// Assets
-import Usa from "assets/img/dashboards/usa.png";
 // Custom components
-import MiniCalendar from "components/calendar/MiniCalendar";
 import MiniStatistics from "components/card/MiniStatistics";
 import IconBox from "components/icons/IconBox";
 import React, { useEffect, useState } from "react";
@@ -25,12 +21,7 @@ import { AiOutlineDollarCircle, AiOutlineNodeExpand } from "react-icons/ai";
 import { FaUserInjured, FaUsers, FaUsersSlash } from "react-icons/fa";
 import {
   MdAddTask,
-  MdAttachMoney,
   MdBarChart,
-  MdFileCopy,
-  MdOutlinePending,
-  MdOutlinePerson,
-  MdOutlinePersonalInjury,
   MdOutlineSupervisedUserCircle,
   MdPendingActions,
   MdPerson,
@@ -43,10 +34,11 @@ export default function UserReports(props) {
   // Chakra Color Mode
   const brandColor = useColorModeValue("brand.500", "white");
   const boxBg = useColorModeValue("secondaryGray.300", "whiteAlpha.100");
+  const bgSecondary = useColorModeValue("#FCEAEA", "navy.700");
+  const bg = useColorModeValue("white", "navy.800");
 
   const { loading, user } = useSelector((state) => state.Auth);
-  const { userAccount, referals } = useSelector((state) => state.User);
-  const [totalBalance, setTotalBalance] = useState(0);
+  const { userAccount, referals, message } = useSelector((state) => state.User);
   const [remainingEarning, setRemainingEarning] = useState(0);
 
   console.log("remianing earning", remainingEarning);
@@ -64,7 +56,7 @@ export default function UserReports(props) {
           : user?.accLimit == "5x"
           ? membership?.packageAmount * 5
           : 0;
-		  console.log(total)
+      console.log(total);
       if (membership) {
         const remaining =
           +userAccount?.account?.referralEarning +
@@ -78,6 +70,26 @@ export default function UserReports(props) {
 
   return (
     <Box pt={{ base: "130px", md: "80px", xl: "80px" }}>
+      {message?.message && (
+        <VStack width={"100%"} alignItems={"center"} py={10}>
+          <VStack
+            width={"70%"}
+            py={"34px"}
+            px={"26px"}
+            background={bg}
+            borderRadius={"20px"}
+          >
+              <Alert status="error" borderRadius={"0.358rem"}>
+                <AlertIcon />
+                <AlertTitle>Important Note!</AlertTitle>
+                <AlertDescription>
+                {message?.message}
+                </AlertDescription>
+              </Alert>
+          </VStack>
+        </VStack>
+      )}
+
       <Stack direction={{ base: "column", lg: "row" }} spacing="20px" mb="20px">
         <MiniStatistics
           startContent={

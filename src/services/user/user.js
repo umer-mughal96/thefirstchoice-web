@@ -26,5 +26,10 @@ export const getAllWithdrawService = (query) => axios.get(`/api/v1/withdraw${que
 
 export const createSupportTicketService = (data) => axios.post('/api/v1/support/appeal', data)
 
+export const getUserTicketService = (query) =>  axios.get(`/api/v1/admin/ticket${query}`)
+
+export const replyTicketService = (data) =>  axios.post(`/api/v1/admin/ticket/reply`,data);
+export const getTicketAllRepliesService = (query) =>  axios.get(`/api/v1/admin/replies${query}`)
+
 export const getAllReferalsService = () => axios.get(`/api/v1/user/referrals`)
 export const getMessage = () => axios.get(`/api/v1/user/message`)

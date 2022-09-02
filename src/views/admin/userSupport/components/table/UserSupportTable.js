@@ -21,7 +21,9 @@ import {
   import Card from "../../../../../components/card/Card";
   // Assets
   import {MdCheckCircle, MdCancel} from "react-icons/md";
+import { useHistory } from "react-router-dom";
   const UserSupportTable = (props) => {
+    const history = useHistory();
     const {columnsData, tableData} = props;
     const columns = useMemo(() => columnsData, [columnsData]);
     const data = useMemo(() => tableData, [tableData]);
@@ -92,7 +94,7 @@ import {
                                     let data = "";
                                     if (cell.column.Header === "TICKET NO") {
                                         data = (
-                                            <Text color={textColor} fontSize='sm' fontWeight='700'>
+                                            <Text color={textColor} fontSize='sm' fontWeight='700' onClick={() => history.push(`/user/ticket/${cell.row.original._id}`)}>
                                                 {cell.value}
                                             </Text>
                                         );
