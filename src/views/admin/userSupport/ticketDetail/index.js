@@ -12,6 +12,7 @@ import { useDispatch, useSelector } from 'react-redux';
 
 const TicketDetail = ({match}, props) => {
   const textColorPrimary = useColorModeValue("secondaryGray.900", "white");
+  const bgSecondary = useColorModeValue("#FCEAEA", "navy.700");
   const bg = useColorModeValue("gray.100", "navy.700");
   const bShadow = useColorModeValue(
     "0px 18px 40px rgb(112 144 176 / 12%)",
@@ -76,7 +77,7 @@ const TicketDetail = ({match}, props) => {
       dispacth(getUserTicket(id))
       dispacth(getTicketAllReplies(ticketDetail?.ticketNumber))
     }
-  },[id])
+  },[])
   return (
     <Stack
       width={"100%"}
@@ -169,15 +170,27 @@ const TicketDetail = ({match}, props) => {
               {...rest}
               
             >
+            <Text
+          color={textColorPrimary}
+          fontWeight="bold"
+          fontSize="2xl"
+          mt="10px"
+          mb="4px"
+          textAlign={'center'}
+        >
+          Support Messages
+        </Text>
               {ticketReplies?.length > 0 && 
             ticketReplies?.map((reply, index)=>(
-              <Box key={index} display={"flex"} flexDirection={"column"} alignItems={reply?.userId?.username == 'admin' ? 'flex-start' : 'flex-end'} gap={2}>
+              <Box key={index} display={"flex"} flexDirection={"column"} width={'100%'} alignItems={reply?.userId?.username == 'admin' ? 'flex-start' : 'flex-end'}>
+              <VStack width={'50%'} borderRadius={'20px'} background={'rgba(154, 230, 180, 0.16)'} padding={4} alignItems={reply?.userId?.username == 'admin' ? 'flex-start' : 'flex-end'}>
               <Text fontWeight="500" color={textColorSecondary} fontSize="sm">
                 {reply?.userId?.username}
               </Text>
               <Text color={textColorPrimary} fontWeight="500" fontSize="md">
                 {reply?.text}
               </Text>
+              </VStack>
             </Box>
             ))
           }

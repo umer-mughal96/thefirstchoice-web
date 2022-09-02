@@ -52,7 +52,7 @@ import {
             direction='column'
             w='100%'
             px='0px'
-            overflowX={{sm: "scroll", lg: "hidden"}}>
+            overflowX={{sm: "scroll", "2xl": 'hidden'}}>
             <Flex px='25px' justify='space-between' mb='20px' align='center'>
                 <Text
                     color={textColor}

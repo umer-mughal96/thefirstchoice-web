@@ -23,6 +23,7 @@ import {
   UnorderedList,
   ListItem,
   Grid,
+  Icon,
 } from "@chakra-ui/react";
 import React, { useCallback, useEffect, useState } from "react";
 // import AboutUs from "./components/AboutUs";
@@ -62,15 +63,14 @@ import Maturity2 from "../../assets/img/landing/maturity2.png";
 import MaturityCross from "../../assets/img/landing/cross.png";
 import RightArrowCard from "./components/RightArrowCard";
 import { useHistory } from "react-router-dom";
-import CountUp from 'react-countup';
+import CountUp from "react-countup";
+import { FaFacebook, FaInstagram } from "react-icons/fa";
 
 const Index = () => {
-
-  const [totalDeposit, setTotalDeposit] = useState(13500);
+  const [totalDeposit, setTotalDeposit] = useState(18500);
   const [countriesSupported, setCountriesSupported] = useState(3);
   const [totalWithdraw, setTotalWithdraw] = useState();
-  const [activeInvestors, setActiveInvestors] = useState(70);
-
+  const [activeInvestors, setActiveInvestors] = useState(88);
 
   const [calObj, setCalObj] = useState({
     dailyProfit: 0,
@@ -91,7 +91,6 @@ const Index = () => {
     }
   };
 
-
   const particlesInit = useCallback(async (engine) => {
     console.log(engine);
     // you can initiate the tsParticles instance (engine) here, adding custom shapes or presets
@@ -102,7 +101,6 @@ const Index = () => {
   const particlesLoaded = useCallback(async (container) => {
     await console.log(container);
   }, []);
-
 
   // useEffect(()=>{
   //   let max = 20000;
@@ -121,7 +119,12 @@ const Index = () => {
       >
         <MobileHeader />
       </Stack>
-      <Stack spacing={0} mt={"0px !important"} scrollBehavior={'smooth'} overflowyY={'scroll'}>
+      <Stack
+        spacing={0}
+        mt={"0px !important"}
+        scrollBehavior={"smooth"}
+        overflowyY={"scroll"}
+      >
         {/* Hero Section */}
         <VStack
           width={"100%"}
@@ -172,8 +175,14 @@ const Index = () => {
             px={"3.188rem"}
             py={"1.5rem"}
             bgGradient="linear(to-r, #750075, #e40015)"
-            _hover={{background: 'linear(to-r, #750075, #e40015)', opacity: '0.9'}}
-              _active={{background: 'linear(to-r, #750075, #e40015)', opacity: '0.9'}}
+            _hover={{
+              background: "linear(to-r, #750075, #e40015)",
+              opacity: "0.9",
+            }}
+            _active={{
+              background: "linear(to-r, #750075, #e40015)",
+              opacity: "0.9",
+            }}
           >
             GET STARTED NOW!
           </Button>
@@ -196,7 +205,9 @@ const Index = () => {
               <VStack>
                 <Image src={deposites} />
                 {/* <i className="ren-reguser"></i> */}
-                <Heading fontSize={"2.5rem"}><CountUp end={totalDeposit} duration={5}/></Heading>
+                <Heading fontSize={"2.5rem"}>
+                  <CountUp end={totalDeposit} duration={5} />
+                </Heading>
                 <Text color={"#e15218"} fontSize={"1.125rem"}>
                   TOTAL $ DEPOSITS
                 </Text>
@@ -210,7 +221,9 @@ const Index = () => {
               />
               <VStack>
                 <Image src={world} />
-                <Heading fontSize={"2.5rem"}><CountUp end={countriesSupported} duration={5}/></Heading>
+                <Heading fontSize={"2.5rem"}>
+                  <CountUp end={countriesSupported} duration={5} />
+                </Heading>
                 <Text color={"#e15218"} fontSize={"1.125rem"}>
                   COUNTRIES SUPPORTED
                 </Text>
@@ -234,7 +247,9 @@ const Index = () => {
             >
               <VStack>
                 <Image src={withdraw} />
-                <Heading fontSize={"2.5rem"}><CountUp end={totalWithdraw} duration={5}/></Heading>
+                <Heading fontSize={"2.5rem"}>
+                  <CountUp end={totalWithdraw} duration={5} />
+                </Heading>
                 <Text color={"#e15218"} fontSize={"1.125rem"}>
                   TOTAL $ WITHDRAW
                 </Text>
@@ -248,7 +263,9 @@ const Index = () => {
               />
               <VStack>
                 <Image src={investors} />
-                <Heading fontSize={"2.5rem"}><CountUp end={activeInvestors} duration={5}/></Heading>
+                <Heading fontSize={"2.5rem"}>
+                  <CountUp end={activeInvestors} duration={5} />
+                </Heading>
                 <Text color={"#e15218"} fontSize={"1.125rem"}>
                   ACTIVE INVESTORS DAILY
                 </Text>
@@ -265,7 +282,7 @@ const Index = () => {
           bgColor={"#313a87"}
           spacing={{ md: "10", lg: "0" }}
           color={"white"}
-          id={'about'}
+          id={"about"}
         >
           <Stack direction={{ base: "row" }} width={"100%"}>
             {/* <Box > */}
@@ -340,7 +357,6 @@ const Index = () => {
           px={{ base: "4", md: "8" }}
           background={"white"}
           alignItems={"flex-start"}
-          
         >
           <VStack
             display={{ base: "none", md: "flex" }}
@@ -442,8 +458,8 @@ const Index = () => {
                   textAlign={"center"}
                 >
                   WITHDRAWALS
-                  <br/>
-                  <span style={{fontSize: '1rem'}}>(twice a month)</span>
+                  <br />
+                  <span style={{ fontSize: "1rem" }}>(twice a month)</span>
                 </Text>
               </VStack>
               <VStack width={"185px"}>
@@ -622,8 +638,8 @@ const Index = () => {
                   fontWeight={"600"}
                   textAlign={"center"}
                 >
-                  EXPERT 
-                  <br/>
+                  EXPERT
+                  <br />
                   TRADERS
                 </Text>
               </VStack>
@@ -647,7 +663,7 @@ const Index = () => {
                   textAlign={"center"}
                 >
                   WITHDRAWLS
-                  <br/>
+                  <br />
                   (twice a month)
                 </Text>
               </VStack>
@@ -678,7 +694,7 @@ const Index = () => {
                   textAlign={"center"}
                 >
                   2X
-                  <br/>
+                  <br />
                   RETURNS
                 </Text>
               </VStack>
@@ -864,7 +880,9 @@ const Index = () => {
                 <RightArrowCard cardBg={"#E01A50"} cardDate={"April 2023"} />
                 <UnorderedList display={"flex"} flexDirection={"column"}>
                   <ListItem>Launch TFC Token</ListItem>
-                  <ListItem>Member get 1 TFC TOKEN against $1 of income</ListItem>
+                  <ListItem>
+                    Member get 1 TFC TOKEN against $1 of income
+                  </ListItem>
                 </UnorderedList>
               </Stack>
               <Stack direction={"column"}>
@@ -969,55 +987,59 @@ const Index = () => {
         {/* ADVANTAGE */}
         <VStack
           className="advantage-section"
-          bgImage={advantageBg}   
+          bgImage={advantageBg}
           bgRepeat={"no-repeat"}
           bgSize={"cover"}
           position={"relative"}
         >
-          <VStack width={'100%'} px={{ base: "20px", lg: "40px" }} py={"50px"} spacing={4} background={'linear-gradient(45deg, #2b108e, transparent)'}>
-          <Heading fontSize={"1.5rem"} fontWeight={"600"}>
-            Our Biggest
-          </Heading>
-          <h2 className="invest-subtitle">ADVANTAGE</h2>
-          <Stack
-            direction={{ base: "column", md: "row" }}
-            px={{ base: "0", lg: "32" }}
-            w={"full"}
-            justifyContent={"space-between"}
-            pt={6}
-            mb={"10"}
-            spacing={6}
+          <VStack
+            width={"100%"}
+            px={{ base: "20px", lg: "40px" }}
+            py={"50px"}
+            spacing={4}
+            background={"linear-gradient(45deg, #2b108e, transparent)"}
           >
-            <VStack>
-              <Image src={TEAM} />
-              <Text
-                fontSize={{ md: "1.3rem", lg: "1.5rem" }}
-                fontWeight={"500"}
-              >
-                PROFESSIONAL TEAM
-              </Text>
-            </VStack>
-            <VStack>
-              <Image src={XRETURNS} />
-              <Text
-                fontSize={{ md: "1.3rem", lg: "1.5rem" }}
-                fontWeight={"500"}
-              >
-                2X
-                {" "}
-                RETURNS
-              </Text>
-            </VStack>
-            <VStack>
-              <Image src={comp} />
-              <Text
-                fontSize={{ md: "1.3rem", lg: "1.5rem" }}
-                fontWeight={"500"}
-              >
-                100% RISK FREE PLAN
-              </Text>
-            </VStack>
-          </Stack>
+            <Heading fontSize={"1.5rem"} fontWeight={"600"}>
+              Our Biggest
+            </Heading>
+            <h2 className="invest-subtitle">ADVANTAGE</h2>
+            <Stack
+              direction={{ base: "column", md: "row" }}
+              px={{ base: "0", lg: "32" }}
+              w={"full"}
+              justifyContent={"space-between"}
+              pt={6}
+              mb={"10"}
+              spacing={6}
+            >
+              <VStack>
+                <Image src={TEAM} />
+                <Text
+                  fontSize={{ md: "1.3rem", lg: "1.5rem" }}
+                  fontWeight={"500"}
+                >
+                  PROFESSIONAL TEAM
+                </Text>
+              </VStack>
+              <VStack>
+                <Image src={XRETURNS} />
+                <Text
+                  fontSize={{ md: "1.3rem", lg: "1.5rem" }}
+                  fontWeight={"500"}
+                >
+                  2X RETURNS
+                </Text>
+              </VStack>
+              <VStack>
+                <Image src={comp} />
+                <Text
+                  fontSize={{ md: "1.3rem", lg: "1.5rem" }}
+                  fontWeight={"500"}
+                >
+                  100% RISK FREE PLAN
+                </Text>
+              </VStack>
+            </Stack>
           </VStack>
         </VStack>
         {/* ADVANTAGE */}
@@ -1028,7 +1050,7 @@ const Index = () => {
           color={"#1d193b"}
           px={{ base: "0", md: "0", lg: "32" }}
           background={"white"}
-          id={'affiliates'}
+          id={"affiliates"}
         >
           <Container width="100%" textAlign={"center"} pt={"20"}>
             <Text color={"#1d193b"} fontSize={"1.5rem"} fontWeight={"600"}>
@@ -1053,8 +1075,14 @@ const Index = () => {
               color={"white"}
               my={"10"}
               bgGradient="linear(to-r, #750075, #e40015)"
-              _hover={{background: 'linear(to-r, #750075, #e40015)', opacity: '0.9'}}
-              _active={{background: 'linear(to-r, #750075, #e40015)', opacity: '0.9'}}
+              _hover={{
+                background: "linear(to-r, #750075, #e40015)",
+                opacity: "0.9",
+              }}
+              _active={{
+                background: "linear(to-r, #750075, #e40015)",
+                opacity: "0.9",
+              }}
             >
               I WANT TO JOIN
             </Button>
@@ -1395,9 +1423,13 @@ const Index = () => {
               </Text>
             </HStack>
           </VStack>
-          <VStack alignItems={"flex-end"} >
+          <VStack alignItems={"flex-end"}>
             {/* <Image src={SmartPhone} w={"full"} /> */}
-            <Lottie animationData={MobileBg} style={{maxHeight: '500px', width: '100%'}} loop={true} />
+            <Lottie
+              animationData={MobileBg}
+              style={{ maxHeight: "500px", width: "100%" }}
+              loop={true}
+            />
           </VStack>
         </Stack>
 
@@ -1426,8 +1458,14 @@ const Index = () => {
             color={"white"}
             my={"10"}
             bgGradient="linear(to-r, #750075, #e40015)"
-            _hover={{background: 'linear(to-r, #750075, #e40015)', opacity: '0.9'}}
-              _active={{background: 'linear(to-r, #750075, #e40015)', opacity: '0.9'}}
+            _hover={{
+              background: "linear(to-r, #750075, #e40015)",
+              opacity: "0.9",
+            }}
+            _active={{
+              background: "linear(to-r, #750075, #e40015)",
+              opacity: "0.9",
+            }}
           >
             BASIC QUESTION
           </Button>
@@ -1461,7 +1499,8 @@ const Index = () => {
               <AccordionPanel pb={4} fontSize={"1rem"}>
                 TheFirstchoice is providing you with an opportunity to earn
                 2-times of whatever you invest. You can speed up your earning by
-                recommending us to your friends and family then you will get 5-times of whatever you invest.
+                recommending us to your friends and family then you will get
+                5-times of whatever you invest.
               </AccordionPanel>
             </AccordionItem>
 
@@ -1534,8 +1573,18 @@ const Index = () => {
               </Text>
             </VStack>
             <VStack justifyContent={"center"}>
-              <Button className="sign_up_btn" onClick={()=> history.push('/auth/sign-up?ref=admin')} _hover={{background: 'linear(to-r, #750075, #e40015)', opacity: '0.9'}}
-              _active={{background: 'linear(to-r, #750075, #e40015)', opacity: '0.9'}}>
+              <Button
+                className="sign_up_btn"
+                onClick={() => history.push("/auth/sign-up?ref=admin")}
+                _hover={{
+                  background: "linear(to-r, #750075, #e40015)",
+                  opacity: "0.9",
+                }}
+                _active={{
+                  background: "linear(to-r, #750075, #e40015)",
+                  opacity: "0.9",
+                }}
+              >
                 SIGNUP NOW <ArrowForwardIcon />
               </Button>
             </VStack>
@@ -1571,9 +1620,13 @@ const Index = () => {
             direction={{ base: "column", lg: "row" }}
             justifyContent={"space-between"}
           >
-            <VStack flex={"1"} alignItems={{ md: 'center',lg:"flex-start"}} justifyContent={'flex-start'}>
+            <VStack
+              flex={"1"}
+              alignItems={{ md: "center", lg: "flex-start" }}
+              justifyContent={"flex-start"}
+            >
               {/* <Image src={contactus} /> */}
-            <Lottie animationData={MessageBg} loop={true} />
+              <Lottie animationData={MessageBg} loop={true} />
             </VStack>
             <VStack flex={"1"} alignItems={"center"} py={10}>
               <VStack
@@ -1623,8 +1676,19 @@ const Index = () => {
                     borderRadius={"0"}
                   ></Textarea>
                 </FormControl>
-                <Button className="contact-btn" _hover={{background: 'linear(to-r, #750075, #e40015)', opacity: '0.9'}}
-              _active={{background: 'linear(to-r, #750075, #e40015)', opacity: '0.9'}}>Submit Now</Button>
+                <Button
+                  className="contact-btn"
+                  _hover={{
+                    background: "linear(to-r, #750075, #e40015)",
+                    opacity: "0.9",
+                  }}
+                  _active={{
+                    background: "linear(to-r, #750075, #e40015)",
+                    opacity: "0.9",
+                  }}
+                >
+                  Submit Now
+                </Button>
               </VStack>
             </VStack>
           </Stack>
@@ -1632,16 +1696,11 @@ const Index = () => {
 
         {/* Contact Us */}
 
-        <VStack className="footer-content" px={{ base: "4", lg: "32" }}>
-          
+        <VStack className="footer-content" px={{ base: "4", lg: "32" }} py={"24px"}>
           <HStack
-            pt={"5"}
-            borderColor={"#a798ed"}
-            borderWidth={"1px"}
-            borderBottom={"0px"}
-            borderRight={"0px"}
-            borderLeft={"0"}
             w={"full"}
+            justifyContent={"space-between"}
+            pr={'40px'}
           >
             <Text as="span" fontWeight="500" ms="4px">
               COPYRIGHT © 2020
@@ -1656,6 +1715,38 @@ const Index = () => {
               </Link>
               , All rights Reserved
             </Text>
+
+            <HStack spacing={6}>
+              <Link
+                mx="3px"
+                color={"white"}
+                href="https://www.facebook.com/100841306100796/posts/pfbid02XoF9b9xPPERCs8Ekq5qBgwKKGaLWTZgMyoaD9NkhKkSAHzPafkrS5ikFjWS1cKC8l/"
+                target="_blank"
+                fontWeight="700"
+              >
+                <Icon
+                  as={FaFacebook}
+                  width="30px"
+                  height="30px"
+                  color="inherit"
+                />
+              </Link>
+
+              <Link
+                mx="3px"
+                color={"white"}
+                href="https://instagram.com/the.first_choice?igshid=YmMyMTA2M2Y="
+                target="_blank"
+                fontWeight="700"
+              >
+                <Icon
+                  as={FaInstagram}
+                  width="30px"
+                  height="30px"
+                  color="inherit"
+                />
+              </Link>
+            </HStack>
           </HStack>
         </VStack>
       </Stack>

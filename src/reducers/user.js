@@ -195,7 +195,8 @@ export const User = (state = iniitialState, action) => {
 			return {
 				...state,
 				loading: false,
-				ticketDetail: payload
+				ticketDetail: payload,
+				ticketReplies: [...state.ticketReplies, payload]
 			}
 
 			case userContstants.GET_TICKET_BY_ID_FAILED:
