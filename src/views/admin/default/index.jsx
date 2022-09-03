@@ -36,6 +36,7 @@ export default function UserReports(props) {
   const boxBg = useColorModeValue("secondaryGray.300", "whiteAlpha.100");
   const bgSecondary = useColorModeValue("#FCEAEA", "navy.700");
   const bg = useColorModeValue("white", "navy.800");
+  const textColor = useColorModeValue("secondaryGray.900", "white");
 
   const { loading, user } = useSelector((state) => state.Auth);
   const { userAccount, referals, message } = useSelector((state) => state.User);
@@ -79,10 +80,10 @@ export default function UserReports(props) {
             background={bg}
             borderRadius={"20px"}
           >
-              <Alert status="error" borderRadius={"0.358rem"}>
-                <AlertIcon />
-                <AlertTitle>Important Note!</AlertTitle>
-                <AlertDescription>
+              <Alert status="error" borderRadius={"0.358rem"} color={textColor}>
+                <AlertIcon height={'30px'} width={'30px'}/>
+                <AlertTitle fontSize={'1.2rem'}>Important Note!</AlertTitle>
+                <AlertDescription fontWeight={'500'} fontSize={'1.1rem'}>
                 {message?.message}
                 </AlertDescription>
               </Alert>
