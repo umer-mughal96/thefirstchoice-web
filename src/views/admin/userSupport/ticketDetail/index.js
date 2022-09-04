@@ -1,16 +1,25 @@
-import { Box, Button, HStack, Stack, Text, Textarea, useToast, VStack } from '@chakra-ui/react';
-import { useColorModeValue } from '@chakra-ui/system';
-import { faCheck, faReply } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { getTicketAllReplies } from 'actions/user';
-import { getUserTicket } from 'actions/user';
-import { ticketReply } from 'actions/user';
+import {
+  Box,
+  Button,
+  HStack,
+  Stack,
+  Text,
+  Textarea,
+  useToast,
+  VStack,
+} from "@chakra-ui/react";
+import { useColorModeValue } from "@chakra-ui/system";
+import { faCheck, faReply } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { getTicketAllReplies } from "actions/user";
+import { getUserTicket } from "actions/user";
+import { ticketReply } from "actions/user";
 
-import Card from 'components/card/Card';
-import React, { useEffect, useState } from 'react'
-import { useDispatch, useSelector } from 'react-redux';
+import Card from "components/card/Card";
+import React, { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 
-const TicketDetail = ({match}, props) => {
+const TicketDetail = ({ match }, props) => {
   const textColorPrimary = useColorModeValue("secondaryGray.900", "white");
   const bgSecondary = useColorModeValue("#FCEAEA", "navy.700");
   const bg = useColorModeValue("gray.100", "navy.700");
@@ -23,61 +32,62 @@ const TicketDetail = ({match}, props) => {
   const textColorSecondary = "gray.400";
   const { ...rest } = props;
   const { id } = match.params;
-  const dispacth = useDispatch()
-  const {ticketDetail, ticketReplies} = useSelector(s => s.User);
+  const dispacth = useDispatch();
+  const { ticketDetail, ticketReplies } = useSelector((s) => s.User);
   const toast = useToast();
 
   const [replyTicketObj, setReplyTicketObj] = useState({
     ticketNumber: null,
-    text: ''
-  })
-  console.log("🚀 ~ file: index.js ~ line 28 ~ TicketDetail ~ replyTicketObj", replyTicketObj)
+    text: "",
+  });
+  console.log(
+    "🚀 ~ file: index.js ~ line 28 ~ TicketDetail ~ replyTicketObj",
+    replyTicketObj
+  );
 
-  const [showReplyDialog, setShowReplyDialog] = useState(false)
-  const [ifReplied, setIfReplied] = useState('');
-  
+  const [showReplyDialog, setShowReplyDialog] = useState(false);
+  const [ifReplied, setIfReplied] = useState("");
 
-  const replyHandler = () =>{
-    setShowReplyDialog(!showReplyDialog)
-  }
+  const replyHandler = () => {
+    setShowReplyDialog(!showReplyDialog);
+  };
 
-  const submitHandler = () =>{
-    if(replyTicketObj.ticketNumber){
-      if(replyTicketObj.text == ''){
-      toast({
-        title: 'Reply Message',
-        description: 'Reply Message should not be empty!',
-        status: "error",
-        duration: 3000,
-        isClosable: true,
-        position: "top",
+  const submitHandler = () => {
+    if (replyTicketObj.ticketNumber) {
+      if (replyTicketObj.text == "") {
+        toast({
+          title: "Reply Message",
+          description: "Reply Message should not be empty!",
+          status: "error",
+          duration: 3000,
+          isClosable: true,
+          position: "top",
         });
-      }else{
-        dispacth(ticketReply(replyTicketObj, toast))
+      } else {
+        dispacth(ticketReply(replyTicketObj, toast));
         setReplyTicketObj({
-          ...replyTicketObj, text: ''
-        })
+          ...replyTicketObj,
+          text: "",
+        });
       }
     }
-    
-  }
+  };
 
-
-  useEffect(()=>{
-    if(ticketDetail){
+  useEffect(() => {
+    if (ticketDetail) {
       setReplyTicketObj({
-        ...replyTicketObj, ticketNumber: ticketDetail?.ticketNumber 
-      })
+        ...replyTicketObj,
+        ticketNumber: ticketDetail?.ticketNumber,
+      });
     }
-  },[ticketDetail])
+  }, [ticketDetail]);
 
-
-  useEffect(()=>{
-    if(id){
-      dispacth(getUserTicket(id))
-      dispacth(getTicketAllReplies(ticketDetail?.ticketNumber))
+  useEffect(() => {
+    if (id) {
+      dispacth(getUserTicket(id));
+      dispacth(getTicketAllReplies(ticketDetail?.ticketNumber));
     }
-  },[])
+  }, []);
   return (
     <Stack
       width={"100%"}
@@ -96,16 +106,16 @@ const TicketDetail = ({match}, props) => {
         >
           Ticket Detail
         </Text>
-      
-          <Card
-            bg={bg}
-            display={"flex"}
-            flexDirection={"row"}
-            justifyContent={"space-between"}
-            boxShadow={bShadow}
-            {...rest}
-          >
-            <HStack spacing={6}>
+
+        <Card
+          bg={bg}
+          display={"flex"}
+          flexDirection={"row"}
+          justifyContent={"space-between"}
+          boxShadow={bShadow}
+          {...rest}
+        >
+          <HStack spacing={6}>
             <Box display={"flex"} flexDirection={"column"} gap={4}>
               <Text fontWeight="500" color={textColorSecondary} fontSize="sm">
                 Ticket NO
@@ -132,69 +142,97 @@ const TicketDetail = ({match}, props) => {
                 {ticketDetail?.message}
               </Text>
             </Box>
-            </HStack>
+          </HStack>
 
-            <Box display={"flex"} flexDirection={"row"} gap={6} alignItems={'center'}>
-            
-              <VStack>
-                <Text fontWeight="500" color={textColorSecondary} fontSize="sm">
-                  Reply
-                </Text>
+          <Box
+            display={"flex"}
+            flexDirection={"row"}
+            gap={6}
+            alignItems={"center"}
+          >
+            <VStack>
+              <Text fontWeight="500" color={textColorSecondary} fontSize="sm">
+                Reply
+              </Text>
 
-                <Button
-                  colorScheme='green'
-                  variant="outline"
-                  onClick={replyHandler}
-                >
-                  <FontAwesomeIcon icon={faReply} />
-                </Button>
-              </VStack>
-
-            </Box>
-          </Card>
-        
+              <Button
+                colorScheme="green"
+                variant="outline"
+                onClick={replyHandler}
+              >
+                <FontAwesomeIcon icon={faReply} />
+              </Button>
+            </VStack>
+          </Box>
+        </Card>
       </Card>
 
       {showReplyDialog && (
-<Card gap={2}>
-
+        <Card gap={2}>
           <VStack>
-
+            {ticketReplies?.length > 0 && (
               <Card
-              bg={bg}
-              display={"flex"}
-              flexDirection={"column"}
-              justifyContent={"flex-start"}
-              boxShadow={bShadow}
-              gap={4}
-              {...rest}
-              
-            >
-            <Text
-          color={textColorPrimary}
-          fontWeight="bold"
-          fontSize="2xl"
-          mt="10px"
-          mb="4px"
-          textAlign={'center'}
-        >
-          Support Messages
-        </Text>
-              {ticketReplies?.length > 0 && 
-            ticketReplies?.map((reply, index)=>(
-              <Box key={index} display={"flex"} flexDirection={"column"} width={'100%'} alignItems={reply?.userId?.username == 'admin' ? 'flex-start' : 'flex-end'}>
-              <VStack width={'50%'} borderRadius={'20px'} background={'rgba(154, 230, 180, 0.16)'} padding={4} alignItems={reply?.userId?.username == 'admin' ? 'flex-start' : 'flex-end'}>
-              <Text fontWeight="500" color={textColorSecondary} fontSize="sm">
-                {reply?.userId?.username}
-              </Text>
-              <Text color={textColorPrimary} fontWeight="500" fontSize="md">
-                {reply?.text}
-              </Text>
-              </VStack>
-            </Box>
-            ))
-          }
-          </Card>
+                bg={bg}
+                display={"flex"}
+                flexDirection={"column"}
+                justifyContent={"flex-start"}
+                boxShadow={bShadow}
+                gap={4}
+                {...rest}
+              >
+                <Text
+                  color={textColorPrimary}
+                  fontWeight="bold"
+                  fontSize="2xl"
+                  mt="10px"
+                  mb="4px"
+                  textAlign={"center"}
+                >
+                  Support Messages
+                </Text>
+
+                {ticketReplies.map((reply, index) => (
+                  <Box
+                    key={index}
+                    display={"flex"}
+                    flexDirection={"column"}
+                    width={"100%"}
+                    alignItems={
+                      reply?.userId?.username == "admin"
+                        ? "flex-start"
+                        : "flex-end"
+                    }
+                  >
+                    <VStack
+                      width={"50%"}
+                      borderRadius={"20px"}
+                      background={"rgba(154, 230, 180, 0.16)"}
+                      padding={4}
+                      alignItems={
+                        reply?.userId?.username == "admin"
+                          ? "flex-start"
+                          : "flex-end"
+                      }
+                    >
+                      <Text
+                        fontWeight="500"
+                        color={textColorSecondary}
+                        fontSize="sm"
+                      >
+                        {reply?.userId?.username}
+                      </Text>
+                      <Text
+                        color={textColorPrimary}
+                        fontWeight="500"
+                        fontSize="md"
+                      >
+                        {reply?.text}
+                      </Text>
+                    </VStack>
+                  </Box>
+                ))}
+              </Card>
+            )}
 
             <Card
               bg={bg}
@@ -208,13 +246,15 @@ const TicketDetail = ({match}, props) => {
               <Text>Reply</Text>
               <Textarea
                 value={replyTicketObj.text}
-                onChange={(e)=> setReplyTicketObj({
-                  ...replyTicketObj, text : e.target.value
-                })}
+                onChange={(e) =>
+                  setReplyTicketObj({
+                    ...replyTicketObj,
+                    text: e.target.value,
+                  })
+                }
                 placeholder="Reply to user ticket!..."
                 size="sm"
                 borderRadius={"16px"}
-                
               />
               <Button
                 color="white"
@@ -226,11 +266,11 @@ const TicketDetail = ({match}, props) => {
                 Submit
               </Button>
             </Card>
-            </VStack>
-          </Card>
-          )}
+          </VStack>
+        </Card>
+      )}
     </Stack>
-  )
-}
+  );
+};
 
-export default TicketDetail
+export default TicketDetail;

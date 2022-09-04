@@ -128,7 +128,7 @@ import { useHistory } from "react-router-dom";
                                                 {cell.value}
                                             </Text>
                                         );
-                                    } else if (cell.column.Header === "ACTION") {
+                                    } else if (cell.column.Header === "SUBJECT") {
                                         data = (
                                             <Text color={textColor} fontSize='sm' fontWeight='700'>
                                                 {cell.value}

@@ -35,6 +35,8 @@ const Withdraw = () => {
   const brandStars = useColorModeValue("brand.500", "brand.400");
   const textColorSecondary = "gray.400";
   const bg = useColorModeValue("white", "navy.800");
+  const [openWithdraw, setOpenWithdraw] = useState();
+  console.log("🚀 ~ file: index.js ~ line 39 ~ Withdraw ~ openWithdraw", openWithdraw)
 
   const [isLoading, setIsLoading] = useState(false)
   const { loading, withdrawls, userAccount } = useSelector(
@@ -147,6 +149,31 @@ const Withdraw = () => {
     }
   }, [userAccount?.account]);
 
+
+// Get the start day of month 
+const currentDate = new Date(); 
+useEffect(()=>{
+  setOpenWithdraw(currentDate.getDate())
+},[currentDate.getDate()])
+
+// function startOfMonth(date)
+//   { 
+//    return new Date(date.getFullYear(), date.getMonth(), 1);
+//   }
+
+//   function sixteenOfMonth(date)
+//   { 
+//    return new Date(date.getFullYear(), date.getMonth(), 16);
+//   }
+
+ const firstDay = new Date(currentDate.getFullYear(), currentDate.getMonth(), 4)
+ const sixteenthDay = new Date(currentDate.getFullYear(), currentDate.getMonth(), 16);
+
+ console.log('currentdate',currentDate);
+console.log('aaaaaa', firstDay);
+console.log('aaaaaa',sixteenthDay);
+
+
   return (
     <Stack
       width={"100%"}
@@ -155,7 +182,123 @@ const Withdraw = () => {
       spacing={10}
       pt={{ base: "180px", md: "80px", xl: "80px" }}
     >
-      {false && (
+      {openWithdraw == 1 || openWithdraw == 16 ?
+            (<Stack
+              direction="column"
+              w={{ base: "100%", md: "60%", lg: "50%" }}
+              background={bgColor}
+              borderRadius="20px"
+              mx={{ base: "auto", lg: "unset" }}
+              p={"20px"}
+              alignItems={"flex-start"}
+            >
+              <HStack width={"100%"} justifyContent={"space-between"}>
+                <Heading
+                  fontSize={"1.5rem"}
+                  fontWeight={"500"}
+                  color={textColorPrimary}
+                >
+                  Withdraw Funds
+                </Heading>
+                <Text
+                  fontSize={"0.875rem"}
+                  fontWeight={"600"}
+                  color={textColorPrimary}
+                >
+                  My Balance: ${userAccount?.account?.totalBalance}
+                </Text>
+              </HStack>
+              <FormControl flexDirection={"column"} pt={4}>
+                <FormLabel
+                  display="flex"
+                  ms="4px"
+                  fontSize="sm"
+                  fontWeight="500"
+                  color={textColor}
+                  mb="8px"
+                >
+                  Withdrawl Amount<Text color={brandStars}>*</Text>
+                </FormLabel>
+      
+                <InputGroup
+                  display={"flex"}
+                  flexDirection={"row"}
+                  alignItems={"center"}
+                >
+                  <InputLeftElement
+                    pointerEvents="none"
+                    color="gray.300"
+                    fontSize="1.2em"
+                    children="$"
+                    height={"100%"}
+                  />
+                  <Input
+                    variant="auth"
+                    fontSize="sm"
+                    ms={{ base: "0px", md: "0px" }}
+                    type="number"
+                    name="amount"
+                    placeholder="Enter Amount..."
+                    fontWeight="500"
+                    size="lg"
+                    value={withdrawObj.amount}
+                    onChange={changeHandler}
+                  />
+                </InputGroup>
+      
+                <FormLabel
+                  display="flex"
+                  ms="4px"
+                  fontSize="sm"
+                  fontWeight="500"
+                  color={textColor}
+                  mt="16px"
+                  name="withdrawlFee"
+                >
+                  Withdrawl Fee<Text color={brandStars}>*</Text>
+                </FormLabel>
+                <InputGroup
+                  display={"flex"}
+                  flexDirection={"row"}
+                  alignItems={"center"}
+                >
+                  <InputLeftElement
+                    pointerEvents="none"
+                    color="gray.300"
+                    fontSize="1.2em"
+                    children="$"
+                    height="70%"
+                  />
+                  <Input
+                    isDisabled
+                    variant="auth"
+                    fontSize="sm"
+                    ms={{ base: "0px", md: "0px" }}
+                    type="number"
+                    name="amount"
+                    mb="24px"
+                    fontWeight="500"
+                    size="lg"
+                    value={defaultWithdrawlFee}
+                  />
+                </InputGroup>
+      
+                <Button
+                  isLoading={loading}
+                  fontSize="sm"
+                  variant="brand"
+                  fontWeight="500"
+                  w="100%"
+                  h="50"
+                  mb="24px"
+                  onClick={submitHandler}
+                >
+                  Withdraw
+                </Button>
+              </FormControl>
+            </Stack>)
+        :
+      (
         <VStack width={"100%"} alignItems={"center"} spacing={10}>
           <VStack
             width={"70%"}
@@ -191,133 +334,18 @@ const Withdraw = () => {
               mb={"16px !important"}
             >
               <Text>
-                You do not have enough funds in your account to complete this
-                operation.
+                Withdrawls will only be available twice in a month.
               </Text>
             </HStack>
           </VStack>
 
           <Text color={"#EB5F60"}>
-            <b>Note:</b> Payouts Requested on Wednesday will be paid on Sunday
-            and withdraw requested on Sunday will be paid on Wednesday.
+            <b>Note:</b> Withdrawl Requests will be held on first (1) and sixteenth (16) of month.
           </Text>
         </VStack>
       )}
 
-      <Stack
-        direction="column"
-        w={{ base: "100%", md: "60%", lg: "50%" }}
-        background={bgColor}
-        borderRadius="20px"
-        mx={{ base: "auto", lg: "unset" }}
-        p={"20px"}
-        alignItems={"flex-start"}
-      >
-        <HStack width={"100%"} justifyContent={"space-between"}>
-          <Heading
-            fontSize={"1.5rem"}
-            fontWeight={"500"}
-            color={textColorPrimary}
-          >
-            Withdraw Funds
-          </Heading>
-          <Text
-            fontSize={"0.875rem"}
-            fontWeight={"600"}
-            color={textColorPrimary}
-          >
-            My Balance: ${userAccount?.account?.totalBalance}
-          </Text>
-        </HStack>
-        <FormControl flexDirection={"column"} pt={4}>
-          <FormLabel
-            display="flex"
-            ms="4px"
-            fontSize="sm"
-            fontWeight="500"
-            color={textColor}
-            mb="8px"
-          >
-            Withdrawl Amount<Text color={brandStars}>*</Text>
-          </FormLabel>
 
-          <InputGroup
-            display={"flex"}
-            flexDirection={"row"}
-            alignItems={"center"}
-          >
-            <InputLeftElement
-              pointerEvents="none"
-              color="gray.300"
-              fontSize="1.2em"
-              children="$"
-              height={"100%"}
-            />
-            <Input
-              variant="auth"
-              fontSize="sm"
-              ms={{ base: "0px", md: "0px" }}
-              type="number"
-              name="amount"
-              placeholder="Enter Amount..."
-              fontWeight="500"
-              size="lg"
-              value={withdrawObj.amount}
-              onChange={changeHandler}
-            />
-          </InputGroup>
-
-          <FormLabel
-            display="flex"
-            ms="4px"
-            fontSize="sm"
-            fontWeight="500"
-            color={textColor}
-            mt="16px"
-            name="withdrawlFee"
-          >
-            Withdrawl Fee<Text color={brandStars}>*</Text>
-          </FormLabel>
-          <InputGroup
-            display={"flex"}
-            flexDirection={"row"}
-            alignItems={"center"}
-          >
-            <InputLeftElement
-              pointerEvents="none"
-              color="gray.300"
-              fontSize="1.2em"
-              children="$"
-              height="70%"
-            />
-            <Input
-              isDisabled
-              variant="auth"
-              fontSize="sm"
-              ms={{ base: "0px", md: "0px" }}
-              type="number"
-              name="amount"
-              mb="24px"
-              fontWeight="500"
-              size="lg"
-              value={defaultWithdrawlFee}
-            />
-          </InputGroup>
-
-          <Button
-            isLoading={loading}
-            fontSize="sm"
-            variant="brand"
-            fontWeight="500"
-            w="100%"
-            h="50"
-            mb="24px"
-            onClick={submitHandler}
-          >
-            Withdraw
-          </Button>
-        </FormControl>
-      </Stack>
 
       {isLoading ?
         <CircularProgress isIndeterminate={true}/>

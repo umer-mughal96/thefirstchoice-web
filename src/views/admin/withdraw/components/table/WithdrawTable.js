@@ -151,11 +151,11 @@ import {
                                                             :  "red.500"
                                                     }
                                                     as={
-                                                        cell.value
-                                                            ? MdCancel
-                                                            :
+                                                        cell.value == 'approved'
+                                                            ? 
                                                             MdCheckCircle
-                                                            
+                                                            :
+                                                            MdCancel
                                                     }
                                                 />
                                                 <Text color={textColor} fontSize='sm' fontWeight='700'>

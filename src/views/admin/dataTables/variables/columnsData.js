@@ -89,8 +89,8 @@ export const supportTableData = [
     accessor: "createdAt",
   },
   {
-    Header: "ACTION",
-    accessor: "action",
+    Header: "SUBJECT",
+    accessor: "subject",
   },
 ];
 
