@@ -52,7 +52,6 @@ const ForgetPassword = () => {
 	const history = useHistory()
 	const dispatch = useDispatch()
 	const {loading} = useSelector(s => s.Auth)
-	console.log("🚀 ~ file: index.js ~ line 53 ~ ForgetPassword ~ loading", loading)
 
 	const emailRegex =
 		/^(([^<>()[\]\.,;:\s@\"]+(\.[^<>()[\]\.,;:\s@\"]+)*)|(\".+\"))@(([^<>()[\]\.,;:\s@\"]+\.)+[^<>()[\]\.,;:\s@\"]{2,})$/i;

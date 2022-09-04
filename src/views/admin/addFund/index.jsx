@@ -64,7 +64,6 @@ export default function AddFund() {
     transactionId: null,
     amount: null,
   });
-  console.log("add fund", addFundObj);
   const [isLoading, setIsLoading] = useState(false)
 
   const toast = useToast();

@@ -42,7 +42,6 @@ export default function UserReports(props) {
   const { userAccount, referals, message } = useSelector((state) => state.User);
   const [remainingEarning, setRemainingEarning] = useState(0);
 
-  console.log("remianing earning", remainingEarning);
 
   const dispatch = useDispatch();
 

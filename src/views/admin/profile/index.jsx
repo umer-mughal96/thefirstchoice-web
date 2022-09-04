@@ -39,10 +39,7 @@ export default function Overview() {
   const textColorPrimary = useColorModeValue("secondaryGray.900", "white");
   const btnText = useColorModeValue("#1B254B", '#ffffff')
   const [openedTabName, setOpenedTabName] = useState("General");
-  console.log(
-    "🚀 ~ file: index.jsx ~ line 41 ~ Overview ~ openedTabName",
-    openedTabName
-  );
+  
 
   const getTabName = (val) => {
     setOpenedTabName(val);

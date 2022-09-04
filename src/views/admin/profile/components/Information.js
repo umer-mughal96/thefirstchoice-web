@@ -20,7 +20,6 @@ export default function Information(props) {
 	const {isPackagePurchased, loading} = useSelector(s => s.User);
 	const toast = useToast();
 	const [selectedPackage, setSelectedPackage] = useState(0)
-    console.log("🚀 ~ file: Information.js ~ line 23 ~ Information ~ selectedPackage", selectedPackage)
 	const dispatch = useDispatch()
 
 

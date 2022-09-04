@@ -69,7 +69,6 @@ export const uploadUserProfileImage = (data, toast, cb) => async (dispatch) => {
 	try {
 		dispatch({type: constants.UPLOAD_PROPFILE_REQUEST});
 		const res = await uploadProfileImageService(data)
-		console.log("🚀 ~ file: index.js ~ line 68 ~ uploadUserProfileImage ~ res", res)
 
 		if (res.data.success == true) {
 			cb(res.data.success);
@@ -96,7 +95,6 @@ export const updateAccountDetails = (data, toast) => async (dispatch) => {
 	try {
 		dispatch({type: constants.UPDATE_ACCOUNNT_DETAILS_REQUEST});
 		const res = await updateAccountDetailsService(data)
-		console.log("🚀 ~ file: index.js ~ line 95 ~ updateAccountDetails ~ res", res)
 
 
 		if (res.data.success == true) {
@@ -327,7 +325,6 @@ export const getUserTicket = (id) => async (dispatch) => {
 		dispatch({type: constants.GET_TICKET_BY_ID_REQUEST})
 		const query = `?id=${id}`
 		const res = await getUserTicketService(query)
-		console.log("🚀 ~ file: admin.js ~ line 279 ~ getUserAllTickets ~ res", res)
 		if(res.data.success){
 			dispatch({type: constants.GET_TICKET_BY_ID_SUCCESS, payload: res.data.ticket})
 		}
@@ -342,7 +339,6 @@ export const ticketReply = (data, toast) => async (dispatch) =>{
 	try {
 		dispatch({type: constants.CREATE_TICKET_REPLY_REQUEST})
 		const res = await replyTicketService(data)
-		console.log("🚀 ~ file: admin.js ~ line 294 ~ ticketReply ~ res", res)
 		if(res.data.success){
 			toast({
 				title: 'Ticket Reply',
@@ -374,7 +370,6 @@ export const getTicketAllReplies = (ticketNumber) => async (dispatch) => {
 		dispatch({type: constants.GET_TICKET_ALL_REPLIES_REQUEST})
 		const query = `?ticketNumber=${ticketNumber}`
 		const res = await getTicketAllRepliesService(query)
-		console.log("🚀 ~ file: admin.js ~ line 279 ~ getUserAllTicketsReplies ~ res", res)
 		if(res.data.success){
 			dispatch({type: constants.GET_TICKET_ALL_REPLIES_SUCCESS, payload: res.data.replies})
 		}

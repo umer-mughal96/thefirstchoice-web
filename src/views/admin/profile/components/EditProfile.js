@@ -40,7 +40,6 @@ import {
 	// const [userProfileImage, setUserProfileImage] = useState();
   
 	const [selectedFile, setSelectedFile] = useState(null);
-    console.log("🚀 ~ file: EditProfile.js ~ line 39 ~ EditProfile ~ selectedFile", selectedFile)
 	
 	const handleFileInput = (e) => {
 		const params = {

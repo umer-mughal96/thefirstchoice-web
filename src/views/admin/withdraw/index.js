@@ -36,7 +36,6 @@ const Withdraw = () => {
   const textColorSecondary = "gray.400";
   const bg = useColorModeValue("white", "navy.800");
   const [openWithdraw, setOpenWithdraw] = useState();
-  console.log("🚀 ~ file: index.js ~ line 39 ~ Withdraw ~ openWithdraw", openWithdraw)
 
   const [isLoading, setIsLoading] = useState(false)
   const { loading, withdrawls, userAccount } = useSelector(
@@ -51,10 +50,6 @@ const Withdraw = () => {
   const defaultWithdrawlFee = 2;
 
   const changeHandler = (e) => {
-    console.log(
-      "🚀 ~ file: index.js ~ line 46 ~ Withdraw ~ withdrawObj",
-      e.target.value
-    );
 
     if (userAccount?.account?.totalBalance < e.target.value) {
       toast({
@@ -156,22 +151,6 @@ useEffect(()=>{
   setOpenWithdraw(currentDate.getDate())
 },[currentDate.getDate()])
 
-// function startOfMonth(date)
-//   { 
-//    return new Date(date.getFullYear(), date.getMonth(), 1);
-//   }
-
-//   function sixteenOfMonth(date)
-//   { 
-//    return new Date(date.getFullYear(), date.getMonth(), 16);
-//   }
-
- const firstDay = new Date(currentDate.getFullYear(), currentDate.getMonth(), 4)
- const sixteenthDay = new Date(currentDate.getFullYear(), currentDate.getMonth(), 16);
-
- console.log('currentdate',currentDate);
-console.log('aaaaaa', firstDay);
-console.log('aaaaaa',sixteenthDay);
 
 
   return (

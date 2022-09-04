@@ -32,12 +32,6 @@ const SupportBox = () => {
     message: ''
   });
 
-  console.log(
-    "🚀 ~ file: index.jsx ~ line 61 ~ handler ~ obj",
-    userSupportObj.question
-  );
-  // const tokenHandler = (e) => {
-  // };
   
   const changeHandler = (e) => {
     setUserSupportObj({ ...userSupportObj, [e.target.name]: e.target.value });
@@ -76,7 +70,6 @@ const SupportBox = () => {
         position: "top",
       })
     }
-    console.log('12222331')
     if(userSupportObj.question && userSupportObj.subject && userSupportObj.message){
       dispatch(createSupportTicket(userSupportObj))
     }

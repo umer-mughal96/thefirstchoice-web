@@ -32,10 +32,6 @@ export default function ColumnsTable(props) {
 
   const columns = useMemo(() => columnsData, [columnsData]);
   const data = useMemo(() => tableData, [tableData]);
-  console.log(
-    "🚀 ~ file: ColumnsTable.js ~ line 28 ~ ColumnsTable ~ data",
-    columns
-  );
 
   const tableInstance = useTable(
     {
@@ -46,10 +42,6 @@ export default function ColumnsTable(props) {
     useSortBy,
     usePagination
   );
-  console.log(
-    "🚀 ~ file: ColumnsTable.js ~ line 39 ~ ColumnsTable ~ tableInstance",
-    tableInstance
-  );
 
   const {
     getTableProps,
@@ -59,10 +51,7 @@ export default function ColumnsTable(props) {
     prepareRow,
     initialState,
   } = tableInstance;
-  console.log(
-    "🚀 ~ file: ColumnsTable.js ~ line 47 ~ ColumnsTable ~ page",
-    page
-  );
+  
   initialState.pageSize = 5;
 
   const textColor = useColorModeValue("secondaryGray.900", "white");
