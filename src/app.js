@@ -27,7 +27,7 @@ import {defaultLoading} from "actions/auth";
 
 
 export const App = () => {
-	// const {isLoggedIn} = useSelector(s => s.Auth);
+	const {isLoggedIn} = useSelector(s => s.Auth);
 	const {isPackagePurchased} = useSelector(s => s.User);
 	axios.defaults.withCredentials = true;
 	axios.defaults.baseURL = process.env.REACT_APP_BASE_URL;
