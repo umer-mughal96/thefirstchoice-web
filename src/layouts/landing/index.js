@@ -67,10 +67,10 @@ import CountUp from "react-countup";
 import { FaFacebook, FaInstagram } from "react-icons/fa";
 
 const Index = () => {
-  const [totalDeposit, setTotalDeposit] = useState(18500);
+  const [totalDeposit, setTotalDeposit] = useState(22500);
   const [countriesSupported, setCountriesSupported] = useState(3);
-  const [totalWithdraw, setTotalWithdraw] = useState();
-  const [activeInvestors, setActiveInvestors] = useState(88);
+  const [totalWithdraw, setTotalWithdraw] = useState(3000);
+  const [activeInvestors, setActiveInvestors] = useState(112);
 
   const [calObj, setCalObj] = useState({
     dailyProfit: 0,
