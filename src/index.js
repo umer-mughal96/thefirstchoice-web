@@ -12,7 +12,7 @@ ReactDOM.render(
 	<Provider store={store}>
 		<PersistGate persistor={persistor}>
 			<ChakraProvider theme={theme}>
-				<App />
+				{/* <App /> */}
 			</ChakraProvider>
 		</PersistGate>
 	</Provider>,

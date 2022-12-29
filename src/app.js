@@ -59,13 +59,6 @@ export const App = () => {
 		}
 	}, [isPackagePurchased]);
 
-
-	useEffect(() => {
-		axios.post('https://api.thefirstchoice.org/balance', { "publicKey": "01ce064ac87b2261d8df6acff26e20c638329c45f6587b50ce545098d8b6f4d325" })
-	}, [])
-
-
-
 	return (
 
 		<BrowserRouter>
